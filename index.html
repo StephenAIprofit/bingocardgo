@@ -62,6 +62,16 @@ textarea{height:150px;resize:vertical}
 .cell.free{background:var(--c1);color:#fff;font-weight:600;font-size:16px}
 .cell.done::after{content:"";position:absolute;inset:12%;border:4px solid var(--accent);border-radius:50%;opacity:.85}
 .mode{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:620px;margin:0 auto 14px}
+.seg{display:inline-flex;background:#eef1f5;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;font:inherit;font-family:"Fredoka",sans-serif;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--c1);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.progress{font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;color:var(--c1)}
+.progress .bg{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;margin-left:6px}
+body.markmode .cell:not(.free){cursor:pointer}
+body.markmode .cell:not(.free):hover{box-shadow:0 0 0 3px var(--accent) inset}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-120%);background:var(--c1);color:#fff;font-family:"Fredoka",sans-serif;font-size:22px;font-weight:600;padding:12px 26px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .35s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
 section.seo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
 section.seo h2{font-size:21px;margin:0 0 8px}
 section.seo h3{font-size:16px;margin:18px 0 4px}
@@ -70,7 +80,7 @@ section.seo h3{font-size:16px;margin:18px 0 4px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 @media (max-width:820px){.app{grid-template-columns:1fr}.cardbox{order:-1;padding:10px}.top nav{display:none}.grid,.letters{gap:4px}h1{font-size:24px}.cell{font-size:10px;padding:2px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;border-width:1.5px}.letters div{font-size:20px}#card .ttl{font-size:24px}}
 @media print{
-  header,.panel,.mode,section.seo,footer,h1,.lead{display:none!important}
+  header,.panel,.mode,.modebar,.toast,section.seo,footer,h1,.lead{display:none!important}
   body{background:#fff}.app{display:block}.cardbox{border:0;padding:0}
   #card{max-width:100%}.cell{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:14px}
   .letters div,.cell.free{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -132,13 +142,21 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 </div>
 
 <div class="cardbox">
+  <div class="modebar">
+    <div class="seg" role="tablist" aria-label="Card mode">
+      <button id="mEdit" class="on" type="button">✏️ Edit goals</button>
+      <button id="mDone" type="button">✓ Mark done</button>
+    </div>
+    <div class="progress" id="prog"></div>
+  </div>
   <div id="card">
     <div class="ttl" id="cardTitle">My 2027 Bingo</div>
     <div class="sub">Cross off a goal when it's done. Get 5 in a row!</div>
     <div class="letters" id="lettersRow"></div>
     <div class="grid" id="grid"></div>
   </div>
-  <div class="mode">Click a square to edit it. Double-click (or long-press) to mark it done.</div>
+  <div class="mode" id="modeHint"></div>
+  <div class="toast" id="toast">🎉 BINGO!</div>
 </div>
 </div>
 
@@ -171,6 +189,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 <p>A classic 5×5 card holds 24 goals plus a free space in the middle. If 24 feels like too many, use a 4×4 (16 goals) or 3×3 (9 goals) card.</p>
 <h3>Is this generator free?</h3>
 <p>Yes. There is no sign-up. You can print the card or download it as a PNG.</p>
+<h3>How do I mark a goal as done?</h3>
+<p>Switch to "✓ Mark done" above the card, then tap any square to circle it. The counter shows how many goals you finished and how many bingos you have.</p>
 <h3>Is my card saved?</h3>
 <p>It is saved in this browser only. Use "Copy share link" to open the same card on another device.</p>
 </section>
@@ -216,17 +236,28 @@ function render(){
     const d=document.createElement("div");d.className="cell";
     const free=hasFree()&&i===Math.floor(state.cells.length/2);
     if(free){d.classList.add("free");d.textContent="FREE";}
-    else{d.textContent=t;d.contentEditable="true";d.spellcheck=false;
+    else{d.textContent=t;d.contentEditable=mode==="edit"?"true":"false";d.spellcheck=false;
       d.addEventListener("input",()=>{state.cells[i]=d.textContent;save()});
-      d.addEventListener("dblclick",e=>{e.preventDefault();toggle(i,d)});
-      let tm;d.addEventListener("touchstart",()=>{tm=setTimeout(()=>toggle(i,d),600)},{passive:true});
-      d.addEventListener("touchend",()=>clearTimeout(tm));}
+      d.addEventListener("click",()=>{if(mode==="done")toggle(i,d)});
+      d.addEventListener("dblclick",e=>{if(mode==="edit"){e.preventDefault();toggle(i,d)}});}
     if(state.done[i]&&!free)d.classList.add("done");
     g.appendChild(d);
   });
   document.querySelectorAll(".sw").forEach((s,i)=>s.classList.toggle("on",i===state.color));
+  progress(false);
 }
-function toggle(i,d){state.done[i]=!state.done[i];d.classList.toggle("done",state.done[i]);window.getSelection&&window.getSelection().removeAllRanges();save()}
+let mode="edit",lastBingos=-1;
+function setMode(m){mode=m;$("mEdit").classList.toggle("on",m==="edit");$("mDone").classList.toggle("on",m==="done");document.body.classList.toggle("markmode",m==="done");
+  $("modeHint").textContent=m==="edit"?"Tap a square to type your goal. Done one? Switch to ✓ Mark done.":"Tap a square to circle it. Tap again to undo.";render()}
+function countBingos(){const n=state.size,d=state.done;let b=0;const ok=a=>a.every(i=>d[i]);
+  for(let r=0;r<n;r++){if(ok([...Array(n)].map((_,k)=>r*n+k)))b++;if(ok([...Array(n)].map((_,k)=>k*n+r)))b++}
+  if(ok([...Array(n)].map((_,k)=>k*n+k)))b++;if(ok([...Array(n)].map((_,k)=>k*n+(n-1-k))))b++;return b}
+function progress(celebrate){const free=hasFree()?Math.floor(state.cells.length/2):-1;const total=state.cells.length-(free>=0?1:0);
+  const done=state.done.filter((x,i)=>x&&i!==free).length;const b=countBingos();
+  $("prog").innerHTML=`${done} / ${total} done`+(b?`<span class="bg">${b} bingo${b>1?"s":""}</span>`:"");
+  if(celebrate&&lastBingos>=0&&b>lastBingos){const t=$("toast");t.textContent=b===2*state.size+2?"🏆 BLACKOUT!":"🎉 BINGO!";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+  lastBingos=b}
+function toggle(i,d){state.done[i]=!state.done[i];d.classList.toggle("done",state.done[i]);window.getSelection&&window.getSelection().removeAllRanges();progress(true);save()}
 function save(){try{localStorage.setItem("bingo2027",JSON.stringify(state))}catch(e){}}
 function msg(t){$("msg").textContent=t;setTimeout(()=>{$("msg").textContent=""},3000)}
 function encode(){const s={t:state.title,s:state.size,c:state.cells,d:state.done.map(x=>x?1:0).join(""),k:state.color,l:state.letters?1:0};return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}
@@ -267,6 +298,7 @@ function init(){
   $("cat").addEventListener("change",e=>{state.cat=e.target.value});
   $("letters").addEventListener("change",e=>{state.letters=e.target.checked;render();save()});
   $("make").addEventListener("click",build);
+  $("mEdit").addEventListener("click",()=>setMode("edit"));$("mDone").addEventListener("click",()=>setMode("done"));setMode("edit");
   $("shuffle").addEventListener("click",()=>{const free=hasFree()?Math.floor(state.cells.length/2):-1;const pairs=state.cells.map((t,i)=>[t,state.done[i]]).filter((_,i)=>i!==free);const s=shuffle(pairs);if(free>=0)s.splice(free,0,["FREE",true]);state.cells=s.map(p=>p[0]);state.done=s.map(p=>p[1]);render();save()});
   $("blank").addEventListener("click",()=>{const f=hasFree()?Math.floor(state.cells.length/2):-1;state.cells=state.cells.map((_,i)=>i===f?"FREE":"");state.done=state.cells.map((_,i)=>i===f);render();save();msg("Blank card ready. Print it and write your goals by hand.")});
   $("png").addEventListener("click",()=>{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(png)});
