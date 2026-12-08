@@ -10,7 +10,11 @@
 <meta property="og:description" content="Turn your 2027 goals into a bingo card. Edit, print or download free.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f3a5f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f3a5f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>B</text></svg>">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"2027 Bingo Card Generator","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator to make a printable 2027 goal bingo card."},
@@ -24,13 +28,14 @@
 <style>
 :root{--c1:#1f3a5f;--c2:#e8eef6;--ink:#1d232b;--muted:#5b6672;--line:#d6dde6;--accent:#e2a33b}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f7f8fa;line-height:1.55}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f7f8fa;line-height:1.55}
 header{background:#fff;border-bottom:1px solid var(--line)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 .top{display:flex;align-items:center;justify-content:space-between;height:56px}
-.logo{font-weight:800;color:var(--c1);text-decoration:none;font-size:18px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f;letter-spacing:-.2px}.logo svg{width:32px;height:32px}.logo b{color:#e2a33b;font-weight:600}
+h1,h2,h3,.btn,#card .ttl,.letters div,.cell.free{font-family:"Fredoka",sans-serif}
 .top nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
-h1{font-size:30px;margin:26px 0 6px;line-height:1.2}
+h1{font-size:34px;font-weight:600;margin:26px 0 6px;line-height:1.2;color:#1f3a5f}
 .lead{color:var(--muted);margin:0 0 20px;max-width:720px}
 .app{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -48,13 +53,13 @@ textarea{height:150px;resize:vertical}
 .hint{font-size:12px;color:var(--muted);margin-top:6px}
 .cardbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
 #card{max-width:620px;margin:0 auto;background:#fff}
-#card .ttl{text-align:center;font-weight:800;font-size:30px;color:var(--c1);letter-spacing:.5px;margin:4px 0 2px}
+#card .ttl{text-align:center;font-weight:600;font-size:34px;color:var(--c1);letter-spacing:.5px;margin:4px 0 2px}
 #card .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:10px}
 .letters,.grid{display:grid;gap:6px}
-.letters div{text-align:center;font-weight:900;font-size:26px;color:#fff;background:var(--c1);border-radius:8px;padding:4px 0}
+.letters div{text-align:center;font-weight:600;font-size:28px;color:#fff;background:var(--c1);border-radius:8px;padding:4px 0}
 .grid{margin-top:6px}
-.cell{aspect-ratio:1/1;border:2px solid var(--c1);border-radius:8px;background:var(--c2);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:break-word;cursor:text;outline:none;position:relative}
-.cell.free{background:var(--c1);color:#fff;font-weight:800}
+.cell{font-weight:600;aspect-ratio:1/1;border:2px solid var(--c1);border-radius:8px;background:var(--c2);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:break-word;cursor:text;outline:none;position:relative}
+.cell.free{background:var(--c1);color:#fff;font-weight:600;font-size:16px}
 .cell.done::after{content:"";position:absolute;inset:12%;border:4px solid var(--accent);border-radius:50%;opacity:.85}
 .mode{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 section.seo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
@@ -63,7 +68,7 @@ section.seo h3{font-size:16px;margin:18px 0 4px}
 .ideas{columns:3 220px;padding-left:18px}
 .ideas li{break-inside:avoid;margin:2px 0}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
-@media (max-width:820px){.app{grid-template-columns:1fr}.cardbox{order:-1;padding:10px}h1{font-size:24px}.cell{font-size:11px;padding:3px}.letters div{font-size:20px}#card .ttl{font-size:24px}}
+@media (max-width:820px){.app{grid-template-columns:1fr}.cardbox{order:-1;padding:10px}.top nav{display:none}.grid,.letters{gap:4px}h1{font-size:24px}.cell{font-size:10px;padding:2px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;border-width:1.5px}.letters div{font-size:20px}#card .ttl{font-size:24px}}
 @media print{
   header,.panel,.mode,section.seo,footer,h1,.lead{display:none!important}
   body{background:#fff}.app{display:block}.cardbox{border:0;padding:0}
@@ -73,7 +78,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 </style>
 </head>
 <body>
-<header><div class="wrap top"><a class="logo" href="/">2027 Bingo Card</a><nav><a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="#faq">FAQ</a></nav></div></header>
+<header><div class="wrap top"><a class="logo" href="/" aria-label="bingocardgo home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg><span>bingocard<b>go</b></span></a><nav><a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="#faq">FAQ</a></nav></div></header>
 
 <main class="wrap">
 <h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>
@@ -121,7 +126,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
   <div class="hint" id="msg"></div>
   <div id="buy" style="display:none;margin-top:18px;padding:14px;border-radius:10px;background:var(--c2)">
     <div style="font-size:14px;font-weight:700;margin-bottom:4px">Want more?</div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Get 28 printable pages: 12 blank cards in 6 colors, 10 ready-made goal cards, a monthly tracker and a year-end review. $4, instant download.</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Get 28 printable pages: 12 blank cards in 6 colors, 10 ready-made goal cards, a monthly tracker and a year-end review. $4.90, instant download.</div>
     <a class="btn primary" id="buyLink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Get the printable pack →</a>
   </div>
 </div>
@@ -174,7 +179,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 
 <script>
 // 填上 Gumroad 商品链接后，购买入口才会显示，例如 "https://xxx.gumroad.com/l/2027-goal-bingo"
-const GUMROAD_URL = "";
+const GUMROAD_URL = "https://stephenzy2.gumroad.com/l/2027-goal-bingo";
 const IDEAS={
 health:["Run a 5K","Drink more water daily for a month","Walk 10,000 steps a day for a week","Try yoga","Cook at home 5 nights a week","Go to bed before 11pm for a month","Try a new sport","Do a 30-day fitness challenge","Get a yearly checkup","Swim in the ocean","Hike a new trail","Learn to cook 5 new dishes","No soda for a month","Stretch every morning for 2 weeks","Take a dance class"],
 money:["Build an emergency fund","Pay off one debt","Save $1,000","Start investing","Track every expense for a month","Ask for a raise","Update my resume","Start a side project","Learn a new work skill","Read a personal finance book","Cancel unused subscriptions","No-spend weekend","Take a course online","Network with 5 new people","Finish a work certification"],
@@ -234,18 +239,18 @@ function png(){
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
   const [c1,c2]=COLORS[state.color];
   x.fillStyle="#fff";x.fillRect(0,0,W,H);
-  x.fillStyle=c1;x.textAlign="center";x.textBaseline="middle";x.font="800 64px system-ui,Arial";x.fillText(state.title,W/2,85);
-  x.fillStyle="#5b6672";x.font="28px system-ui,Arial";x.fillText("Cross off a goal when it's done. Get 5 in a row!",W/2,140);
-  if(showL){"BINGO".split("").forEach((ch,i)=>{const X=pad+i*(cell+gap);rr(x,X,170,cell,cell*0.5,14);x.fillStyle=c1;x.fill();x.fillStyle="#fff";x.font="900 60px system-ui,Arial";x.fillText(ch,X+cell/2,170+cell*0.25)})}
+  x.fillStyle=c1;x.textAlign="center";x.textBaseline="middle";x.font="600 64px Fredoka,Nunito,Arial";x.fillText(state.title,W/2,85);
+  x.fillStyle="#5b6672";x.font="600 28px Nunito,Arial";x.fillText("Cross off a goal when it's done. Get 5 in a row!",W/2,140);
+  if(showL){"BINGO".split("").forEach((ch,i)=>{const X=pad+i*(cell+gap);rr(x,X,170,cell,cell*0.5,14);x.fillStyle=c1;x.fill();x.fillStyle="#fff";x.font="600 60px Fredoka,Arial";x.fillText(ch,X+cell/2,170+cell*0.25)})}
   state.cells.forEach((t,i)=>{
     const r=Math.floor(i/N),c=i%N,X=pad+c*(cell+gap),Y=top+r*(cell+gap),free=hasFree()&&i===Math.floor(N*N/2);
     rr(x,X,Y,cell,cell,14);x.fillStyle=free?c1:c2;x.fill();x.lineWidth=4;x.strokeStyle=c1;x.stroke();
-    x.fillStyle=free?"#fff":"#1d232b";let fs=N===5?30:N===4?36:44;x.font=(free?"800 ":"600 ")+fs+"px system-ui,Arial";
-    let lines=wrap(x,t,cell-24);while(lines.length*fs*1.2>cell-20&&fs>16){fs-=2;x.font="600 "+fs+"px system-ui,Arial";lines=wrap(x,t,cell-24)}
+    x.fillStyle=free?"#fff":"#1d232b";let fs=N===5?30:N===4?36:44;x.font=(free?"600 ":"700 ")+fs+"px "+(free?"Fredoka,":"Nunito,")+"Arial";
+    let lines=wrap(x,t,cell-24);while(lines.length*fs*1.2>cell-20&&fs>16){fs-=2;x.font="700 "+fs+"px Nunito,Arial";lines=wrap(x,t,cell-24)}
     lines.forEach((ln,k)=>x.fillText(ln,X+cell/2,Y+cell/2+(k-(lines.length-1)/2)*fs*1.2));
     if(state.done[i]&&!free){x.beginPath();x.arc(X+cell/2,Y+cell/2,cell*0.38,0,Math.PI*2);x.lineWidth=8;x.strokeStyle="#e2a33b";x.stroke()}
   });
-  x.fillStyle="#9aa4ae";x.font="22px system-ui,Arial";x.fillText(location.hostname||"2027 bingo card generator",W/2,H-30);
+  x.fillStyle="#9aa4ae";x.font="600 22px Nunito,Arial";x.fillText("bingocardgo.com",W/2,H-30);
   const a=document.createElement("a");a.download="2027-bingo-card.png";a.href=cv.toDataURL("image/png");a.click();
 }
 function init(){
@@ -264,7 +269,7 @@ function init(){
   $("make").addEventListener("click",build);
   $("shuffle").addEventListener("click",()=>{const free=hasFree()?Math.floor(state.cells.length/2):-1;const pairs=state.cells.map((t,i)=>[t,state.done[i]]).filter((_,i)=>i!==free);const s=shuffle(pairs);if(free>=0)s.splice(free,0,["FREE",true]);state.cells=s.map(p=>p[0]);state.done=s.map(p=>p[1]);render();save()});
   $("blank").addEventListener("click",()=>{const f=hasFree()?Math.floor(state.cells.length/2):-1;state.cells=state.cells.map((_,i)=>i===f?"FREE":"");state.done=state.cells.map((_,i)=>i===f);render();save();msg("Blank card ready. Print it and write your goals by hand.")});
-  $("png").addEventListener("click",png);
+  $("png").addEventListener("click",()=>{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(png)});
   $("print").addEventListener("click",()=>window.print());
   $("share").addEventListener("click",()=>{const u=location.origin+location.pathname+"#"+encode();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>msg("Link copied.")).catch(()=>{prompt("Copy this link:",u)})});
   $("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");
