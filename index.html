@@ -10,6 +10,9 @@
 <meta property="og:description" content="Turn your 2027 goals into a bingo card. Edit, print or download free.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f3a5f">
+<link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/">
+<link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://www.bingocardgo.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +36,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 .top{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f;letter-spacing:-.2px}.logo svg{width:32px;height:32px}.logo b{color:#e2a33b;font-weight:600}
+.lang{font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;text-decoration:none;color:#1f3a5f;border:1.5px solid #d6dde6;border-radius:999px;padding:4px 11px;margin-left:16px}.lang:hover{border-color:#1f3a5f}.topr{display:flex;align-items:center}
 h1,h2,h3,.btn,#card .ttl,.letters div,.cell.free{font-family:"Fredoka",sans-serif}
 .top nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
 h1{font-size:34px;font-weight:600;margin:26px 0 6px;line-height:1.2;color:#1f3a5f}
@@ -58,9 +62,9 @@ textarea{height:150px;resize:vertical}
 .letters,.grid{display:grid;gap:6px}
 .letters div{text-align:center;font-weight:600;font-size:28px;color:#fff;background:var(--c1);border-radius:8px;padding:4px 0}
 .grid{margin-top:6px}
-.cell{font-weight:600;aspect-ratio:1/1;border:2px solid var(--c1);border-radius:8px;background:var(--c2);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:break-word;cursor:text;outline:none;position:relative}
+.cell{z-index:0;font-weight:600;aspect-ratio:1/1;border:2px solid var(--c1);border-radius:8px;background:var(--c2);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:break-word;cursor:text;outline:none;position:relative}
 .cell.free{background:var(--c1);color:#fff;font-weight:600;font-size:16px}
-.cell.done::after{content:"";position:absolute;inset:12%;border:4px solid var(--accent);border-radius:50%;opacity:.85}
+.cell.done::after{content:"";position:absolute;inset:10%;border:4px solid var(--accent);border-radius:50%;opacity:.8;z-index:-1}
 .mode{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 .modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:620px;margin:0 auto 14px}
 .seg{display:inline-flex;background:#eef1f5;border-radius:999px;padding:4px}
@@ -88,7 +92,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 </style>
 </head>
 <body>
-<header><div class="wrap top"><a class="logo" href="/" aria-label="bingocardgo home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg><span>bingocard<b>go</b></span></a><nav><a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="#faq">FAQ</a></nav></div></header>
+<header><div class="wrap top"><a class="logo" href="/" aria-label="bingocardgo home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg><span>bingocard<b>go</b></span></a><div class="topr"><nav><a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="#faq">FAQ</a></nav><a class="lang" href="/fr/" hreflang="fr">FR</a></div></div></header>
 
 <main class="wrap">
 <h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>
@@ -277,9 +281,9 @@ function png(){
     const r=Math.floor(i/N),c=i%N,X=pad+c*(cell+gap),Y=top+r*(cell+gap),free=hasFree()&&i===Math.floor(N*N/2);
     rr(x,X,Y,cell,cell,14);x.fillStyle=free?c1:c2;x.fill();x.lineWidth=4;x.strokeStyle=c1;x.stroke();
     x.fillStyle=free?"#fff":"#1d232b";let fs=N===5?30:N===4?36:44;x.font=(free?"600 ":"700 ")+fs+"px "+(free?"Fredoka,":"Nunito,")+"Arial";
-    let lines=wrap(x,t,cell-24);while(lines.length*fs*1.2>cell-20&&fs>16){fs-=2;x.font="700 "+fs+"px Nunito,Arial";lines=wrap(x,t,cell-24)}
+    if(state.done[i]&&!free){x.beginPath();x.arc(X+cell/2,Y+cell/2,cell*0.4,0,Math.PI*2);x.lineWidth=8;x.strokeStyle="rgba(226,163,59,.75)";x.stroke();x.fillStyle="#1d232b";}
+    let lines=wrap(x,t,cell-28);const tooWide=()=>lines.some(l=>x.measureText(l).width>cell-20);while((lines.length*fs*1.2>cell-40||tooWide())&&fs>14){fs-=2;x.font=(free?"600 ":"700 ")+fs+"px "+(free?"Fredoka,":"Nunito,")+"Arial";lines=wrap(x,t,cell-28)}
     lines.forEach((ln,k)=>x.fillText(ln,X+cell/2,Y+cell/2+(k-(lines.length-1)/2)*fs*1.2));
-    if(state.done[i]&&!free){x.beginPath();x.arc(X+cell/2,Y+cell/2,cell*0.38,0,Math.PI*2);x.lineWidth=8;x.strokeStyle="#e2a33b";x.stroke()}
   });
   x.fillStyle="#9aa4ae";x.font="600 22px Nunito,Arial";x.fillText("bingocardgo.com",W/2,H-30);
   const a=document.createElement("a");a.download="2027-bingo-card.png";a.href=cv.toDataURL("image/png");a.click();
