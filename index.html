@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#1f3a5f">
 <link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/">
 <link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/">
+<link rel="alternate" hreflang="ja" href="https://www.bingocardgo.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://www.bingocardgo.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -36,7 +37,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 .top{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f;letter-spacing:-.2px}.logo svg{width:32px;height:32px}.logo b{color:#e2a33b;font-weight:600}
-.lang{font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;text-decoration:none;color:#1f3a5f;border:1.5px solid #d6dde6;border-radius:999px;padding:4px 11px;margin-left:16px}.lang:hover{border-color:#1f3a5f}.topr{display:flex;align-items:center}
+.langs{display:flex;gap:2px;margin-left:16px;border:1.5px solid #d6dde6;border-radius:999px;padding:3px}.langs a{font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;text-decoration:none;color:#5b6672;border-radius:999px;padding:3px 9px}.langs a.on{background:#1f3a5f;color:#fff}.langs a:hover:not(.on){color:#1f3a5f}.topr{display:flex;align-items:center}
 h1,h2,h3,.btn,#card .ttl,.letters div,.cell.free{font-family:"Fredoka",sans-serif}
 .top nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
 h1{font-size:34px;font-weight:600;margin:26px 0 6px;line-height:1.2;color:#1f3a5f}
@@ -74,7 +75,7 @@ textarea{height:150px;resize:vertical}
 .progress .bg{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;margin-left:6px}
 body.markmode .cell:not(.free){cursor:pointer}
 body.markmode .cell:not(.free):hover{box-shadow:0 0 0 3px var(--accent) inset}
-.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-120%);background:var(--c1);color:#fff;font-family:"Fredoka",sans-serif;font-size:22px;font-weight:600;padding:12px 26px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .35s;z-index:9}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-200px);background:var(--c1);color:#fff;font-family:"Fredoka",sans-serif;font-size:22px;font-weight:600;padding:12px 26px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .35s;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0)}
 section.seo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
 section.seo h2{font-size:21px;margin:0 0 8px}
@@ -103,7 +104,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 </script>
 </head>
 <body>
-<header><div class="wrap top"><a class="logo" href="/" aria-label="bingocardgo home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg><span>bingocard<b>go</b></span></a><div class="topr"><nav><a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="#faq">FAQ</a></nav><a class="lang" href="/fr/" hreflang="fr">FR</a></div></div></header>
+<header><div class="wrap top"><a class="logo" href="/" aria-label="bingocardgo home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg><span>bingocard<b>go</b></span></a><div class="topr"><nav><a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="#faq">FAQ</a></nav><div class="langs"><a href="/" hreflang="en" class="on">EN</a><a href="/fr/" hreflang="fr">FR</a><a href="/ja/" hreflang="ja">日本語</a></div></div></div></header>
 
 <main class="wrap">
 <h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>
@@ -277,7 +278,7 @@ function save(){try{localStorage.setItem("bingo2027",JSON.stringify(state))}catc
 function msg(t){$("msg").textContent=t;setTimeout(()=>{$("msg").textContent=""},3000)}
 function encode(){const s={t:state.title,s:state.size,c:state.cells,d:state.done.map(x=>x?1:0).join(""),k:state.color,l:state.letters?1:0};return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}
 function decode(h){try{const s=JSON.parse(decodeURIComponent(escape(atob(h))));return{title:s.t,size:s.s,cells:s.c,done:s.d.split("").map(x=>x==="1"),color:s.k||0,letters:!!s.l,cat:"mix"}}catch(e){return null}}
-function wrap(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
+function wrap(ctx,text,maxW){const cjk=/[\u3000-\u9fff\uff00-\uffef]/.test(text);const words=cjk?Array.from(text.replace(/\s+/g,"")):text.split(/\s+/),sp=cjk?"":" ",lines=[];let line="";for(const w of words){const t=line?line+sp+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function png(){
   const N=state.size,W=1200,pad=60,gap=12,cell=(W-pad*2-gap*(N-1))/N,showL=state.letters&&N===5;

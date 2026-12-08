@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目標ビンゴ 2027｜無料で作れるビンゴカード（印刷・画像保存OK）</title>
+<meta name="description" content="2027年の目標ビンゴを1分で作成。目標を書き込むか例から選んで、色を決めて、印刷またはPNG画像で保存できます。登録不要・無料。">
+<link rel="canonical" href="https://www.bingocardgo.com/ja/">
+<meta property="og:title" content="目標ビンゴ 2027｜無料ビンゴカードメーカー">
+<meta property="og:description" content="2027年の目標をビンゴカードに。無料で作成・印刷・画像保存。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/">
+<link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/">
+<link rel="alternate" hreflang="ja" href="https://www.bingocardgo.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.bingocardgo.com/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"目標ビンゴ メーカー 2027","inLanguage":"ja","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"2027年の目標ビンゴを無料で作成・印刷・画像保存できるツール。"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"目標ビンゴとは何ですか？","acceptedAnswer":{"@type":"Answer","text":"1年の目標をビンゴカードのマスに書き込み、達成したマスに丸をつけていく目標の立て方です。縦・横・斜めのいずれか1列がそろえば「ビンゴ」です。"}},
+{"@type":"Question","name":"目標はいくつ書けばいいですか？","acceptedAnswer":{"@type":"Answer","text":"5×5のカードなら24個（中央はFREE）です。多すぎる場合は4×4（16個）や3×3（9個）を選べます。"}},
+{"@type":"Question","name":"無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい、登録不要・無料です。印刷するか、PNG画像として保存してスマホの待ち受けや手帳に使えます。"}},
+{"@type":"Question","name":"作ったカードは保存されますか？","acceptedAnswer":{"@type":"Answer","text":"このブラウザにのみ保存されます。別の端末で開くときは共有リンクを使ってください。"}}
+]}]}
+</script>
+<style>
+:root{--c1:#1f3a5f;--c2:#e8eef6;--ink:#1d232b;--muted:#5b6672;--line:#d6dde6;--accent:#e2a33b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f7f8fa;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Fredoka","M PLUS Rounded 1c",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f;letter-spacing:-.2px}.logo svg{width:32px;height:32px}.logo b{color:#e2a33b;font-weight:600}
+.langs{display:flex;gap:2px;margin-left:16px;border:1.5px solid #d6dde6;border-radius:999px;padding:3px}.langs a{font-family:"Fredoka","M PLUS Rounded 1c",sans-serif;font-weight:600;font-size:13px;text-decoration:none;color:#5b6672;border-radius:999px;padding:3px 9px}.langs a.on{background:#1f3a5f;color:#fff}.langs a:hover:not(.on){color:#1f3a5f}.topr{display:flex;align-items:center}
+h1,h2,h3,.btn,#card .ttl,.letters div,.cell.free{font-family:"Fredoka","M PLUS Rounded 1c",sans-serif}
+.top nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+h1{font-size:34px;font-weight:600;margin:26px 0 6px;line-height:1.2;color:#1f3a5f}
+.lead{color:var(--muted);margin:0 0 20px;max-width:720px}
+.app{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff}
+textarea{height:150px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--c1)}
+.btn.primary{background:var(--c1);color:#fff;border-color:var(--c1)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.cardbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+#card{max-width:620px;margin:0 auto;background:#fff}
+#card .ttl{text-align:center;font-weight:600;font-size:34px;color:var(--c1);letter-spacing:.5px;margin:4px 0 2px}
+#card .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+.letters,.grid{display:grid;gap:6px}
+.letters div{text-align:center;font-weight:600;font-size:28px;color:#fff;background:var(--c1);border-radius:8px;padding:4px 0}
+.grid{margin-top:6px}
+.cell{z-index:0;font-weight:600;aspect-ratio:1/1;border:2px solid var(--c1);border-radius:8px;background:var(--c2);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:13px;line-height:1.25;overflow:hidden;word-break:break-word;cursor:text;outline:none;position:relative}
+.cell.free{background:var(--c1);color:#fff;font-weight:600;font-size:16px}
+.cell.done::after{content:"";position:absolute;inset:10%;border:4px solid var(--accent);border-radius:50%;opacity:.8;z-index:-1}
+.mode{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:620px;margin:0 auto 14px}
+.seg{display:inline-flex;background:#eef1f5;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;font:inherit;font-family:"Fredoka","M PLUS Rounded 1c",sans-serif;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--c1);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.progress{font-family:"Fredoka","M PLUS Rounded 1c",sans-serif;font-weight:600;font-size:15px;color:var(--c1)}
+.progress .bg{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;margin-left:6px}
+body.markmode .cell:not(.free){cursor:pointer}
+body.markmode .cell:not(.free):hover{box-shadow:0 0 0 3px var(--accent) inset}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-200px);background:var(--c1);color:#fff;font-family:"Fredoka","M PLUS Rounded 1c",sans-serif;font-size:22px;font-weight:600;padding:12px 26px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .35s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+section.seo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+section.seo h2{font-size:21px;margin:0 0 8px}
+section.seo h3{font-size:16px;margin:18px 0 4px}
+.ideas{columns:3 220px;padding-left:18px}
+.ideas li{break-inside:avoid;margin:2px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
+@media (max-width:820px){.app{grid-template-columns:1fr}.cardbox{order:-1;padding:10px}.top nav{display:none}.grid,.letters{gap:4px}h1{font-size:24px}.cell{font-size:10px;padding:2px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;border-width:1.5px}.letters div{font-size:20px}#card .ttl{font-size:24px}}
+@media print{
+  header,.panel,.mode,.modebar,.toast,section.seo,footer,h1,.lead{display:none!important}
+  body{background:#fff}.app{display:block}.cardbox{border:0;padding:0}
+  #card{max-width:100%}.cell{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:14px}
+  .letters div,.cell.free{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script defer src="https://www.pvuv.ai/f.js"
+        data-site="TRjdgaAN"
+        data-api="https://in.pvuv.ai"></script>
+<!-- Clarity tracking code for https://bingocardgo.com/ -->
+<script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpsslwgmyq");
+</script>
+</head>
+<body>
+<header><div class="wrap top"><a class="logo" href="/ja/" aria-label="bingocardgo home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg><span>bingocard<b>go</b></span></a><div class="topr"><nav><a href="#how">使い方</a><a href="#ideas">目標の例</a><a href="/ja/mandala-chart/">マンダラチャート</a></nav><div class="langs"><a href="/" hreflang="en">EN</a><a href="/fr/" hreflang="fr">FR</a><a href="/ja/" hreflang="ja" class="on">日本語</a></div></div></div></header>
+
+<main class="wrap">
+<h1>2027年の目標ビンゴを作ろう（無料）</h1>
+<p class="lead">2027年の目標をビンゴカードにしましょう。自分の目標を書くか、例から選んでマスを埋め、色を選んだら印刷または画像で保存できます。登録不要・無料。もっと細かく計画したい人は<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。</p>
+
+<div class="app">
+<div class="panel">
+  <h2>1. カードを作る</h2>
+  <label for="title">タイトル</label>
+  <input type="text" id="title" value="わたしの2027年ビンゴ" maxlength="40">
+  <label for="size">カードのサイズ</label>
+  <select id="size">
+    <option value="5">5 × 5（目標24個＋FREE）</option>
+    <option value="4">4 × 4（目標16個）</option>
+    <option value="3">3 × 3（目標9個）</option>
+  </select>
+  <label for="goals">あなたの目標（1行に1つ）</label>
+  <textarea id="goals" placeholder="本を12冊読む&#10;5kmを走る&#10;行ったことのない国へ行く"></textarea>
+  <div class="hint">空いたマスは下の「目標の例」から自動で埋まります。</div>
+  <label for="cat">空いたマスに入れる目標のジャンル</label>
+  <select id="cat">
+    <option value="mix">いろいろ</option>
+    <option value="health">健康・運動</option>
+    <option value="money">お金・仕事</option>
+    <option value="fun">遊び・旅行</option>
+    <option value="growth">学び・成長</option>
+    <option value="home">暮らし・人間関係</option>
+  </select>
+  <div class="row" style="margin-top:12px">
+    <button class="btn primary" id="make">カードを作る</button>
+    <button class="btn" id="shuffle">シャッフル</button>
+    <button class="btn" id="blank">白紙テンプレート</button>
+  </div>
+
+  <h2 style="margin-top:20px">2. デザイン</h2>
+  <div class="swatches" id="sw"></div>
+  <label><input type="checkbox" id="letters" checked> B I N G O の文字を表示（5×5のみ）</label>
+
+  <h2 style="margin-top:20px">3. 保存する</h2>
+  <div class="row">
+    <button class="btn primary" id="png">画像（PNG）を保存</button>
+    <button class="btn" id="print">印刷</button>
+    <button class="btn" id="share">共有リンクをコピー</button>
+  </div>
+  <div class="hint" id="msg"></div>
+</div>
+
+<div class="cardbox">
+  <div class="modebar">
+    <div class="seg" role="tablist" aria-label="カードのモード">
+      <button id="mEdit" class="on" type="button">✏️ 書く</button>
+      <button id="mDone" type="button">✓ 達成</button>
+    </div>
+    <div class="progress" id="prog"></div>
+  </div>
+  <div id="card">
+    <div class="ttl" id="cardTitle">わたしの2027年ビンゴ</div>
+    <div class="sub">達成したマスに丸をつけよう。1列そろえばビンゴ！</div>
+    <div class="letters" id="lettersRow"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="mode" id="modeHint"></div>
+  <div class="toast" id="toast">🎉 ビンゴ！</div>
+</div>
+</div>
+
+<section class="seo" id="how">
+<h2>目標ビンゴの作り方</h2>
+<p>目標ビンゴは、長い抱負リストの代わりにビンゴカードを使う目標の立て方です。1マスに1つの目標を書き、達成したら丸をつけます。縦・横・斜めのどれか1列がそろえば「ビンゴ」です。</p>
+<h3>1. 目標を24個書く</h3>
+<p>大きな目標（ハーフマラソンを走る）と小さな目標（新しい料理を作る）を混ぜるのがコツです。小さな達成が続くと、三日坊主になりがちな2月以降も続けやすくなります。</p>
+<h3>2. 具体的に書く</h3>
+<p>「本をたくさん読む」では達成したか判断しにくいですが、「本を12冊読む」なら明確です。どのマスも「できた」とはっきり言える内容にしましょう。</p>
+<h3>3. 印刷して目につく場所に貼る</h3>
+<p>印刷して冷蔵庫や机に貼るか、PNG画像をスマホの待ち受けにしましょう。毎月の初めに見返して、達成したマスに丸をつけます。</p>
+<h3>4. 友達や家族と一緒に作る</h3>
+<p>共有リンクを友達や家族に送って、みんなでカードを作るのもおすすめです。2027年の終わりに、何ビンゴできたか見せ合いましょう。</p>
+</section>
+
+<section class="seo" id="ideas">
+<h2>目標ビンゴに使える目標の例</h2>
+<p>迷ったらこの中から選ぶか、上の「空いたマスに入れる目標のジャンル」を使ってください。</p>
+<ul class="ideas" id="ideaList"></ul>
+</section>
+
+<section class="seo" id="faq">
+<h2>FAQ</h2>
+<h3>白紙のビンゴカードはありますか？</h3>
+<p>あります。「白紙テンプレート」を押して色を選び、印刷して手書きで目標を書き込めます。</p>
+<h3>目標ビンゴとは何ですか？</h3>
+<p>1年の目標をビンゴカードのマスに書き込み、達成したマスに丸をつけていく方法です。縦・横・斜めのいずれか1列がそろえばビンゴです。</p>
+<h3>目標はいくつ書けばいいですか？</h3>
+<p>5×5のカードなら24個（中央はFREE）です。多すぎる場合は4×4（16個）や3×3（9個）を選べます。</p>
+<h3>無料で使えますか？</h3>
+<p>はい、登録不要・無料です。印刷するか、PNG画像として保存できます。</p>
+<h3>達成したマスに丸をつけるには？</h3>
+<p>カードの上の「✓ 達成」に切り替えて、マスをタップすると丸がつきます。達成した数とビンゴの数がカウンターに表示されます。</p>
+<h3>作ったカードは保存されますか？</h3>
+<p>このブラウザにのみ保存されます。別の端末で開くときは「共有リンクをコピー」を使ってください。</p>
+</section>
+</main>
+<footer>© bingocardgo.com · 目標ビンゴ メーカー・<a href="/ja/mandala-chart/">マンダラチャート テンプレート</a>。個人・学校で無料でご利用いただけます。</footer>
+
+<script>
+// 填上 Gumroad 商品链接后，购买入口才会显示，例如 "https://xxx.gumroad.com/l/2027-goal-bingo"
+const GUMROAD_URL = ""; // 日本語版のPDFはまだないので非表示
+const IDEAS={
+health:["5kmを走る","1か月、毎日水を多めに飲む","1週間、毎日1万歩あるく","ヨガを始める","週5日は自炊する","1か月、23時までに寝る","新しいスポーツに挑戦","30日間の筋トレチャレンジ","健康診断を受ける","海で泳ぐ","新しい山に登る","新しい料理を5つ覚える","1か月ジュースを控える","2週間、毎朝ストレッチ","ダンス教室に行く"],
+money:["生活防衛資金を貯める","借金をひとつ完済する","10万円貯金する","つみたて投資を始める","1か月、家計簿をつける","昇給を相談する","履歴書を更新する","副業を始める","仕事の新しいスキルを学ぶ","お金の本を1冊読む","使っていないサブスクを解約","お金を使わない週末","オンライン講座を受ける","5人と新しくつながる","資格を取る"],
+fun:["行ったことのない国へ行く","週末に小旅行する","ライブに行く","毎月、新しいお店を開拓","キャンプをする","日の出を見る","美術館に行く","新しいカードゲームを覚える","ピクニックをする","脱出ゲームに行く","国立公園を訪れる","1か月、毎日写真を1枚撮る","お笑いライブに行く","誰かにサプライズをする","温泉旅行に行く"],
+growth:["本を12冊読む","新しい言語の単語を100個覚える","日記を始める","楽器の基礎を習う","短い物語を書く","陶芸体験をする","絵を描き始める","1000ピースのパズルを完成","新しいポッドキャストを10本聴く","デジタルデトックスの日","30日間、瞑想する","プログラミングの基礎を学ぶ","ボランティアに参加する","人前で話す","怖いことにひとつ挑戦"],
+home:["毎週、家族に電話する","ひと部屋を断捨離する","植物を育てる","毎月デートの日をつくる","友達を招いてホームパーティー","感謝の手紙を5通書く","昔の友人に連絡する","フォトアルバムを作る","クローゼットを整理する","家の修理をひとつ覚える","家族でゲームの夜","パンを手作りする","部屋の模様替えをする","誕生日カードを送る","新しい友達をつくる"]
+};
+const COLORS=[["#1f3a5f","#e8eef6"],["#b23a48","#fbe9eb"],["#2f6f4f","#e7f3ec"],["#6b3fa0","#f0e9f8"],["#d9772b","#fdf0e4"],["#222222","#f2f2f2"],["#c2557a","#fbe8ef"],["#1d7f8c","#e3f4f6"]];
+let state={title:"わたしの2027年ビンゴ",size:5,cells:[],done:[],color:0,letters:true,cat:"mix"};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=c=>c==="mix"?Object.values(IDEAS).flat():IDEAS[c];
+const hasFree=()=>state.size===5;
+function build(){
+  const n=state.size*state.size, own=$("goals").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const need=n-(hasFree()?1:0);
+  let list=own.slice(0,need);
+  const extra=shuffle(pool(state.cat).filter(x=>!list.includes(x)));
+  while(list.length<need&&extra.length)list.push(extra.shift());
+  list=shuffle(list);
+  if(hasFree())list.splice(Math.floor(n/2),0,"FREE");
+  state.cells=list;state.done=new Array(n).fill(false);
+  if(hasFree())state.done[Math.floor(n/2)]=true;
+  render();save();
+}
+function render(){
+  const c=COLORS[state.color];document.documentElement.style.setProperty("--c1",c[0]);document.documentElement.style.setProperty("--c2",c[1]);
+  $("cardTitle").textContent=state.title;
+  const g=$("grid"),L=$("lettersRow");g.style.gridTemplateColumns=`repeat(${state.size},1fr)`;
+  const showL=state.letters&&state.size===5;L.style.display=showL?"grid":"none";L.style.gridTemplateColumns="repeat(5,1fr)";
+  L.innerHTML=showL?"BINGO".split("").map(x=>`<div>${x}</div>`).join(""):"";
+  g.innerHTML="";
+  state.cells.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="cell";
+    const free=hasFree()&&i===Math.floor(state.cells.length/2);
+    if(free){d.classList.add("free");d.textContent="FREE";}
+    else{d.textContent=t;d.contentEditable=mode==="edit"?"true":"false";d.spellcheck=false;
+      d.addEventListener("input",()=>{state.cells[i]=d.textContent;save()});
+      d.addEventListener("click",()=>{if(mode==="done")toggle(i,d)});
+      d.addEventListener("dblclick",e=>{if(mode==="edit"){e.preventDefault();toggle(i,d)}});}
+    if(state.done[i]&&!free)d.classList.add("done");
+    g.appendChild(d);
+  });
+  document.querySelectorAll(".sw").forEach((s,i)=>s.classList.toggle("on",i===state.color));
+  progress(false);
+}
+let mode="edit",lastBingos=-1;
+function setMode(m){mode=m;$("mEdit").classList.toggle("on",m==="edit");$("mDone").classList.toggle("on",m==="done");document.body.classList.toggle("markmode",m==="done");
+  $("modeHint").textContent=m==="edit"?"マスをタップして目標を書きます。達成したら「✓ 達成」に切り替えましょう。":"マスをタップすると丸がつきます。もう一度タップで取り消し。";render()}
+function countBingos(){const n=state.size,d=state.done;let b=0;const ok=a=>a.every(i=>d[i]);
+  for(let r=0;r<n;r++){if(ok([...Array(n)].map((_,k)=>r*n+k)))b++;if(ok([...Array(n)].map((_,k)=>k*n+r)))b++}
+  if(ok([...Array(n)].map((_,k)=>k*n+k)))b++;if(ok([...Array(n)].map((_,k)=>k*n+(n-1-k))))b++;return b}
+function progress(celebrate){const free=hasFree()?Math.floor(state.cells.length/2):-1;const total=state.cells.length-(free>=0?1:0);
+  const done=state.done.filter((x,i)=>x&&i!==free).length;const b=countBingos();
+  $("prog").innerHTML=`${done} / ${total} 達成`+(b?`<span class="bg">${b} ビンゴ</span>`:"");
+  if(celebrate&&lastBingos>=0&&b>lastBingos){const t=$("toast");t.textContent=b===2*state.size+2?"🏆 全マス達成！":"🎉 ビンゴ！";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+  lastBingos=b}
+function toggle(i,d){state.done[i]=!state.done[i];d.classList.toggle("done",state.done[i]);window.getSelection&&window.getSelection().removeAllRanges();progress(true);save()}
+function save(){try{localStorage.setItem("bingo2027ja",JSON.stringify(state))}catch(e){}}
+function msg(t){$("msg").textContent=t;setTimeout(()=>{$("msg").textContent=""},3000)}
+function encode(){const s={t:state.title,s:state.size,c:state.cells,d:state.done.map(x=>x?1:0).join(""),k:state.color,l:state.letters?1:0};return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}
+function decode(h){try{const s=JSON.parse(decodeURIComponent(escape(atob(h))));return{title:s.t,size:s.s,cells:s.c,done:s.d.split("").map(x=>x==="1"),color:s.k||0,letters:!!s.l,cat:"mix"}}catch(e){return null}}
+function wrap(ctx,text,maxW){const cjk=/[\u3000-\u9fff\uff00-\uffef]/.test(text);const words=cjk?Array.from(text.replace(/\s+/g,"")):text.split(/\s+/),sp=cjk?"":" ",lines=[];let line="";for(const w of words){const t=line?line+sp+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function png(){
+  const N=state.size,W=1200,pad=60,gap=12,cell=(W-pad*2-gap*(N-1))/N,showL=state.letters&&N===5;
+  const top=170+(showL?cell*0.5+gap:0),H=top+N*cell+(N-1)*gap+pad+30;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const [c1,c2]=COLORS[state.color];
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);
+  x.fillStyle=c1;x.textAlign="center";x.textBaseline="middle";x.font="600 64px Fredoka,Nunito,'M PLUS Rounded 1c',Arial";x.fillText(state.title,W/2,85);
+  x.fillStyle="#5b6672";x.font="600 28px Nunito,'M PLUS Rounded 1c',Arial";x.fillText("達成したマスに丸をつけよう。1列そろえばビンゴ！",W/2,140);
+  if(showL){"BINGO".split("").forEach((ch,i)=>{const X=pad+i*(cell+gap);rr(x,X,170,cell,cell*0.5,14);x.fillStyle=c1;x.fill();x.fillStyle="#fff";x.font="600 60px Fredoka,'M PLUS Rounded 1c',Arial";x.fillText(ch,X+cell/2,170+cell*0.25)})}
+  state.cells.forEach((t,i)=>{
+    const r=Math.floor(i/N),c=i%N,X=pad+c*(cell+gap),Y=top+r*(cell+gap),free=hasFree()&&i===Math.floor(N*N/2);
+    rr(x,X,Y,cell,cell,14);x.fillStyle=free?c1:c2;x.fill();x.lineWidth=4;x.strokeStyle=c1;x.stroke();
+    x.fillStyle=free?"#fff":"#1d232b";let fs=N===5?30:N===4?36:44;x.font=(free?"600 ":"700 ")+fs+"px "+(free?"Fredoka,":"Nunito,")+"'M PLUS Rounded 1c',Arial";
+    if(state.done[i]&&!free){x.beginPath();x.arc(X+cell/2,Y+cell/2,cell*0.4,0,Math.PI*2);x.lineWidth=8;x.strokeStyle="rgba(226,163,59,.75)";x.stroke();x.fillStyle="#1d232b";}
+    let lines=wrap(x,t,cell-28);const tooWide=()=>lines.some(l=>x.measureText(l).width>cell-20);while((lines.length*fs*1.2>cell-40||tooWide())&&fs>14){fs-=2;x.font=(free?"600 ":"700 ")+fs+"px "+(free?"Fredoka,":"Nunito,")+"'M PLUS Rounded 1c',Arial";lines=wrap(x,t,cell-28)}
+    lines.forEach((ln,k)=>x.fillText(ln,X+cell/2,Y+cell/2+(k-(lines.length-1)/2)*fs*1.2));
+  });
+  x.fillStyle="#9aa4ae";x.font="600 22px Nunito,'M PLUS Rounded 1c',Arial";x.fillText("bingocardgo.com",W/2,H-30);
+  const a=document.createElement("a");a.download="mokuhyo-bingo-2027.png";a.href=cv.toDataURL("image/png");a.click();
+}
+function init(){
+  $("sw").innerHTML=COLORS.map((c,i)=>`<div class="sw" title="Color ${i+1}" style="background:${c[0]}" data-i="${i}"></div>`).join("");
+  $("sw").addEventListener("click",e=>{if(e.target.dataset.i){state.color=+e.target.dataset.i;render();save()}});
+  let loaded=null;
+  if(location.hash.length>1)loaded=decode(location.hash.slice(1));
+  if(!loaded){try{loaded=JSON.parse(localStorage.getItem("bingo2027ja"))}catch(e){}}
+  if(loaded&&loaded.cells&&loaded.cells.length===loaded.size*loaded.size){state=Object.assign(state,loaded)}
+  $("title").value=state.title;$("size").value=state.size;$("letters").checked=state.letters;$("cat").value=state.cat||"mix";
+  if(state.cells.length)render();else build();
+  $("title").addEventListener("input",e=>{state.title=e.target.value||"わたしの2027年ビンゴ";render();save()});
+  $("size").addEventListener("change",e=>{state.size=+e.target.value;build()});
+  $("cat").addEventListener("change",e=>{state.cat=e.target.value});
+  $("letters").addEventListener("change",e=>{state.letters=e.target.checked;render();save()});
+  $("make").addEventListener("click",build);
+  $("mEdit").addEventListener("click",()=>setMode("edit"));$("mDone").addEventListener("click",()=>setMode("done"));setMode("edit");
+  $("shuffle").addEventListener("click",()=>{const free=hasFree()?Math.floor(state.cells.length/2):-1;const pairs=state.cells.map((t,i)=>[t,state.done[i]]).filter((_,i)=>i!==free);const s=shuffle(pairs);if(free>=0)s.splice(free,0,["FREE",true]);state.cells=s.map(p=>p[0]);state.done=s.map(p=>p[1]);render();save()});
+  $("blank").addEventListener("click",()=>{const f=hasFree()?Math.floor(state.cells.length/2):-1;state.cells=state.cells.map((_,i)=>i===f?"FREE":"");state.done=state.cells.map((_,i)=>i===f);render();save();msg("白紙のカードができました。印刷して手書きで目標を書き込めます。")});
+  $("png").addEventListener("click",()=>{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(png)});
+  $("print").addEventListener("click",()=>window.print());
+  $("share").addEventListener("click",()=>{const u=location.origin+location.pathname+"#"+encode();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>msg("リンクをコピーしました。")).catch(()=>{prompt("このリンクをコピーしてください：",u)})});
+  $("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");
+}
+init();
+if(GUMROAD_URL){$("buyLink").href=GUMROAD_URL;$("buy").style.display="block";}
+</script>
+</body>
+</html>
