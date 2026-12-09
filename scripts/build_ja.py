@@ -104,7 +104,6 @@ R = [
   '<p>カードの上の「✓ 達成」に切り替えて、マスをタップすると丸がつきます。達成した数とビンゴの数がカウンターに表示されます。</p>'),
  ('<h3>Is my card saved?</h3>', '<h3>作ったカードは保存されますか？</h3>'),
  ('<p>It is saved in this browser only. Use "Copy share link" to open the same card on another device.</p>', '<p>このブラウザにのみ保存されます。別の端末で開くときは「共有リンクをコピー」を使ってください。</p>'),
- ('<footer>© bingocardgo.com · 2027 Bingo Card Generator. Free to use for personal and classroom goal cards. · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></footer>', '<footer>© bingocardgo.com · 目標ビンゴ メーカー・<a href="/ja/mandala-chart/">マンダラチャート テンプレート</a>。個人・学校で無料でご利用いただけます。 · <a href="/ja/about/">このサイトについて</a> · <a href="/ja/privacy/">プライバシーポリシー</a></footer>'),
  ('const GUMROAD_URL = "https://stephenzy2.gumroad.com/l/2027-goal-bingo";', 'const GUMROAD_URL = ""; // 日本語版のPDFはまだないので非表示'),
  ('title:"My 2027 Bingo"', 'title:"わたしの2027年ビンゴ"'),
  ('"Tap a square to type your goal. Done one? Switch to ✓ Mark done."', '"マスをタップして目標を書きます。達成したら「✓ 達成」に切り替えましょう。"'),
