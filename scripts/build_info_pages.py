@@ -29,9 +29,9 @@ ANALYTICS_END = '''<script defer src="https://www.pvuv.ai/f.js"
 </script>'''
 
 NAV = {
- "en": [("/", "Bingo card"), ("/vision-board-maker/", "Vision board")],
- "fr": [("/fr/", "Bingo"), ("/fr/vision-board/", "Vision board")],
- "ja": [("/ja/", "目標ビンゴ"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/vision-board/", "ビジョンボード")],
+ "en": [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/vision-board-maker/", "Vision board")],
+ "fr": [("/fr/", "Bingo objectifs"), ("/fr/vision-board/", "Vision board")],
+ "ja": [("/ja/", "目標ビンゴ"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/vision-board/", "ビジョンボード")],
 }
 FOOT = {
  "en": ("About", "Privacy"), "fr": ("À propos", "Confidentialité"), "ja": ("このサイトについて", "プライバシーポリシー"),
