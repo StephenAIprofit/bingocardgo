@@ -139,6 +139,8 @@ L = {
 },
 }
 
+BUY = {"en": '<div class="buy" id="buy" hidden><b>Want every chart ready to print?</b><span>Printable pack: 52 week challenge in 5 versions, 100 envelope charts and labels, $1k / $5k / $10k goal charts, sinking funds and a 2027 log. 19 pages, US Letter + A4.</span><a class="btn primary" id="buyLink" href="#" target="_blank" rel="noopener">Get the pack · $3.90</a></div><script>(function(){var U="";if(U){document.getElementById("buyLink").href=U;document.getElementById("buy").hidden=false}})();</script>'}
+
 CURRENCIES = [("USD", "$ USD"), ("EUR", "€ EUR"), ("GBP", "£ GBP"), ("CAD", "C$ CAD"), ("AUD", "A$ AUD"), ("CHF", "CHF"), ("JPY", "¥ JPY")]
 
 TPL = r'''<!DOCTYPE html>
@@ -214,6 +216,7 @@ section.seo{{background:#fff;border:1px solid var(--line);border-radius:12px;pad
 section.seo h2{{font-size:21px;margin:0 0 8px;color:#1f3a5f}}section.seo h3{{font-size:16px;margin:16px 0 4px}}
 table.tb{{border-collapse:collapse;margin:8px 0}}table.tb td,table.tb th{{border:1px solid var(--line);padding:6px 12px;font-size:14px;text-align:left}}table.tb th{{background:#e8eef6}}
 footer{{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}}footer a{{color:var(--muted)}}
+.buy{{margin-top:14px;border:1.5px solid #e3d3a8;background:#fdf8ec;border-radius:10px;padding:12px}}.buy b{{display:block;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;color:#1f3a5f}}.buy span{{display:block;font-size:12.5px;color:#5b6672;margin:2px 0 9px}}.buy a{{display:inline-block;text-decoration:none}}
 #printArea{{display:none}}
 @media (max-width:820px){{.app{{grid-template-columns:1fr}}.stage{{order:-1;padding:12px}}h1{{font-size:25px}}.cell{{min-height:54px}}.cell .a{{font-size:15px}}.sheet .ttl{{font-size:21px}}}}
 @media print{{
@@ -268,6 +271,7 @@ footer{{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
   <h2 style="margin-top:20px">{p2}</h2>
   <div class="row"><button class="btn primary" id="print">{print}</button><button class="btn" id="pngPhone">{png_phone}</button><button class="btn" id="pngPrint">{png_print}</button></div>
   <div class="hint">{h_print}</div>
+  {buy}
 </div>
 <div class="stage">
   <div class="sheet" id="sheet"></div>
@@ -397,6 +401,7 @@ def build(code):
         site=SITE, p_en=PATHS["en"], p_fr=PATHS["fr"], canonical=SITE + path, logo=LOGO, langs=langs,
         ld=json.dumps(ld, ensure_ascii=False), tjson=json.dumps(tj, ensure_ascii=False),
         cur_opts=cur_opts, color_opts=color_opts,
+        buy=BUY.get(code, ""),
         f0=d["foot"][0], f1=d["foot"][1], f2=d["foot"][2], f3=d["foot"][3], f4=d["foot"][4],
         **{k: v for k, v in d.items() if isinstance(v, str)})
     out = os.path.join(root, path.strip("/"), "index.html")
