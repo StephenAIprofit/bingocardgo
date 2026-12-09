@@ -58,6 +58,7 @@ R = [
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
   '<p class="lead">Transforme tes objectifs 2027 en carte bingo. Écris tes propres objectifs ou pioche dans nos idées, choisis une couleur, puis imprime-la ou télécharge-la en image. Gratuit, sans inscription.</p>'),
  ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer.</p>'),
+ ('\n<p class="hira">Learning Japanese in 2027? Start with the free <a href="https://hiragana-chart.com/">hiragana chart</a>, with kana games for practice.</p>', ''),
  ('<h2>1. Your card</h2>', '<h2>1. Ta carte</h2>'),
  ('<label for="title">Title</label>', '<label for="title">Titre</label>'),
  ('value="My 2027 Bingo"', 'value="Mon bingo 2027"'),
@@ -122,7 +123,7 @@ R = [
   '<p>Passe en mode « ✓ Cocher » au-dessus de la carte, puis touche une case pour l\'entourer. Le compteur affiche le nombre d\'objectifs atteints et de bingos.</p>'),
  ('<h3>Is my card saved?</h3>', '<h3>Ma carte est-elle enregistrée ?</h3>'),
  ('<p>It is saved in this browser only. Use "Copy share link" to open the same card on another device.</p>', '<p>Elle est enregistrée uniquement dans ce navigateur. Utilise « Copier le lien » pour l\'ouvrir sur un autre appareil.</p>'),
- ('<footer>© bingocardgo.com · 2027 Bingo Card Generator. Free to use for personal and classroom goal cards.</footer>', '<footer>© bingocardgo.com · Générateur de bingo 2027. Gratuit pour un usage personnel et en classe.</footer>'),
+ ('<footer>© bingocardgo.com · 2027 Bingo Card Generator. Free to use for personal and classroom goal cards. · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></footer>', '<footer>© bingocardgo.com · Générateur de bingo 2027. Gratuit pour un usage personnel et en classe. · <a href="/fr/about/">À propos</a> · <a href="/fr/privacy/">Confidentialité</a></footer>'),
  # script strings
  ('const GUMROAD_URL = "https://stephenzy2.gumroad.com/l/2027-goal-bingo";', 'const GUMROAD_URL = ""; // pas de pack PDF en français pour l\'instant'),
  ('title:"My 2027 Bingo"', 'title:"Mon bingo 2027"'),

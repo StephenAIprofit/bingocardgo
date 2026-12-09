@@ -109,7 +109,7 @@ L["en"] = {
          ("What size is the phone wallpaper?","1080 × 1920 pixels, which fits most phones. The A4 version is sized for printing."),
          ("Can I make a vision board without photos?","Yes. Empty photo tiles show a soft color block with a word.")],
  "app_name": "2027 Vision Board Maker", "app_desc": "Free online vision board maker with templates, phone wallpaper and A4 print export.",
- "footer": '© bingocardgo.com · <a href="/">2027 Bingo Card Generator</a> · 2027 Vision Board Maker',
+ "footer": '© bingocardgo.com · <a href="/">2027 Bingo Card Generator</a> · 2027 Vision Board Maker · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a>',
 }
 L["fr"] = dict(L["en"])
 L["fr"].update({
@@ -169,7 +169,7 @@ L["fr"].update({
          ("Quelle est la taille du fond d'écran ?","1080 × 1920 pixels, adapté à la plupart des téléphones."),
          ("Peut-on faire un vision board sans photos ?","Oui. Les cases photo vides affichent un aplat de couleur avec un mot.")],
  "app_name": "Vision board 2027", "app_desc": "Créateur de vision board gratuit en ligne : modèles, fond d'écran et impression A4.",
- "footer": '© bingocardgo.com · <a href="/fr/">Bingo 2027</a> · Vision board 2027',
+ "footer": '© bingocardgo.com · <a href="/fr/">Bingo 2027</a> · Vision board 2027 · <a href="/fr/about/">À propos</a> · <a href="/fr/privacy/">Confidentialité</a>',
 })
 L["ja"] = dict(L["en"])
 L["ja"].update({
@@ -232,7 +232,7 @@ L["ja"].update({
          ("スマホの待ち受けのサイズは？","1080×1920ピクセルで、ほとんどのスマホに合うサイズです。"),
          ("写真がなくても作れますか？","作れます。写真のないマスは淡い色と言葉で表示されます。")],
  "app_name": "ビジョンボード作成ツール", "app_desc": "テンプレートに写真と言葉を入れて、スマホ待ち受けやA4印刷用に保存できる無料ツール。",
- "footer": '© bingocardgo.com · <a href="/ja/">目標ビンゴ</a> · <a href="/ja/mandala-chart/">マンダラチャート</a> · ビジョンボード作成ツール',
+ "footer": '© bingocardgo.com · <a href="/ja/">目標ビンゴ</a> · <a href="/ja/mandala-chart/">マンダラチャート</a> · ビジョンボード作成ツール · <a href="/ja/about/">このサイトについて</a> · <a href="/ja/privacy/">プライバシーポリシー</a>',
 })
 
 PAGE = r'''<!DOCTYPE html>
