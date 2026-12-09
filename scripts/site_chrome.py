@@ -9,11 +9,11 @@ It is safe to run again: it replaces the nav and the menu each time.
 import os, re, sys
 
 NAV = {
-    "en": [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/savings-challenge/", "Savings challenge"), ("/vision-board-maker/", "Vision board")],
-    "fr": [("/fr/", "Bingo objectifs"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/vision-board/", "Vision board")],
+    "en": [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
+    "fr": [("/fr/", "Bingo objectifs"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
     "ja": [("/ja/", "目標ビンゴ"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
 }
-BP = {"en": 900, "fr": 820, "ja": 1000}
+BP = {"en": 1000, "fr": 900, "ja": 1000}
 MENU_LABEL = {"en": "Menu", "fr": "Menu", "ja": "メニュー"}
 
 CSS = ('<style id="mm-css">'
