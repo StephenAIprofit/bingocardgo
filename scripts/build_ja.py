@@ -36,7 +36,7 @@ R = [
  ('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n<meta property="og:locale" content="ja_JP">'),
  ('family=Fredoka:wght@500;600;700&family=Nunito', 'family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito'),
  ('<a class="logo" href="/"', '<a class="logo" href="/ja/"'),
- ('<a href="#how">How to</a><a href="#ideas">Goal ideas</a><a href="/vision-board-maker/">Vision board</a>', '<a href="#how">使い方</a><a href="/ja/mandala-chart/">マンダラチャート</a><a href="/ja/vision-board/">ビジョンボード</a>'),
+ ('<a class="on" href="/">Goal bingo</a><a href="/new-years-eve-bingo/">NYE bingo</a><a href="/vision-board-maker/">Vision board</a>', '<a class="on" href="/ja/">目標ビンゴ</a><a href="/ja/mandala-chart/">マンダラチャート</a><a href="/ja/bonenkai-bingo/">忘年会ビンゴ</a><a href="/ja/vision-board/">ビジョンボード</a>'),
  ('<h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>', '<h1>2027年の目標ビンゴを作ろう（無料）</h1>'),
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
   '<p class="lead">2027年の目標をビンゴカードにしましょう。自分の目標を書くか、例から選んでマスを埋め、色を選んだら印刷または画像で保存できます。登録不要・無料。もっと細かく計画したい人は<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。</p>'),
