@@ -139,6 +139,8 @@ L = {
 },
 }
 
+BUY = {"en": '<a class="pk-mini" href="#pack">Printable pack · 19 pages <b>$3.90 ↓</b></a>'}
+
 CURRENCIES = [("USD", "$ USD"), ("EUR", "€ EUR"), ("GBP", "£ GBP"), ("CAD", "C$ CAD"), ("AUD", "A$ AUD"), ("CHF", "CHF"), ("JPY", "¥ JPY")]
 
 TPL = r'''<!DOCTYPE html>
@@ -268,6 +270,7 @@ footer{{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
   <h2 style="margin-top:20px">{p2}</h2>
   <div class="row"><button class="btn primary" id="print">{print}</button><button class="btn" id="pngPhone">{png_phone}</button><button class="btn" id="pngPrint">{png_print}</button></div>
   <div class="hint">{h_print}</div>
+  {buy}
 </div>
 <div class="stage">
   <div class="sheet" id="sheet"></div>
@@ -397,6 +400,7 @@ def build(code):
         site=SITE, p_en=PATHS["en"], p_fr=PATHS["fr"], canonical=SITE + path, logo=LOGO, langs=langs,
         ld=json.dumps(ld, ensure_ascii=False), tjson=json.dumps(tj, ensure_ascii=False),
         cur_opts=cur_opts, color_opts=color_opts,
+        buy=BUY.get(code, ""),
         f0=d["foot"][0], f1=d["foot"][1], f2=d["foot"][2], f3=d["foot"][3], f4=d["foot"][4],
         **{k: v for k, v in d.items() if isinstance(v, str)})
     out = os.path.join(root, path.strip("/"), "index.html")
