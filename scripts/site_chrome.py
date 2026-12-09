@@ -9,9 +9,9 @@ It is safe to run again: it replaces the nav and the menu each time.
 import os, re, sys
 
 NAV = {
-    "en": [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
-    "fr": [("/fr/", "Bingo objectifs"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
-    "ja": [("/ja/", "目標ビンゴ"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
+    "en": [("/", "Home"), ("/new-years-eve-bingo/", "NYE bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
+    "fr": [("/fr/", "Accueil"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
+    "ja": [("/ja/", "ホーム"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
 }
 BP = {"en": 1000, "fr": 900, "ja": 1000}
 FOOT = {
@@ -72,13 +72,15 @@ def pack_banner(path):
             f'<p class="pk-s">Secure checkout on Gumroad</p></div></section>\n')
 
 
+HOME_ICON = ('<svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V20h13V9"/><path d="M10 20v-5.5h4V20"/></svg>')
 MENU_LABEL = {"en": "Menu", "fr": "Menu", "ja": "メニュー"}
 
 CSS = ('<style id="mm-css">'
        'header{position:relative}'
        '.mbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:10px;border:1.5px solid #d6dde6;border-radius:10px;background:#fff;color:#1f3a5f;cursor:pointer;padding:0}'
        '.mbtn svg{width:20px;height:20px}'
-       '.top nav a.on{color:#1f3a5f}.top nav a{white-space:nowrap}'
+       '.top nav a.on{color:#1f3a5f}.top nav a{white-space:nowrap}.top nav a .hi{width:15px;height:15px;vertical-align:-2px;margin-right:5px}'
        '@media (max-width:BPpx){'
        '.top nav{display:none!important}'
        '.mbtn{display:inline-flex}'
@@ -112,9 +114,10 @@ def lang_of(path):
 
 def apply(html, path):
     lang = lang_of(path)
+    home = HOME_ICON
     nav = "".join(
-        f'<a class="on" href="{h}">{t}</a>' if h == path else f'<a href="{h}">{t}</a>'
-        for h, t in NAV[lang])
+        (f'<a class="on" href="{h}">' if h == path else f'<a href="{h}">') + (home if i == 0 else "") + f'{t}</a>'
+        for i, (h, t) in enumerate(NAV[lang]))
     html, n = re.subn(r"<nav>.*?</nav>", "<nav>" + nav + "</nav>", html, count=1, flags=re.S)
     if not n:
         return html, False
