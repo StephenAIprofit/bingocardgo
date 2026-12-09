@@ -14,3 +14,9 @@ Vision board pages (EN / FR / JA) are generated from one template and the langua
 ```
 python3 scripts/build_vision_board.py .
 ```
+
+About and Privacy pages (EN / FR / JA):
+
+```
+python3 scripts/build_info_pages.py .
+```
