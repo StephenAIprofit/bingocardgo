@@ -27,7 +27,13 @@ Savings challenge pages (EN `/savings-challenge/` + FR `/fr/defi-52-semaines/`):
 python3 scripts/build_savings.py .
 ```
 
-`ja/fuutou-chokin/`, `ja/bonenkai-bingo/` and `new-years-eve-bingo/` are standalone pages and are edited directly.
+Wheel of life pages (EN `/wheel-of-life/` + FR `/fr/roue-de-la-vie/`):
+
+```
+python3 scripts/build_wheel.py .
+```
+
+`habit-tracker/`, `ja/fuutou-chokin/`, `ja/bonenkai-bingo/` and `new-years-eve-bingo/` are standalone pages and are edited directly.
 
 **Always run this last.** It writes the shared top navigation and the mobile menu into every page:
 

@@ -68,4 +68,15 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bingocardgo.com/savings-challenge/"/>
 </url>
 <url><loc>https://www.bingocardgo.com/ja/fuutou-chokin/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.bingocardgo.com/wheel-of-life/</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/wheel-of-life/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/roue-de-la-vie/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.bingocardgo.com/wheel-of-life/"/>
+</url>
+<url><loc>https://www.bingocardgo.com/fr/roue-de-la-vie/</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/wheel-of-life/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/roue-de-la-vie/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.bingocardgo.com/wheel-of-life/"/>
+</url>
+<url><loc>https://www.bingocardgo.com/habit-tracker/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
