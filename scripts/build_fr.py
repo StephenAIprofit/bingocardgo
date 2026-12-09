@@ -122,7 +122,6 @@ R = [
   '<p>Passe en mode « ✓ Cocher » au-dessus de la carte, puis touche une case pour l\'entourer. Le compteur affiche le nombre d\'objectifs atteints et de bingos.</p>'),
  ('<h3>Is my card saved?</h3>', '<h3>Ma carte est-elle enregistrée ?</h3>'),
  ('<p>It is saved in this browser only. Use "Copy share link" to open the same card on another device.</p>', '<p>Elle est enregistrée uniquement dans ce navigateur. Utilise « Copier le lien » pour l\'ouvrir sur un autre appareil.</p>'),
- ('<footer>© bingocardgo.com · 2027 Bingo Card Generator. Free to use for personal and classroom goal cards. · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></footer>', '<footer>© bingocardgo.com · Générateur de bingo 2027. Gratuit pour un usage personnel et en classe. · <a href="/fr/about/">À propos</a> · <a href="/fr/privacy/">Confidentialité</a></footer>'),
  # script strings
  ('const GUMROAD_URL = "https://stephenzy2.gumroad.com/l/2027-goal-bingo";', 'const GUMROAD_URL = ""; // pas de pack PDF en français pour l\'instant'),
  ('title:"My 2027 Bingo"', 'title:"Mon bingo 2027"'),
