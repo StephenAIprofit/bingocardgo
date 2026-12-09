@@ -28,6 +28,50 @@ FOOT_CSS = ('footer.sf{border-top:1px solid #d6dde6;background:#fff;margin-top:3
             '.sf .fm a{color:#5b6672;font-weight:600}.sf .fm i{width:3px;height:3px;border-radius:50%;background:#9aa4ae}'
             '.sf .fc{margin:0;color:#8a94a0;font-size:12px}'
             '@media (max-width:600px){.sf .fl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;max-width:340px;margin:0 auto 18px}}')
+# Printable pack banner, shown right under the tool on these pages only
+PACKS = {
+    "/": ("goal-bingo", "2027 Goal Bingo Printable Pack", "$4.90", "https://stephenzy2.gumroad.com/l/2027-goal-bingo",
+          ["12 blank cards in 6 colors, plus 4×4 and 3×3 cards", "10 ready-made goal cards: health, money, travel and more", "Monthly progress tracker and year-end review"], "28 pages"),
+    "/habit-tracker/": ("habit-tracker", "2027 Habit Tracker Printable Pack", "$3.90", "https://stephenzy2.gumroad.com/l/2027-habit-tracker",
+          ["12 monthly trackers dated for 2027, up to 15 habits each", "3 year-at-a-glance pages and 2 thirty-day challenges", "Habit planner and monthly review page"], "21 pages"),
+    "/savings-challenge/": ("savings-challenge", "2027 Savings Challenge Printable Pack", "$3.90", "https://stephenzy2.gumroad.com/l/2027-savings-challenge",
+          ["52 week challenge in 5 versions, dated for 2027", "100 envelope charts plus 100 cut-out envelope labels", "$1,000 / $5,000 / $10,000 goal charts, sinking funds and a savings log"], "19 pages"),
+}
+PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
+            'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
+            '.pk img{width:100%;height:auto;display:block;border-radius:10px}'
+            '.pk .pk-k{margin:0 0 4px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b8902f}'
+            '.pk h2{margin:0 0 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:23px;line-height:1.25;color:#1f3a5f}'
+            '.pk ul{margin:0 0 10px;padding:0;list-style:none;font-size:14.5px;color:#1d232b}'
+            '.pk li{position:relative;padding-left:22px;margin:4px 0;line-height:1.45}'
+            '.pk li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2.5px solid #3f6b55;border-bottom:2.5px solid #3f6b55;transform:rotate(-45deg)}'
+            '.pk .pk-m{margin:0;font-size:13px;color:#5b6672}'
+            '.pk .pk-b{text-align:center;min-width:190px}'
+            '.pk .pk-p{margin:0 0 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:34px;line-height:1;color:#1f3a5f}'
+            '.pk .pk-btn{display:block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;'
+            'padding:14px 24px;border-radius:11px;box-shadow:0 4px 0 #a9852f;transition:transform .1s,box-shadow .1s}'
+            '.pk .pk-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 #a9852f}.pk .pk-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a9852f}'
+            '.pk .pk-s{margin:8px 0 0;font-size:12px;color:#8a94a0}'
+            '.pk-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 13px;border:1.5px solid #e8d7a6;'
+            'background:#fdf8ec;border-radius:10px;text-decoration:none;color:#1f3a5f;font-weight:700;font-size:14px}'
+            '.pk-mini b{font-family:"Fredoka",sans-serif;font-weight:600;color:#b8902f;white-space:nowrap}.pk-mini:hover{border-color:#c9a24b}'
+            '@media (max-width:820px){.pk{grid-template-columns:1fr;gap:16px;padding:16px;text-align:left}.pk img{max-width:460px;margin:0 auto}'
+            '.pk .pk-b{min-width:0}.pk .pk-p{font-size:30px}.pk h2{font-size:21px}}')
+
+
+def pack_banner(path):
+    p = PACKS.get(path)
+    if not p:
+        return ""
+    slug, name, price, url, bullets, pages = p
+    lis = "".join(f"<li>{b}</li>" for b in bullets)
+    return (f'<section class="pk" id="pack" aria-label="Printable pack">'
+            f'<img src="/img/packs/{slug}.jpg" alt="Pages from the {name}" width="720" height="480" loading="lazy">'
+            f'<div><p class="pk-k">Printable pack</p><h2>{name}</h2><ul>{lis}</ul><p class="pk-m">{pages} · US Letter + A4 · instant download</p></div>'
+            f'<div class="pk-b"><p class="pk-p">{price}</p><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">Get the pack</a>'
+            f'<p class="pk-s">Secure checkout on Gumroad</p></div></section>\n')
+
+
 MENU_LABEL = {"en": "Menu", "fr": "Menu", "ja": "メニュー"}
 
 CSS = ('<style id="mm-css">'
@@ -48,7 +92,7 @@ CSS = ('<style id="mm-css">'
 BTN = ('<button class="mbtn" type="button" aria-label="{label}" aria-expanded="false" '
        'onclick="var h=this.closest(\'header\'),o=h.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">'
        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')
-JS = ('<script id="mm-js">document.addEventListener("click",function(e){var h=document.querySelector("header.open");'
+JS = ('<script id="mm-js">document.addEventListener("click",function(e){var a=e.target.closest("[data-pack]");if(a){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"pack_click",pack:a.getAttribute("data-pack")})}});document.addEventListener("click",function(e){var h=document.querySelector("header.open");'
       'if(h&&!e.target.closest(".mbtn")&&!e.target.closest("header nav")){h.classList.remove("open");var b=h.querySelector(".mbtn");if(b)b.setAttribute("aria-expanded","false")}});</script>')
 
 
@@ -91,7 +135,13 @@ def apply(html, path):
               f'<div class="fm"><a href="{au}">{al}</a><i></i><a href="{pu}">{pl}</a></div>'
               f'<p class="fc">© bingocardgo.com · {tag}</p></div></footer>')
     html = re.sub(r"<footer[^>]*>.*?</footer>", footer, html, count=1, flags=re.S)
-    html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS, 1)
+    html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS, 1)
+    html = re.sub(r'<section class="pk".*?</section>\n?', "", html, flags=re.S)
+    b = pack_banner(path)
+    if b:
+        i = html.find('<section class="seo"')
+        assert i > 0, path
+        html = html[:i] + b + html[i:]
     html = html.replace("</body>", JS + "\n</body>", 1)
     return html, True
 
