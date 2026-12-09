@@ -20,3 +20,19 @@ About and Privacy pages (EN / FR / JA):
 ```
 python3 scripts/build_info_pages.py .
 ```
+
+Savings challenge pages (EN `/savings-challenge/` + FR `/fr/defi-52-semaines/`):
+
+```
+python3 scripts/build_savings.py .
+```
+
+`ja/fuutou-chokin/`, `ja/bonenkai-bingo/` and `new-years-eve-bingo/` are standalone pages and are edited directly.
+
+**Always run this last.** It writes the shared top navigation and the mobile menu into every page:
+
+```
+python3 scripts/site_chrome.py .
+```
+
+To change the menu items, edit `NAV` in `scripts/site_chrome.py`.
