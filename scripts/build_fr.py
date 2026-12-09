@@ -57,7 +57,7 @@ R = [
  ('<h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>', '<h1>Bingo 2027 : crée ta carte bingo objectifs gratuite</h1>'),
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
   '<p class="lead">Transforme tes objectifs 2027 en carte bingo. Écris tes propres objectifs ou pioche dans nos idées, choisis une couleur, puis imprime-la ou télécharge-la en image. Gratuit, sans inscription.</p>'),
- ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer.</p>'),
+ ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print. Hosting a party? Print free <a href="/new-years-eve-bingo/">New Year\'s Eve bingo cards</a>.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer.</p>'),
  ('\n<p class="hira">Learning Japanese in 2027? Start with the free <a href="https://hiragana-chart.com/">hiragana chart</a>, with kana games for practice.</p>', ''),
  ('<h2>1. Your card</h2>', '<h2>1. Ta carte</h2>'),
  ('<label for="title">Title</label>', '<label for="title">Titre</label>'),
