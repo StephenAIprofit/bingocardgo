@@ -36,12 +36,20 @@ PACKS = {
           ["12 monthly trackers dated for 2027, up to 15 habits each", "3 year-at-a-glance pages and 2 thirty-day challenges", "Habit planner and monthly review page"], "21 pages"),
     "/savings-challenge/": ("savings-challenge", "2027 Savings Challenge Printable Pack", "$3.90", "https://stephenzy2.gumroad.com/l/2027-savings-challenge",
           ["52 week challenge in 5 versions, dated for 2027", "100 envelope charts plus 100 cut-out envelope labels", "$1,000 / $5,000 / $10,000 goal charts, sinking funds and a savings log"], "19 pages"),
+    "/ja/mandala-chart/": ("mandala-chart", "マンダラチャート 印刷テンプレート集", "¥1,000", "https://coconala.com/contents_market/pictures/cmxh4dq120bw48h0i7313knup",
+          ["空白シート4色＋モノクロ、3×3の整理シート", "81マスすべて埋まった記入例5種（仕事・受験・スポーツ・副業・健康）", "行動計画シートと、月次・年間ふりかえりシート"], "",
+          {"kick": "印刷用テンプレート集", "meta": "A4・全16ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
+           "secure": "ココナラのコンテンツマーケットで販売中", "alt": "マンダラチャート 印刷テンプレート集のページ", "aria": "印刷用テンプレート集"}),
+    "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://stephenzy2.gumroad.com/l/roue-de-la-vie",
+          ["Roues à 8, 10 et 12 domaines, et roue aujourd'hui / objectif", "Questions par domaine et plan d'action sur 90 jours", "Suivi trimestriel et bilan de fin d'année"], "",
+          {"kick": "Cahier à imprimer", "meta": "14 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
+           "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Roue de la vie", "aria": "Cahier à imprimer"}),
 }
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
             '.pk img{width:100%;height:auto;display:block;border-radius:10px}'
             '.pk .pk-k{margin:0 0 4px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b8902f}'
-            '.pk h2{margin:0 0 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:23px;line-height:1.25;color:#1f3a5f}'
+            '.pk h2,.pk li{word-break:auto-phrase}.pk h2{margin:0 0 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:23px;line-height:1.25;color:#1f3a5f}'
             '.pk ul{margin:0 0 10px;padding:0;list-style:none;font-size:14.5px;color:#1d232b}'
             '.pk li{position:relative;padding-left:22px;margin:4px 0;line-height:1.45}'
             '.pk li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2.5px solid #3f6b55;border-bottom:2.5px solid #3f6b55;transform:rotate(-45deg)}'
@@ -63,13 +71,17 @@ def pack_banner(path):
     p = PACKS.get(path)
     if not p:
         return ""
-    slug, name, price, url, bullets, pages = p
+    slug, name, price, url, bullets, pages = p[:6]
+    t = {"kick": "Printable pack", "meta": f"{pages} · US Letter + A4 · instant download", "btn": "Get the pack",
+         "secure": "Secure checkout on Gumroad", "alt": f"Pages from the {name}", "aria": "Printable pack"}
+    if len(p) > 6:
+        t.update(p[6])
     lis = "".join(f"<li>{b}</li>" for b in bullets)
-    return (f'<section class="pk" id="pack" aria-label="Printable pack">'
-            f'<img src="/img/packs/{slug}.jpg" alt="Pages from the {name}" width="720" height="480" loading="lazy">'
-            f'<div><p class="pk-k">Printable pack</p><h2>{name}</h2><ul>{lis}</ul><p class="pk-m">{pages} · US Letter + A4 · instant download</p></div>'
-            f'<div class="pk-b"><p class="pk-p">{price}</p><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">Get the pack</a>'
-            f'<p class="pk-s">Secure checkout on Gumroad</p></div></section>\n')
+    return (f'<section class="pk" id="pack" aria-label="{t["aria"]}">'
+            f'<img src="/img/packs/{slug}.jpg" alt="{t["alt"]}" width="720" height="480" loading="lazy">'
+            f'<div><p class="pk-k">{t["kick"]}</p><h2>{name}</h2><ul>{lis}</ul><p class="pk-m">{t["meta"]}</p></div>'
+            f'<div class="pk-b"><p class="pk-p">{price}</p><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{t["btn"]}</a>'
+            f'<p class="pk-s">{t["secure"]}</p></div></section>\n')
 
 
 HOME_ICON = ('<svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'

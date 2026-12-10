@@ -71,6 +71,7 @@ L = {
          ("Are my answers private?", "Yes. Everything stays in your browser on your device. Nothing is sent to us."),
          ("Is it free?", "Yes, no sign-up.")],
  "app_name": "Wheel of Life Template",
+ "mini": "",
  "foot": ("2027 Bingo Card Generator", "About", "/about/", "Privacy", "/privacy/"),
 },
 "fr": {
@@ -126,6 +127,7 @@ L = {
          ("Mes réponses restent-elles privées ?", "Oui. Tout reste dans ton navigateur, sur ton appareil."),
          ("C'est gratuit ?", "Oui, sans inscription.")],
  "app_name": "Roue de la vie",
+ "mini": '<a class="pk-mini" href="#pack">Cahier à imprimer · 14 pages <b>3,90 € ↓</b></a>',
  "foot": ("Carte de bingo 2027", "À propos", "/fr/about/", "Confidentialité", "/fr/privacy/"),
 },
 }
@@ -239,6 +241,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}f
   <div class="row"><button class="btn primary" id="print">%%print%%</button><button class="btn" id="pngSq">%%png_sq%%</button><button class="btn" id="pngPh">%%png_ph%%</button></div>
   <div class="row"><button class="btn" id="snap">%%snap%%</button><select id="cmp" aria-label="%%cmp%%"></select></div>
   <div class="hint">%%h_print%%</div>
+  %%mini%%
 </div>
 <div class="card">
   <div class="opts"><div><label class="sm" for="title">%%l_title%%</label><input type="text" id="title" maxlength="40"></div><div><label class="sm" for="color">%%l_color%%</label><select id="color">%%color_opts%%</select></div></div>
