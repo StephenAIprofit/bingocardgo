@@ -44,6 +44,14 @@ PACKS = {
           ["Roues à 8, 10 et 12 domaines, et roue aujourd'hui / objectif", "Questions par domaine et plan d'action sur 90 jours", "Suivi trimestriel et bilan de fin d'année"], "",
           {"kick": "Cahier à imprimer", "meta": "14 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
            "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Roue de la vie", "aria": "Cahier à imprimer"}),
+    "/ja/fuutou-chokin/": ("fuutou-chokin", "封筒貯金 印刷セット", "¥1,000", "https://coconala.com/contents_market/pictures/cmxh6267f0fmy6v0istsf6rk9",
+          ["そのまま折れる封筒10種（一万円札が折らずに入るサイズ）", "年間計画表と、月の袋分け記録表", "100封筒チャレンジ記録表と、番号ラベル1〜100"], "",
+          {"kick": "印刷用テンプレート集", "meta": "A4・全20ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
+           "secure": "ココナラのコンテンツマーケットで販売中", "alt": "封筒貯金 印刷セットのページ", "aria": "印刷用テンプレート集"}),
+    "/fr/defi-52-semaines/": ("defi-52-semaines", "Défi 52 semaines 2027 à imprimer", "3,90 €", "https://stephenzy2.gumroad.com/l/defi-52-semaines",
+          ["Défi 52 semaines en 5 versions, daté pour 2027", "Défi 100 enveloppes et 100 étiquettes à découper", "Objectifs 1 000 / 5 000 / 10 000 €, cagnottes et récap de l'année"], "",
+          {"kick": "Cahier à imprimer", "meta": "19 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
+           "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Défi 52 semaines", "aria": "Cahier à imprimer"}),
 }
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
