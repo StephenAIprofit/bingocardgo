@@ -139,7 +139,8 @@ L = {
 },
 }
 
-BUY = {"en": '<a class="pk-mini" href="#pack">Printable pack · 19 pages <b>$3.90 ↓</b></a>'}
+BUY = {"en": '<a class="pk-mini" href="#pack">Printable pack · 19 pages <b>$3.90 ↓</b></a>',
+       "fr": '<a class="pk-mini" href="#pack">Cahier à imprimer · 19 pages <b>3,90 € ↓</b></a>'}
 
 CURRENCIES = [("USD", "$ USD"), ("EUR", "€ EUR"), ("GBP", "£ GBP"), ("CAD", "C$ CAD"), ("AUD", "A$ AUD"), ("CHF", "CHF"), ("JPY", "¥ JPY")]
 
