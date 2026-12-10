@@ -53,7 +53,7 @@ L = {
 <b>Friends:</b> Who did I really talk to this month?<br>
 <b>Personal growth:</b> What have I learned or tried that was new?<br>
 <b>Fun &amp; leisure:</b> When did I last do something only because I enjoy it?</p>
-<p>Turning the gaps into goals? Put them on a <a href="/">2027 goal bingo card</a> or track them daily with the <a href="/habit-tracker/">habit tracker</a>.</p>
+<p>Turning the gaps into goals? Put them on a <a href="/">2027 goal bingo card</a> or track them daily with the <a href="/habit-tracker/">habit tracker</a>. Need ideas for an area? Browse <a href="/new-years-resolution-ideas/">New Year's resolution ideas</a> by category.</p>
 </section>
 <section class="seo" id="faq">
 <h2>FAQ</h2>

@@ -13,6 +13,12 @@ NAV = {
     "fr": [("/fr/", "Accueil"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
     "ja": [("/ja/", "ホーム"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
 }
+# Extra tools, shown in a "More" dropdown at the end of the nav
+MORE = {
+    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list")]),
+    "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100")]),
+}
+CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 BP = {"en": 1000, "fr": 900, "ja": 1000}
 FOOT = {
     "en": ("/about/", "About", "/privacy/", "Privacy", "Free goal-setting tools for 2027"),
@@ -101,8 +107,19 @@ CSS = ('<style id="mm-css">'
        '.mbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:10px;border:1.5px solid #d6dde6;border-radius:10px;background:#fff;color:#1f3a5f;cursor:pointer;padding:0}'
        '.mbtn svg{width:20px;height:20px}'
        '.top nav a.on{color:#1f3a5f}.top nav a{white-space:nowrap}.top nav a .hi{width:15px;height:15px;vertical-align:-2px;margin-right:5px}'
+       '.more{position:relative;display:inline-block;margin-left:16px;vertical-align:baseline}'
+       '.more .mt{border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:700;color:#5b6672;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}'
+       '.more .mt .cr{width:12px;height:12px;flex:none}.more.open .mt .cr{transform:rotate(180deg)}.more .mt.on{color:#1f3a5f}'
+       '.more .mdd{display:none;position:absolute;right:0;top:calc(100% + 12px);background:#fff;border:1px solid #d6dde6;border-radius:10px;box-shadow:0 10px 24px rgba(31,58,95,.14);padding:6px;min-width:200px;z-index:70}'
+       '.more.open .mdd{display:block}'
+       '.top nav .more .mdd a{display:block;margin:0;padding:9px 12px;border-radius:7px;font-size:14px}.top nav .more .mdd a:hover{background:#f3f6fa;color:#1f3a5f}'
        '@media (max-width:BPpx){'
        '.top nav{display:none!important}'
+       'header.open .top nav{align-items:stretch}header.open .top nav .more{margin:0;border-top:1px solid #eef1f5;padding:10px 2px 0}'
+       'header.open .top nav .more .mt{font-size:12px;color:#8a94a0;cursor:default;pointer-events:none}header.open .top nav .more .mt .cr{display:none}'
+       'header.open .top nav .more .mdd{display:block;position:static;border:0;box-shadow:none;padding:0;min-width:0}'
+       'header.open .top nav .more .mdd a{padding:12px 2px;font-size:16px;border-radius:0}'
+       ''
        '.mbtn{display:inline-flex}'
        'header.open .top nav{display:flex!important;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #d6dde6;box-shadow:0 8px 18px rgba(31,58,95,.12);padding:4px 18px 10px;z-index:60}'
        'header.open .top nav a{margin:0;padding:13px 2px;font-size:16px;border-top:1px solid #eef1f5}'
@@ -115,7 +132,8 @@ BTN = ('<button class="mbtn" type="button" aria-label="{label}" aria-expanded="f
        'onclick="var h=this.closest(\'header\'),o=h.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">'
        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')
 JS = ('<script id="mm-js">document.addEventListener("click",function(e){var a=e.target.closest("[data-pack]");if(a){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"pack_click",pack:a.getAttribute("data-pack")})}});document.addEventListener("click",function(e){var h=document.querySelector("header.open");'
-      'if(h&&!e.target.closest(".mbtn")&&!e.target.closest("header nav")){h.classList.remove("open");var b=h.querySelector(".mbtn");if(b)b.setAttribute("aria-expanded","false")}});</script>')
+      'if(h&&!e.target.closest(".mbtn")&&!e.target.closest("header nav")){h.classList.remove("open");var b=h.querySelector(".mbtn");if(b)b.setAttribute("aria-expanded","false")}'
+      'document.querySelectorAll(".more.open").forEach(function(m){if(!m.contains(e.target)){m.classList.remove("open");m.querySelector(".mt").setAttribute("aria-expanded","false")}})});</script>')
 
 
 def page_path(root, f):
@@ -138,6 +156,14 @@ def apply(html, path):
     nav = "".join(
         (f'<a class="on" href="{h}">' if h == path else f'<a href="{h}">') + (home if i == 0 else "") + f'{t}</a>'
         for i, (h, t) in enumerate(NAV[lang]))
+    if lang in MORE:
+        label, items = MORE[lang]
+        cur = any(h == path for h, _ in items)
+        nav += (f'<div class="more"><button class="mt{" on" if cur else ""}" type="button" aria-expanded="false" aria-haspopup="true" '
+                'onclick="var m=this.parentNode,o=m.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">'
+                f'{label}{CARET}</button><div class="mdd">'
+                + "".join((f'<a class="on" href="{h}">' if h == path else f'<a href="{h}">') + f"{t}</a>" for h, t in items)
+                + "</div></div>")
     html, n = re.subn(r"<nav>.*?</nav>", "<nav>" + nav + "</nav>", html, count=1, flags=re.S)
     if not n:
         return html, False
@@ -153,7 +179,7 @@ def apply(html, path):
     else:
         html = html.replace("</nav>", "</nav>" + btn, 1)
     au, al, pu, pl, tag = FOOT[lang]
-    links = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV[lang])
+    links = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV[lang] + (MORE[lang][1] if lang in MORE else []))
     footer = (f'<footer class="sf"><div class="fw"><nav class="fl" aria-label="{ {"en":"Tools","fr":"Outils","ja":"ツール"}[lang] }">{links}</nav>'
               f'<div class="fm"><a href="{au}">{al}</a><i></i><a href="{pu}">{pl}</a></div>'
               f'<p class="fc">© bingocardgo.com · {tag}</p></div></footer>')
