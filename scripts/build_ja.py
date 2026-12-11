@@ -2,6 +2,10 @@
 import re, sys, os
 root = sys.argv[1]
 src = open(f"{root}/index.html", encoding="utf-8").read()
+# the idea list and example card are added per language by home_static.py
+src = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", src, flags=re.S)
+src = re.sub(r"<!--og-->.*?<!--/og-->\n", "", src, flags=re.S)
+src = re.sub(r'<style id="hs-css">.*?</style>\n?', "", src)
 ja = src.replace('hreflang="en" class="on">EN', 'hreflang="en">EN').replace('href="/ja/" hreflang="ja">日本語', 'href="/ja/" hreflang="ja" class="on">日本語')
 
 IDEAS_JA = '''const IDEAS={
@@ -40,7 +44,6 @@ R = [
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
   '<p class="lead">2027年の目標をビンゴカードにしましょう。自分の目標を書くか、例から選んでマスを埋め、色を選んだら印刷または画像で保存できます。登録不要・無料。もっと細かく計画したい人は<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。</p>'),
  ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print. Hosting a party? Print free <a href="/new-years-eve-bingo/">New Year\'s Eve bingo cards</a>. Saving up? Try the <a href="/savings-challenge/">52 week savings challenge</a>. Not sure where to start? Score your <a href="/wheel-of-life/">wheel of life</a> or print a <a href="/habit-tracker/">habit tracker</a>. Need ideas? Browse <a href="/new-years-resolution-ideas/">150 New Year\'s resolution ideas</a> or start a <a href="/bucket-list-ideas/">bucket list</a>.</p>', '<p class="lead also">写真で目標を見える化したい人は<a href="/ja/vision-board/">ビジョンボード作成ツール</a>もどうぞ。忘年会の幹事さんは<a href="/ja/bonenkai-bingo/">忘年会ビンゴカード（ビンゴマシン付き）</a>も無料で使えます。お金を貯めたい人は<a href="/ja/fuutou-chokin/">封筒貯金シート</a>もどうぞ。目標が決まらない人は<a href="/ja/kotoshi-no-houfu/">今年の抱負の例文</a>や<a href="/ja/yaritaikoto-list/">やりたいことリスト100</a>から探してみてください。</p>'),
- ('\n<p class="hira">Learning Japanese in 2027? Start with the free <a href="https://hiragana-chart.com/">hiragana chart</a>, with kana games for practice.</p>', ''),
  ('<h2>1. Your card</h2>', '<h2>1. カードを作る</h2>'),
  ('<label for="title">Title</label>', '<label for="title">タイトル</label>'),
  ('value="My 2027 Bingo"', 'value="わたしの2027年ビンゴ"'),
