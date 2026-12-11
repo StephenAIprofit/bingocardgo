@@ -159,7 +159,7 @@ def header(lang, path, alts):
         f'<a href="{u}" hreflang="{l}"' + (' class="on"' if u == path else "") + f'>{"日本語" if l == "ja" else "EN"}</a>'
         for l, u in alts if l != "x-default")
     return (f'<body>\n<header><div class="wrap top"><a class="logo" href="{home}" aria-label="{al}">{LOGO}<span>bingocard<b>go</b></span></a>'
-            f'<nav></nav><div class="langs">{langs}</div></div></header>\n')
+            f'<nav></nav>' + (f'<div class="langs">{langs}</div>' if len(alts) > 2 else '') + '</div></header>\n')
 
 
 def tail(js, data):

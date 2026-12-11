@@ -2,6 +2,10 @@
 import re, sys
 root = sys.argv[1]
 src = open(f"{root}/index.html", encoding="utf-8").read()
+# the idea list and example card are added per language by home_static.py
+src = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", src, flags=re.S)
+src = re.sub(r"<!--og-->.*?<!--/og-->\n", "", src, flags=re.S)
+src = re.sub(r'<style id="hs-css">.*?</style>\n?', "", src)
 
 HREFLANG = ('<link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/">\n'
             '<link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/">\n'
@@ -57,7 +61,6 @@ R = [
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
   '<p class="lead">Transforme tes objectifs 2027 en carte bingo. Écris tes propres objectifs ou pioche dans nos idées, choisis une couleur, puis imprime-la ou télécharge-la en image. Gratuit, sans inscription.</p>'),
  ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print. Hosting a party? Print free <a href="/new-years-eve-bingo/">New Year\'s Eve bingo cards</a>. Saving up? Try the <a href="/savings-challenge/">52 week savings challenge</a>. Not sure where to start? Score your <a href="/wheel-of-life/">wheel of life</a> or print a <a href="/habit-tracker/">habit tracker</a>. Need ideas? Browse <a href="/new-years-resolution-ideas/">150 New Year\'s resolution ideas</a> or start a <a href="/bucket-list-ideas/">bucket list</a>.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer. Envie d\'épargner ? Relève le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>. Pour faire le point, remplis ta <a href="/fr/roue-de-la-vie/">roue de la vie</a>.</p>'),
- ('\n<p class="hira">Learning Japanese in 2027? Start with the free <a href="https://hiragana-chart.com/">hiragana chart</a>, with kana games for practice.</p>', ''),
  ('<h2>1. Your card</h2>', '<h2>1. Ta carte</h2>'),
  ('<label for="title">Title</label>', '<label for="title">Titre</label>'),
  ('value="My 2027 Bingo"', 'value="Mon bingo 2027"'),

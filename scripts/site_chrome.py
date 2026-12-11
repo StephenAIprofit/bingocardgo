@@ -15,7 +15,7 @@ NAV = {
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav
 MORE = {
-    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list")]),
+    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo")]),
     "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100")]),
 }
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -182,7 +182,7 @@ def apply(html, path):
     links = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV[lang] + (MORE[lang][1] if lang in MORE else []))
     footer = (f'<footer class="sf"><div class="fw"><nav class="fl" aria-label="{ {"en":"Tools","fr":"Outils","ja":"ツール"}[lang] }">{links}</nav>'
               f'<div class="fm"><a href="{au}">{al}</a><i></i><a href="{pu}">{pl}</a></div>'
-              f'<p class="fc">© bingocardgo.com · {tag}</p></div></footer>')
+              f'<p class="fc">© 2027 bingocardgo.com · {tag}</p></div></footer>')
     html = re.sub(r"<footer[^>]*>.*?</footer>", footer, html, count=1, flags=re.S)
     html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS, 1)
     html = re.sub(r'<section class="pk".*?</section>\n?', "", html, flags=re.S)
