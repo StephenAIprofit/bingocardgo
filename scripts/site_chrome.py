@@ -60,9 +60,13 @@ PACKS = {
            "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Défi 52 semaines", "aria": "Cahier à imprimer"}),
 }
 # Pages that show an existing pack
-PACKS["/2027-calendar-printable/"] = PACKS["/habit-tracker/"]
+PACKS["/2027-calendar-printable/"] = ("2027-planner", "2027 Calendar & Planner Printable", "$4.90", "https://stephenzy2.gumroad.com/l/2027-calendar",
+          ["12 monthly pages and 53 weekly pages, dated for 2027", "Year at a glance with US holidays, goals and birthday pages", "Monthly reviews and notes pages; Sunday or Monday start"], "87 pages")
 PACKS["/word-of-the-year-generator/"] = PACKS["/"]
-PACKS["/ja/2027-calendar/"] = PACKS["/ja/mandala-chart/"]
+PACKS["/ja/2027-calendar/"] = ("2027-techo", "2027年 カレンダー＆手帳リフィル", "¥1,000", "https://coconala.com/contents_market/pictures/cmxn59uze00dy990h2bk81n2y",
+          ["月間カレンダー12枚＋週間ページ53枚（月曜始まり）", "祝日・振替休日入りの年間カレンダー、目標・誕生日リスト", "月ごとの振り返りシート、メモ・ドット方眼"], "",
+          {"kick": "印刷用カレンダー＆手帳リフィル", "meta": "A4（A5縮小印刷OK）・全88ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
+           "secure": "ココナラのコンテンツマーケットで販売中", "alt": "2027年 カレンダー＆手帳リフィルのページ", "aria": "印刷用カレンダー＆手帳リフィル"})
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
             '.pk img{width:100%;height:auto;display:block;border-radius:10px}'
