@@ -15,8 +15,8 @@ NAV = {
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav
 MORE = {
-    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo")]),
-    "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100")]),
+    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year")]),
+    "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
 }
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 BP = {"en": 1000, "fr": 900, "ja": 1000}
@@ -59,6 +59,10 @@ PACKS = {
           {"kick": "Cahier à imprimer", "meta": "19 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
            "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Défi 52 semaines", "aria": "Cahier à imprimer"}),
 }
+# Pages that show an existing pack
+PACKS["/2027-calendar-printable/"] = PACKS["/habit-tracker/"]
+PACKS["/word-of-the-year-generator/"] = PACKS["/"]
+PACKS["/ja/2027-calendar/"] = PACKS["/ja/mandala-chart/"]
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
             '.pk img{width:100%;height:auto;display:block;border-radius:10px}'

@@ -35,6 +35,20 @@ python3 scripts/build_wheel.py .
 
 `habit-tracker/`, `ja/fuutou-chokin/`, `ja/bonenkai-bingo/` and `new-years-eve-bingo/` are standalone pages and are edited directly.
 
+2027 printable calendar (EN `/2027-calendar-printable/` + JA `/ja/2027-calendar/`) and its PDFs in `/downloads/2027-calendar/` (needs `google-chrome` and `qpdf`; add `--no-pdf` to rebuild only the pages):
+
+```
+python3 scripts/build_calendar.py .
+```
+
+JA `/ja/otoshidama/` (お年玉の相場・計算) and EN `/word-of-the-year-generator/`:
+
+```
+python3 scripts/build_newyear_pages.py .
+```
+
+Holiday and お年玉 sources are listed at the top of each script.
+
 **Always run this last.** It writes the shared top navigation and the mobile menu into every page:
 
 ```
