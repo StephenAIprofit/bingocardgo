@@ -126,6 +126,11 @@ ul.pl{columns:2;column-gap:28px;padding-left:1.2em;margin:6px 0 0}ul.pl li{break
 .prog{font-weight:800;color:#1f3a5f;margin:0 0 10px}
 .ed{background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:10px;padding:12px;margin-top:12px}
 .ed p{margin:0 0 6px;font-weight:800;color:#1f3a5f}
+.app2.rb{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+.rb .tb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.rb .tb .tbl h2{margin:0}.rb .tb .prog{margin:2px 0 0}.rb .tb .row{margin-top:0}
+.rb .tb #pick,.rb .tb .ed{flex-basis:100%}.rb .tb .ed{margin-top:2px}
+.rb .cardwrap .bc{max-width:700px}
 @media (max-width:900px){.bc .bg div{font-size:9px;padding:2px 1px;hyphens:auto}.app2 .cardwrap{order:-1;padding:10px}.bc .bl,.bc .bg{gap:3px}}
 @media (max-width:420px){.bc .bk{display:none}.bc .bg div{font-size:8.5px}}
 @media print{
@@ -153,10 +158,11 @@ ul.pl{columns:2;column-gap:28px;padding-left:1.2em;margin:6px 0 0}ul.pl li{break
 <main class="wrap">
 <h1>2027 Reading Bingo Card</h1>
 <p class="lead">A reading challenge for 2027: read one book for each square. Click a square to write in the book you read and tick it off. Don't like a prompt? Swap it for another from the list of 60, or shuffle a new card. Your card is saved in this browser. Want to put other goals on a card? Use the <a href="/">goal bingo generator</a> or a <a href="/blank-bingo-card-template/">blank bingo card</a>.</p>
-<div class="app2">
-<div class="panel">
-  <h2>Your reading challenge</h2>
-  <p class="prog" id="prog"></p>
+<div class="app2 rb">
+<div class="panel tb">
+  <div class="tbl"><h2>Your reading challenge</h2><p class="prog" id="prog"></p></div>
+  <div class="row"><button class="btn primary" type="button" id="print">Print (1 page)</button><button class="btn" type="button" id="png">Download PNG</button>
+  <button class="btn" type="button" id="shuffle">New card</button></div>
   <div id="pick" class="hint" style="font-size:14px">Click a square on the card to add the book you read.</div>
   <div class="ed" id="ed" hidden>
     <p id="edP"></p>
@@ -164,8 +170,6 @@ ul.pl{columns:2;column-gap:28px;padding-left:1.2em;margin:6px 0 0}ul.pl li{break
     <label class="ck"><input type="checkbox" id="edD"> Read it</label>
     <div class="row"><button class="btn" type="button" id="edSwap">Swap prompt</button><button class="btn link" type="button" id="edClose">Close</button></div>
   </div>
-  <div class="row"><button class="btn primary" type="button" id="print">Print (1 page)</button><button class="btn" type="button" id="png">Download PNG</button>
-  <button class="btn" type="button" id="shuffle">New card</button></div>
 </div>
 <div class="cardwrap"><div class="bc" id="card"><div class="bt">2027 Reading Bingo</div><div class="bl" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div><div class="bg" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="rc" data-i="0" data-p="A book published in 2027"><span class="pp">A book published in 2027</span></div><div class="rc" data-i="1" data-p="A book you own but haven&#x27;t read"><span class="pp">A book you own but haven&#x27;t read</span></div><div class="rc" data-i="2" data-p="A book under 200 pages"><span class="pp">A book under 200 pages</span></div><div class="rc" data-i="3" data-p="A book over 500 pages"><span class="pp">A book over 500 pages</span></div><div class="rc" data-i="4" data-p="A classic"><span class="pp">A classic</span></div><div class="rc" data-i="5" data-p="A book by an author from another continent"><span class="pp">A book by an author from another continent</span></div><div class="rc" data-i="6" data-p="A translated book"><span class="pp">A translated book</span></div><div class="rc" data-i="7" data-p="A memoir"><span class="pp">A memoir</span></div><div class="rc" data-i="8" data-p="A biography"><span class="pp">A biography</span></div><div class="rc" data-i="9" data-p="A book of poetry"><span class="pp">A book of poetry</span></div><div class="rc" data-i="10" data-p="A graphic novel"><span class="pp">A graphic novel</span></div><div class="rc" data-i="11" data-p="A mystery"><span class="pp">A mystery</span></div><div class="fr">FREE</div><div class="rc" data-i="13" data-p="A thriller"><span class="pp">A thriller</span></div><div class="rc" data-i="14" data-p="A fantasy novel"><span class="pp">A fantasy novel</span></div><div class="rc" data-i="15" data-p="A science fiction novel"><span class="pp">A science fiction novel</span></div><div class="rc" data-i="16" data-p="A romance"><span class="pp">A romance</span></div><div class="rc" data-i="17" data-p="A historical novel"><span class="pp">A historical novel</span></div><div class="rc" data-i="18" data-p="A horror story"><span class="pp">A horror story</span></div><div class="rc" data-i="19" data-p="A short story collection"><span class="pp">A short story collection</span></div><div class="rc" data-i="20" data-p="A debut novel"><span class="pp">A debut novel</span></div><div class="rc" data-i="21" data-p="A book a friend recommended"><span class="pp">A book a friend recommended</span></div><div class="rc" data-i="22" data-p="A book from your childhood"><span class="pp">A book from your childhood</span></div><div class="rc" data-i="23" data-p="A book set in your city or country"><span class="pp">A book set in your city or country</span></div><div class="rc" data-i="24" data-p="A book set somewhere you want to visit"><span class="pp">A book set somewhere you want to visit</span></div></div></div></div>
 </div>
