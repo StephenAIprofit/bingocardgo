@@ -215,6 +215,11 @@ READ_CSS = r'''
 .prog{font-weight:800;color:#1f3a5f;margin:0 0 10px}
 .ed{background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:10px;padding:12px;margin-top:12px}
 .ed p{margin:0 0 6px;font-weight:800;color:#1f3a5f}
+.app2.rb{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+.rb .tb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.rb .tb .tbl h2{margin:0}.rb .tb .prog{margin:2px 0 0}.rb .tb .row{margin-top:0}
+.rb .tb #pick,.rb .tb .ed{flex-basis:100%}.rb .tb .ed{margin-top:2px}
+.rb .cardwrap .bc{max-width:700px}
 @media (max-width:900px){.bc .bg div{font-size:9px;padding:2px 1px;hyphens:auto}.app2 .cardwrap{order:-1;padding:10px}.bc .bl,.bc .bg{gap:3px}}
 @media (max-width:420px){.bc .bk{display:none}.bc .bg div{font-size:8.5px}}
 @media print{
@@ -256,10 +261,11 @@ def reading_page():
     body = f'''<main class="wrap">
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<div class="app2">
-<div class="panel">
-  <h2>Your reading challenge</h2>
-  <p class="prog" id="prog"></p>
+<div class="app2 rb">
+<div class="panel tb">
+  <div class="tbl"><h2>Your reading challenge</h2><p class="prog" id="prog"></p></div>
+  <div class="row"><button class="btn primary" type="button" id="print">Print (1 page)</button><button class="btn" type="button" id="png">Download PNG</button>
+  <button class="btn" type="button" id="shuffle">New card</button></div>
   <div id="pick" class="hint" style="font-size:14px">Click a square on the card to add the book you read.</div>
   <div class="ed" id="ed" hidden>
     <p id="edP"></p>
@@ -267,8 +273,6 @@ def reading_page():
     <label class="ck"><input type="checkbox" id="edD"> Read it</label>
     <div class="row"><button class="btn" type="button" id="edSwap">Swap prompt</button><button class="btn link" type="button" id="edClose">Close</button></div>
   </div>
-  <div class="row"><button class="btn primary" type="button" id="print">Print (1 page)</button><button class="btn" type="button" id="png">Download PNG</button>
-  <button class="btn" type="button" id="shuffle">New card</button></div>
 </div>
 <div class="cardwrap">{static}</div>
 </div>
