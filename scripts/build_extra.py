@@ -99,8 +99,8 @@ def blank_page():
     path = "/blank-bingo-card-template/"
     alts = [("en", path), ("x-default", path)]
     title = "Blank Bingo Card Template – Free Printable 5×5, 4×4 & 3×3"
-    desc = ("Free blank bingo card template. Choose 5×5, 4×4 or 3×3, a free space, B-I-N-G-O letters and a color, "
-            "then print 1, 2 or 4 cards per page on Letter or A4, or download a PNG. No sign-up.")
+    desc = ("Free blank bingo card template: 5×5, 4×4 or 3×3, with or without a free space. "
+            "Print 1, 2 or 4 cards per page on Letter or A4, or download a PNG.")
     h1 = "Blank Bingo Card Template (Free Printable)"
     lead = ("Pick a size and a color, then print empty bingo cards to fill in by hand: for a classroom, a baby shower, a party or your own goals. "
             'Want the squares filled for you? Use the <a href="/">bingo card generator</a> with 2027 goal ideas, or try <a href="/reading-bingo-2027/">reading bingo</a>.')
@@ -237,8 +237,8 @@ def reading_page():
     path = "/reading-bingo-2027/"
     alts = [("en", path), ("x-default", path)]
     title = "Reading Bingo 2027 – Free Printable Book Bingo Challenge"
-    desc = ("A 2027 reading bingo card with 24 book prompts. Shuffle or swap any square, write the book you read in it, tick it off and track your bingos. "
-            f"Print it or save it as an image. {len(PROMPTS)} prompts, free, no sign-up.")
+    desc = ("Free 2027 reading bingo card with 24 book prompts. Swap any square, write in the books you read and track your bingos. "
+            "Print it or save it as an image.")
     h1 = "2027 Reading Bingo Card"
     lead = ("A reading challenge for 2027: read one book for each square. Click a square to write in the book you read and tick it off. "
             f"Don't like a prompt? Swap it for another from the list of {len(PROMPTS)}, or shuffle a new card. Your card is saved in this browser. "

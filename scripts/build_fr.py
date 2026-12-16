@@ -49,9 +49,9 @@ fr = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: JSONL
 
 R = [
  ('<html lang="en">', '<html lang="fr">'),
- ('<title>2027 Bingo Card – Free Printable Template &amp; Generator</title>', '<title>Bingo 2027 – Crée ta carte bingo objectifs (gratuit, à imprimer)</title>'),
- ('content="Make your 2027 bingo card in one minute. Free printable 2027 bingo card template and generator: add your New Year goals or use ideas, pick a color, print or download as PNG. No sign-up."',
-  'content="Crée ton bingo 2027 en une minute. Générateur gratuit de bingo objectifs 2027 à imprimer : ajoute tes résolutions ou pioche des idées, choisis une couleur, imprime ou télécharge en PNG. Sans inscription."'),
+ ('<title>2027 Bingo Card – Free Printable Template &amp; Generator</title>', '<title>Bingo 2027 à imprimer : ta carte bingo objectifs gratuite</title>'),
+ ('content="Free 2027 bingo card generator. Add your New Year goals or pick from ready ideas, choose a color, then print it or save it as a PNG. No sign-up."',
+  'content="Remplis ta carte bingo 2027 avec tes objectifs ou des idées prêtes, choisis la couleur, puis imprime-la ou garde-la en image. Gratuit, sans inscription."'),
  ('<link rel="canonical" href="https://www.bingocardgo.com/">', '<link rel="canonical" href="https://www.bingocardgo.com/fr/">'),
  ('content="2027 Bingo Card – Free Printable Template"', 'content="Bingo 2027 – Carte bingo objectifs gratuite"'),
  ('content="Turn your 2027 goals into a bingo card. Edit, print or download free."', 'content="Transforme tes objectifs 2027 en carte bingo. Modifie, imprime ou télécharge gratuitement."'),

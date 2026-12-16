@@ -320,7 +320,7 @@ def bucket_page(lang):
     total = sum(len(v) for v in groups.values())
     if lang == "en":
         title = f"Bucket List Ideas: {total} Ideas + Free Bucket List Maker & Printable"
-        desc = f"{total} bucket list ideas in 10 categories. Tap + to build your own list of up to 100, tick items off with the date, then print it on two A4 pages or save it as a phone wallpaper. Free, no sign-up."
+        desc = f"{total} bucket list ideas in 10 categories. Build your own list of up to 100, tick items off with the date, then print it or save it as a phone wallpaper."
         h1 = f"{total} Bucket List Ideas + Make Your Own List of 100"
         lead = (f"Browse {total} bucket list ideas, tap <b>＋</b> on the ones you want, or write your own. Your list is numbered up to 100, you can drag to reorder, "
                 "and ticking an item records the date you did it. Print it on two pages or save the first 20 as a phone wallpaper. "
@@ -492,8 +492,8 @@ def res_page():
     alts = [("en", path), ("ja", "/ja/kotoshi-no-houfu/"), ("x-default", path)]
     total = sum(len(v) for v in RES_EN.values())
     title = f"New Year's Resolution Ideas 2027: {total} Ideas + Free Printable List"
-    desc = (f"{total} New Year's resolution ideas for 2027 in 10 categories. Get 5 random ideas, save up to 10 to your own list, make each one specific, "
-            "then print it, save it as an image or turn it into a goal bingo card. Free, no sign-up.")
+    desc = (f"{total} New Year's resolution ideas for 2027 in 10 categories. Get 5 random picks, save your top 10, "
+            "then print them or turn them into a bingo card. Free.")
     h1 = f"{total} New Year's Resolution Ideas for 2027"
     lead = ("Filter by category or get 5 random ideas, then tap <b>♡</b> to save the ones you like. Edit any idea, use the <b>I will … every … until …</b> "
             'helper to make it specific, and print your list on one page, save it as an image, or send it straight to the <a href="/">goal bingo card maker</a>.')

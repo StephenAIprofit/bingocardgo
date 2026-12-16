@@ -20,7 +20,7 @@ L = {
 "en": {
  "html_lang": "en", "home": "/", "locale": "en-US", "cur": "USD",
  "title": "52 Week Savings Challenge – Free Printable Tracker (+ 100 Envelope Challenge)",
- "desc": "Free 52 week savings challenge tracker for 2027. Tick off each week as you save, print it on one page or save it as a phone wallpaper. Also does the 100 envelope challenge and your own savings goal.",
+ "desc": "Free 52 week savings challenge tracker for 2027: tick off each week, then print it or save it as a phone wallpaper. Also for the 100 envelope challenge.",
  "og": "52 Week Savings Challenge – Free Printable Tracker",
  "h1": "52 Week Savings Challenge Tracker (Free &amp; Printable)",
  "lead": "Pick a challenge, tick a box each time you save, and watch the total grow. Do the classic 52 week challenge, the 100 envelope challenge, or split your own goal into boxes. Print it on one page or save it as a phone wallpaper. Free, no sign-up.",
@@ -80,7 +80,7 @@ L = {
 "fr": {
  "html_lang": "fr", "home": "/fr/", "locale": "fr-FR", "cur": "EUR",
  "title": "Défi 52 semaines 2027 : tableau d'épargne gratuit à imprimer (+ 100 enveloppes)",
- "desc": "Tableau gratuit pour le défi 52 semaines 2027. Coche chaque semaine, imprime-le sur une page ou garde-le en fond d'écran. Fonctionne aussi pour le défi 100 enveloppes et ton propre objectif d'épargne.",
+ "desc": "Tableau gratuit du défi 52 semaines 2027 : coche chaque semaine, imprime-le ou garde-le en fond d'écran. Marche aussi pour le défi 100 enveloppes.",
  "og": "Défi 52 semaines : tableau d'épargne gratuit",
  "h1": "Défi 52 semaines : ton tableau d'épargne gratuit à imprimer",
  "lead": "Choisis ton défi, coche une case à chaque fois que tu mets de l'argent de côté et regarde le total grimper. Défi 52 semaines classique, défi 100 enveloppes ou ton propre objectif découpé en cases. À imprimer sur une page ou à garder en fond d'écran. Gratuit, sans inscription.",
