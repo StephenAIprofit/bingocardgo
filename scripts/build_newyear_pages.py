@@ -305,7 +305,7 @@ list();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolv
          "description": "Answer three questions to get word of the year ideas for 2027, then download your word as a card image."},
         faq_ld(faq)]}
     return page("en", "/word-of-the-year-generator/", "Word of the Year Generator 2027 – Find Your One Word (Free Card)",
-                "Find your word of the year for 2027. Answer three quick questions, get word ideas that fit your goals, and download your word as a free card for your phone, journal or planner. No sign-up.",
+                "Find your word of the year for 2027: answer three quick questions, get word ideas that fit your goals and download your word as a free card. No sign-up.",
                 "Word of the Year Generator 2027", "Answer 3 questions, get your one word for 2027, and download it as a card.",
                 ld, WOTY_CSS, body, js)
 

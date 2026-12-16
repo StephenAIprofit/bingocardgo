@@ -306,7 +306,7 @@ def en_page():
          "description": "Free printable 2027 monthly calendar PDF with US federal holidays, Letter or A4, Sunday or Monday start."},
         faq_ld(faq)]}
     return page("en", EN_PATH, "2027 Calendar Printable – Free Monthly PDF with Holidays (Letter & A4)",
-                "Free printable 2027 calendar PDF: one month per page with US federal holidays and a notes box. Download all 12 months or a single month, US Letter or A4, Sunday or Monday start. No sign-up.",
+                "Free printable 2027 calendar PDF with US holidays: one month per page, US Letter or A4, Sunday or Monday start. Download all 12 months or just one.",
                 "2027 Calendar Printable – Free Monthly PDF", "One month per page, US holidays, Letter or A4. Free 2027 calendar PDF.",
                 ld, TOOL_CSS, body, tool_js("en", key),
                 [("en", SITE + EN_PATH), ("ja", SITE + JA_PATH), ("x-default", SITE + EN_PATH)])

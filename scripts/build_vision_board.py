@@ -48,7 +48,7 @@ L = {}
 L["en"] = {
  "lang": "en", "locale": "en_US", "dir": "",
  "title": "2027 Vision Board Maker – Free, No Sign-up (Phone Wallpaper &amp; Print)",
- "desc": "Make your 2027 vision board in minutes. Free online vision board maker: pick a template, add your own photos and words, then download a phone wallpaper or print it on A4. No sign-up.",
+ "desc": "Free 2027 vision board maker: pick a template, add your own photos and words, then download a phone wallpaper or print it on A4. No sign-up.",
  "og_title": "2027 Vision Board Maker – Free", "og_desc": "Pick a template, add your photos and words, download a phone wallpaper or print. Free, no sign-up.",
  "fonts": "family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap",
  "ui_font": '"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif', "head_font": '"Fredoka",sans-serif',
@@ -115,7 +115,7 @@ L["fr"] = dict(L["en"])
 L["fr"].update({
  "lang": "fr", "locale": "fr_FR",
  "title": "Vision board 2027 – Crée ton vision board en ligne (gratuit)",
- "desc": "Crée ton vision board 2027 en quelques minutes. Choisis un modèle, ajoute tes photos et tes mots, puis télécharge un fond d'écran pour ton téléphone ou imprime-le en A4. Gratuit, sans inscription.",
+ "desc": "Crée ton vision board 2027 gratuitement : choisis un modèle, ajoute tes photos et tes mots, puis télécharge un fond d'écran ou imprime-le en A4.",
  "og_title": "Vision board 2027 – gratuit, en ligne", "og_desc": "Choisis un modèle, ajoute tes photos et tes mots, télécharge un fond d'écran ou imprime. Gratuit.",
  "logo_href": "/fr/", "nav": [("/fr/", "Bingo objectifs"), ("/fr/vision-board/", "Vision board")],
  "h1": "Vision board 2027 : crée le tien en ligne (gratuit)",

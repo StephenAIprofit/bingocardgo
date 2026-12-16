@@ -21,7 +21,7 @@ L = {
 "en": {
  "lang": "en", "home": "/", "locale": "en-US",
  "title": "Wheel of Life – Free Online Template, Printable &amp; PNG",
- "desc": "Free wheel of life tool. Score 8 areas of your life from 0 to 10, set a goal for each, and see the gaps on one wheel. Print it on one page or save it as an image. No sign-up.",
+ "desc": "Free wheel of life tool: score 8 areas of your life from 0 to 10, set a goal for each and see the gaps. Print it on one page or save it as an image.",
  "og": "Wheel of Life – Free Online Template",
  "h1": "Wheel of Life: Free Online Template (Printable)",
  "lead": "Score each area of your life from 0 to 10, now and where you want it to be. The wheel shows at a glance what is going well and what needs attention. Rename the areas, write one next step for the biggest gaps, then print it or save it as an image. Free, no sign-up.",
@@ -80,7 +80,7 @@ L = {
 "fr": {
  "lang": "fr", "home": "/fr/", "locale": "fr-FR",
  "title": "Roue de la vie : modèle gratuit en ligne, à imprimer (PNG)",
- "desc": "Roue de la vie gratuite en ligne. Note 8 domaines de ta vie de 0 à 10, fixe un objectif pour chacun et vois les écarts sur une seule roue. À imprimer sur une page ou à enregistrer en image. Sans inscription.",
+ "desc": "Roue de la vie gratuite en ligne : note 8 domaines de 0 à 10, fixe tes objectifs et vois les écarts. À imprimer sur une page ou à enregistrer en image.",
  "og": "Roue de la vie : modèle gratuit en ligne",
  "h1": "Roue de la vie : modèle gratuit en ligne (à imprimer)",
  "lead": "Note chaque domaine de ta vie de 0 à 10, aujourd'hui et là où tu voudrais qu'il soit. La roue montre d'un coup d'œil ce qui va bien et ce qui demande de l'attention. Renomme les domaines, écris une prochaine étape pour les plus gros écarts, puis imprime-la ou enregistre-la en image. Gratuit, sans inscription.",
@@ -137,7 +137,7 @@ L = {
 "wellness": {
  "lang": "en", "home": "/", "locale": "en-US",
  "title": "Wellness Wheel – Free Online Template, Printable &amp; PNG",
- "desc": "Free wellness wheel tool. Score the 8 dimensions of wellness from 0 to 10, set a goal for each and see the gaps on one wheel. Print it, save it as an image or download a blank PDF template. No sign-up.",
+ "desc": "Free wellness wheel: score the 8 dimensions of wellness from 0 to 10, set goals and see the gaps. Print it, save an image or download a blank PDF template.",
  "og": "Wellness Wheel – Free Online Template",
  "h1": "Wellness Wheel: Free Online Template (Printable)",
  "lead": "Score the eight dimensions of wellness from 0 to 10, now and where you want them to be. The wheel shows at a glance where you feel well and where you could use more care. Rename the dimensions, write one next step for the biggest gaps, then print it, save it as an image or download a blank template. Free, no sign-up.",
