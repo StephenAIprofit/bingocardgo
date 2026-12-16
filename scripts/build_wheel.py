@@ -1,4 +1,4 @@
-"""Build the wheel of life pages (EN + FR) from one template.
+"""Build the wheel of life pages (EN + FR) and the wellness wheel (EN) from one template.
 
     python3 scripts/build_wheel.py .
     python3 scripts/site_chrome.py .
@@ -9,7 +9,7 @@ import json, os, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else "."
 SITE = "https://www.bingocardgo.com"
-PATHS = {"en": "/wheel-of-life/", "fr": "/fr/roue-de-la-vie/"}
+PATHS = {"en": "/wheel-of-life/", "fr": "/fr/roue-de-la-vie/", "wellness": "/wellness-wheel/"}
 
 LOGO = ('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/>'
         '<g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/>'
@@ -53,6 +53,7 @@ L = {
 <b>Friends:</b> Who did I really talk to this month?<br>
 <b>Personal growth:</b> What have I learned or tried that was new?<br>
 <b>Fun &amp; leisure:</b> When did I last do something only because I enjoy it?</p>
+<p>Looking at health and well-being in more detail? Try the <a href="/wellness-wheel/">wellness wheel</a>, with eight dimensions of wellness.</p>
 <p>Turning the gaps into goals? Put them on a <a href="/">2027 goal bingo card</a> or track them daily with the <a href="/habit-tracker/">habit tracker</a>. Need ideas for an area? Browse <a href="/new-years-resolution-ideas/">New Year's resolution ideas</a> by category.</p>
 </section>
 <section class="seo" id="faq">
@@ -71,7 +72,9 @@ L = {
          ("Are my answers private?", "Yes. Everything stays in your browser on your device. Nothing is sent to us."),
          ("Is it free?", "Yes, no sign-up.")],
  "app_name": "Wheel of Life Template",
- "mini": "",
+ "mini": '<a class="pk-mini" href="#pack">Printable workbook · 14 pages <b>$3.90 ↓</b></a>',
+ "tpl": '<p class="tpl">Prefer pen and paper? Blank wheel of life template (PDF): <a href="/downloads/wheel-of-life-template-letter.pdf" download>US Letter</a> · <a href="/downloads/wheel-of-life-template-a4.pdf" download>A4</a></p>',
+ "key": "wheel-en", "png": "wheel-of-life",
  "foot": ("2027 Bingo Card Generator", "About", "/about/", "Privacy", "/privacy/"),
 },
 "fr": {
@@ -128,7 +131,82 @@ L = {
          ("C'est gratuit ?", "Oui, sans inscription.")],
  "app_name": "Roue de la vie",
  "mini": '<a class="pk-mini" href="#pack">Cahier à imprimer · 14 pages <b>3,90 € ↓</b></a>',
+ "tpl": "", "key": "wheel-fr", "png": "roue-de-la-vie",
  "foot": ("Carte de bingo 2027", "À propos", "/fr/about/", "Confidentialité", "/fr/privacy/"),
+},
+"wellness": {
+ "lang": "en", "home": "/", "locale": "en-US",
+ "title": "Wellness Wheel – Free Online Template, Printable &amp; PNG",
+ "desc": "Free wellness wheel tool. Score the 8 dimensions of wellness from 0 to 10, set a goal for each and see the gaps on one wheel. Print it, save it as an image or download a blank PDF template. No sign-up.",
+ "og": "Wellness Wheel – Free Online Template",
+ "h1": "Wellness Wheel: Free Online Template (Printable)",
+ "lead": "Score the eight dimensions of wellness from 0 to 10, now and where you want them to be. The wheel shows at a glance where you feel well and where you could use more care. Rename the dimensions, write one next step for the biggest gaps, then print it, save it as an image or download a blank template. Free, no sign-up.",
+ "areas": ["Physical", "Emotional", "Social", "Intellectual", "Spiritual", "Occupational", "Financial", "Environmental"],
+ "now": "Now", "goal": "Goal", "next": "Next step", "next_ph": "One small thing I'll do",
+ "add": "+ Add a dimension", "del": "Remove", "areas_h": "Your dimensions",
+ "wheel_t": "My Wellness Wheel", "avg": "Average", "gaps_h": "Biggest gaps",
+ "colors": ["Rainbow", "Navy", "Sage", "Mono"], "l_color": "Colors", "l_title": "Title",
+ "print": "Print (1 page)", "png_sq": "Square image (PNG)", "png_ph": "Phone wallpaper (PNG)",
+ "snap": "Save today's snapshot", "cmp": "Compare with", "cmp_none": "No comparison",
+ "snap_saved": "Snapshot saved", "legend_now": "Now", "legend_goal": "Goal", "legend_prev": "Snapshot",
+ "reset": "Start over", "confirm_reset": "Clear all dimensions, scores and notes?",
+ "tbl": ["Dimension", "Now", "Goal", "Gap", "Next step"], "max": "Up to 12 dimensions.",
+ "h_print": "In the print window choose A4 or Letter and keep the scale at 100%. Your answers stay in this browser.",
+ "body": """
+<section class="seo" id="dimensions">
+<h2>The 8 dimensions of wellness</h2>
+<p>The wellness wheel splits well-being into eight parts. They affect each other: poor sleep shows up in your mood, money worries show up in your health. Scoring them side by side helps you see where to start.</p>
+<p><b>Physical:</b> sleep, movement, food and looking after your body.<br>
+<b>Emotional:</b> noticing and handling your feelings, and coping with stress.<br>
+<b>Social:</b> relationships with friends, family and the people around you.<br>
+<b>Intellectual:</b> learning, curiosity and using your mind in new ways.<br>
+<b>Spiritual:</b> a sense of meaning and purpose, and the values you live by.<br>
+<b>Occupational:</b> satisfaction from your work or studies, and balance with the rest of life.<br>
+<b>Financial:</b> handling your money now and feeling secure about the future.<br>
+<b>Environmental:</b> safe, pleasant surroundings at home, at work and outdoors.</p>
+<h3>Questions to ask for each dimension</h3>
+<p><b>Physical:</b> Am I sleeping enough? How often do I move during the day?<br>
+<b>Emotional:</b> How do I handle stress? Who do I talk to when things are hard?<br>
+<b>Social:</b> Who did I spend real time with this month? Do I feel I belong?<br>
+<b>Intellectual:</b> What have I learned lately? What am I curious about?<br>
+<b>Spiritual:</b> What gives my days meaning? Do my choices match my values?<br>
+<b>Occupational:</b> Does my work or study use my strengths? Can I switch off afterwards?<br>
+<b>Financial:</b> Do I know where my money goes? Do I have a cushion for surprises?<br>
+<b>Environmental:</b> Do I feel comfortable at home? How much time do I spend outside?</p>
+</section>
+<section class="seo" id="how">
+<h2>How to use the wellness wheel</h2>
+<p>1. Give each dimension a score from 0 (needs a lot of care) to 10 (thriving). Go with your first answer.<br>
+2. Set a goal score for the next few months. It does not have to be 10.<br>
+3. Look at the biggest gaps and write one small next step for one or two of them: a walk after lunch, a call to a friend, a budget for the month.<br>
+4. Save a snapshot and do the wheel again in a month or a term. The comparison shows what has changed.</p>
+<h3>In a class, group or counseling session</h3>
+<p>Teachers, school counselors and therapists often use the wellness wheel as a starting point for a conversation. Print the <a href="/downloads/wellness-wheel-template-letter.pdf">blank template</a> for each person, or have everyone fill it in online and print one page with the wheel and the action table. Nothing is stored on our side, so no accounts or data handling are needed.</p>
+<p>Want to look at your whole life rather than well-being? Use the <a href="/wheel-of-life/">wheel of life</a>. To build the habits behind your next steps, try the <a href="/habit-tracker/">habit tracker</a>, or put your goals on a <a href="/">2027 goal bingo card</a>.</p>
+</section>
+<section class="seo" id="faq">
+<h2>FAQ</h2>
+<h3>What is a wellness wheel?</h3>
+<p>A circle split into the dimensions of wellness. You score each one, and the shape shows which parts of your well-being are strong and which need attention. Schools, universities and health services use it for self-assessment.</p>
+<h3>What are the 8 dimensions of wellness?</h3>
+<p>Physical, emotional, social, intellectual, spiritual, occupational, financial and environmental. Some versions use six or seven; rename, remove or add dimensions to match the one you use.</p>
+<h3>What is the difference between a wellness wheel and a wheel of life?</h3>
+<p>The wellness wheel focuses on well-being. The <a href="/wheel-of-life/">wheel of life</a> covers life areas such as career, money, family and fun. Both use the same 0–10 scoring.</p>
+<h3>Is there a printable version?</h3>
+<p>Yes. Print your filled-in wheel on one page, or download the blank template as a PDF in <a href="/downloads/wellness-wheel-template-letter.pdf">US Letter</a> or <a href="/downloads/wellness-wheel-template-a4.pdf">A4</a>.</p>
+<h3>Are my answers private?</h3>
+<p>Yes. Everything stays in this browser on this device. Nothing is sent to us.</p>
+</section>""",
+ "faq": [("What is a wellness wheel?", "A circle split into the dimensions of wellness. You score each one from 0 to 10, and the shape shows which parts of your well-being are strong and which need attention."),
+         ("What are the 8 dimensions of wellness?", "Physical, emotional, social, intellectual, spiritual, occupational, financial and environmental."),
+         ("What is the difference between a wellness wheel and a wheel of life?", "The wellness wheel focuses on well-being; the wheel of life covers life areas such as career, money, family and fun. Both use 0–10 scoring."),
+         ("Is there a printable version?", "Yes. Print your filled-in wheel on one page, or download the blank template as a PDF in US Letter or A4."),
+         ("Are my answers private?", "Yes. Everything stays in your browser on your device.")],
+ "app_name": "Wellness Wheel Template",
+ "mini": "",
+ "tpl": '<p class="tpl">Prefer pen and paper? Blank wellness wheel template (PDF): <a href="/downloads/wellness-wheel-template-letter.pdf" download>US Letter</a> · <a href="/downloads/wellness-wheel-template-a4.pdf" download>A4</a></p>',
+ "key": "wellness-en", "png": "wellness-wheel",
+ "foot": ("2027 Bingo Card Generator", "About", "/about/", "Privacy", "/privacy/"),
 },
 }
 
@@ -146,10 +224,7 @@ TPL = r'''<!DOCTYPE html>
 <title>%%title%%</title>
 <meta name="description" content="%%desc%%">
 <link rel="canonical" href="%%canonical%%">
-<link rel="alternate" hreflang="en" href="%%site%%%%p_en%%">
-<link rel="alternate" hreflang="fr" href="%%site%%%%p_fr%%">
-<link rel="alternate" hreflang="x-default" href="%%site%%%%p_en%%">
-<meta property="og:title" content="%%og%%">
+%%alts%%<meta property="og:title" content="%%og%%">
 <meta property="og:description" content="%%desc%%">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f3a5f">
@@ -194,7 +269,7 @@ h1{font-size:34px;font-weight:600;margin:26px 0 6px;line-height:1.2;color:#1f3a5
 .btn.link{border:0;background:none;color:var(--muted);text-decoration:underline;padding:4px 0;font-family:inherit;font-size:13px}
 input[type=text],select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;min-width:0}
 label.sm{font-size:12px;color:var(--muted)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.opts div{display:flex;flex-direction:column;gap:3px}
+.app>*{min-width:0}.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}.opts div{display:flex;flex-direction:column;gap:3px}
 .area{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
 .area .h{display:flex;align-items:center;gap:8px}
 .area .dot{width:14px;height:14px;border-radius:50%;flex:none}
@@ -205,6 +280,7 @@ label.sm{font-size:12px;color:var(--muted)}
 input[type=range]{width:100%;accent-color:#1f3a5f}
 .area .nx{width:100%;margin-top:6px}
 .hint{font-size:12px;color:var(--muted);margin-top:6px}
+.tpl{font-size:13px;margin-top:8px}.tpl a{color:#1f3a5f;font-weight:700}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#1f3a5f;color:#fff;padding:9px 16px;border-radius:99px;font-weight:700;transition:transform .25s;z-index:80}.toast.on{transform:translateX(-50%) translateY(0)}
 section.seo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:24px 0}
 section.seo h2{font-size:21px;margin:0 0 8px;color:#1f3a5f}section.seo h3{font-size:16px;margin:16px 0 4px}
@@ -227,7 +303,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}f
 </style>
 </head>
 <body>
-<header><div class="wrap top"><a class="logo" href="%%home%%" aria-label="bingocardgo">%%logo%%<span>bingocard<b>go</b></span></a><div class="topr"><nav></nav><div class="langs">%%langs%%</div></div></div></header>
+<header><div class="wrap top"><a class="logo" href="%%home%%" aria-label="bingocardgo">%%logo%%<span>bingocard<b>go</b></span></a><div class="topr"><nav></nav>%%langsdiv%%</div></div></header>
 <main class="wrap">
 <h1>%%h1%%</h1>
 <p class="lead">%%lead%%</p>
@@ -241,7 +317,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}f
   <div class="row"><button class="btn primary" id="print">%%print%%</button><button class="btn" id="pngSq">%%png_sq%%</button><button class="btn" id="pngPh">%%png_ph%%</button></div>
   <div class="row"><button class="btn" id="snap">%%snap%%</button><select id="cmp" aria-label="%%cmp%%"></select></div>
   <div class="hint">%%h_print%%</div>
-  %%mini%%
+  %%tpl%%%%mini%%
 </div>
 <div class="card">
   <div class="opts"><div><label class="sm" for="title">%%l_title%%</label><input type="text" id="title" maxlength="40"></div><div><label class="sm" for="color">%%l_color%%</label><select id="color">%%color_opts%%</select></div></div>
@@ -259,7 +335,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}f
 <script>
 const T=%%tjson%%;
 const $=id=>document.getElementById(id);
-const KEY="wheel-"+T.lang;
+const KEY=T.key;
 const THEMES=[null,["#1f3a5f","#4d6f99","#7f9cc2","#b3c6de"],["#3f6b55","#5f8b73","#8db09b","#bdd3c4"],["#222","#555","#888","#bbb"]];
 const RAINBOW=["#e8836b","#f0b45c","#e9d66b","#8cc983","#5fb7a8","#6fa4dc","#9a8fdc","#d98cc1","#e59a9a","#a7c46a","#6cc6d9","#c4a27a"];
 const NOW=[6,5,4,7,5,6,5,3];
@@ -334,8 +410,8 @@ function png(W,H,name){(document.fonts&&document.fonts.ready?document.fonts.read
     x.fillStyle="#9aa4ae";x.font=`600 ${Math.round(W*.022)}px Nunito,Arial`;x.fillText("bingocardgo.com",W/2,H-W*.04);
     const l=document.createElement("a");l.download=name;l.href=cv.toDataURL("image/png");l.click()};
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg(1200))})}
-$("pngSq").onclick=()=>png(1080,1080,"wheel-of-life.png");
-$("pngPh").onclick=()=>png(1080,1920,"wheel-of-life-phone.png");
+$("pngSq").onclick=()=>png(1080,1080,T.png+".png");
+$("pngPh").onclick=()=>png(1080,1920,T.png+"-phone.png");
 load();all();
 </script>
 <script defer src="https://www.pvuv.ai/f.js"
@@ -357,19 +433,26 @@ load();all();
 def build(code):
     d = L[code]
     path = PATHS[code]
-    langs = "".join(
-        f'<a href="{h}" hreflang="{c}"{" class=\"on\"" if c == code else ""}>{lab}</a>'
-        for c, h, lab in [("en", PATHS["en"], "EN"), ("fr", PATHS["fr"], "FR")])
+    if code in ("en", "fr"):
+        langs = "".join(
+            f'<a href="{h}" hreflang="{c}"{" class=\"on\"" if c == code else ""}>{lab}</a>'
+            for c, h, lab in [("en", PATHS["en"], "EN"), ("fr", PATHS["fr"], "FR")])
+        langsdiv = f'<div class="langs">{langs}</div>'
+        alts = [("en", PATHS["en"]), ("fr", PATHS["fr"]), ("x-default", PATHS["en"])]
+    else:
+        langs, langsdiv = "", ""
+        alts = [("en", path), ("x-default", path)]
+    alts_html = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in alts)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebApplication", "name": d["app_name"], "applicationCategory": "LifestyleApplication", "operatingSystem": "Any",
-         "inLanguage": code, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD" if code == "en" else "EUR"},
+         "inLanguage": d["lang"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR" if code == "fr" else "USD"},
          "description": d["desc"]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}]}
     tkeys = ("lang", "locale", "areas", "now", "goal", "next", "next_ph", "del", "wheel_t", "avg", "gaps_h", "cmp", "cmp_none",
-             "snap_saved", "confirm_reset", "tbl")
+             "snap_saved", "confirm_reset", "tbl", "key", "png")
     tj = {k: d[k] for k in tkeys}
     rep = dict(d)
-    rep.update(site=SITE, p_en=PATHS["en"], p_fr=PATHS["fr"], canonical=SITE + path, logo=LOGO, langs=langs,
+    rep.update(site=SITE, p_en=PATHS["en"], p_fr=PATHS["fr"], canonical=SITE + path, logo=LOGO, langs=langs, langsdiv=langsdiv, alts=alts_html,
                ld=json.dumps(ld, ensure_ascii=False), tjson=json.dumps(tj, ensure_ascii=False),
                color_opts="".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(d["colors"])),
                f0=d["foot"][0], f1=d["foot"][1], f2=d["foot"][2], f3=d["foot"][3], f4=d["foot"][4])
@@ -384,5 +467,5 @@ def build(code):
     print("wrote", out)
 
 
-for c in ("en", "fr"):
+for c in ("en", "fr", "wellness"):
     build(c)

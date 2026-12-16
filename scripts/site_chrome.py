@@ -15,7 +15,7 @@ NAV = {
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav
 MORE = {
-    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year")]),
+    "en": ("More", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year"), ("/wellness-wheel/", "Wellness wheel")]),
     "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
 }
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -46,6 +46,8 @@ PACKS = {
           ["空白シート4色＋モノクロ、3×3の整理シート", "81マスすべて埋まった記入例5種（仕事・受験・スポーツ・副業・健康）", "行動計画シートと、月次・年間ふりかえりシート"], "",
           {"kick": "印刷用テンプレート集", "meta": "A4・全16ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "マンダラチャート 印刷テンプレート集のページ", "aria": "印刷用テンプレート集"}),
+    "/wheel-of-life/": ("wheel-of-life", "Wheel of Life Printable Workbook", "$3.90", "https://stephenzy2.gumroad.com/l/wheel-of-life",
+          ["8, 10 and 12-area wheels, plus a today / goal wheel", "Questions for each area and a 90-day action plan", "Quarterly check-ins and a year-end review"], "14 pages"),
     "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://stephenzy2.gumroad.com/l/roue-de-la-vie",
           ["Roues à 8, 10 et 12 domaines, et roue aujourd'hui / objectif", "Questions par domaine et plan d'action sur 90 jours", "Suivi trimestriel et bilan de fin d'année"], "",
           {"kick": "Cahier à imprimer", "meta": "14 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
