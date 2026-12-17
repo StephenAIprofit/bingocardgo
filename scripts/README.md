@@ -49,6 +49,12 @@ python3 scripts/build_newyear_pages.py .
 
 Holiday and お年玉 sources are listed at the top of each script.
 
+Edit squares / mark squares on the bingo card pages (NYE, Valentine's, couples, 忘年会, blank template). Run after the page builds and before `site_chrome.py`:
+
+```
+python3 scripts/bingo_play.py .
+```
+
 **Always run this last.** It writes the shared top navigation and the mobile menu into every page:
 
 ```
