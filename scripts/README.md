@@ -62,3 +62,7 @@ python3 scripts/site_chrome.py .
 ```
 
 To change the menu items, edit `NAV` in `scripts/site_chrome.py`.
+
+## llms.txt and robots.txt
+
+`llms.txt` at the root is a plain summary of the site for AI tools, with every page in `sitemap.xml`. When you add or remove a page, add or remove it in `llms.txt` too. `robots.txt` allows all crawlers and names the main AI crawlers explicitly.
