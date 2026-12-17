@@ -1,0 +1,61 @@
+# bingocardgo
+
+> bingocardgo (www.bingocardgo.com) is a collection of free, no-sign-up tools for setting and tracking goals for 2027, plus printable bingo card generators for parties, classrooms and couples. The tools run in the browser: cards can be printed (Letter or A4) or saved as images, and what you create is saved only on your own device. Available in English, with some tools in French and Japanese.
+
+## Key facts
+
+- Price: free. No account, no email, no app.
+- Output: print on US Letter or A4, or download PNG images (some tools also make phone wallpapers or PDFs).
+- Privacy: cards, lists, vision boards and photos are saved only in your browser (local storage) and are not uploaded; photos are resized in the browser. The site uses analytics (Google Analytics, Microsoft Clarity, pvuv.ai). See the privacy page.
+- Bingo generators make many different cards at once (up to 30 for party and class bingo; up to 100 for the Japanese bonenkai bingo), so players don't win at the same time.
+
+## Goal-setting tools (English)
+
+- [2027 Bingo Card](https://www.bingocardgo.com/): Free 2027 bingo card generator. Add your New Year goals or pick from ready ideas, choose a color, then print it or save it as a PNG. No sign-up.
+- [2027 Vision Board Maker](https://www.bingocardgo.com/vision-board-maker/): Free 2027 vision board maker: pick a template, add your own photos and words, then download a phone wallpaper or print it on A4. No sign-up.
+- [Wheel of Life](https://www.bingocardgo.com/wheel-of-life/): Free wheel of life tool: score 8 areas of your life from 0 to 10, set a goal for each and see the gaps. Print it on one page or save it as an image.
+- [Wellness Wheel](https://www.bingocardgo.com/wellness-wheel/): Free wellness wheel: score the 8 dimensions of wellness from 0 to 10, set goals and see the gaps. Print it, save an image or download a blank PDF template.
+- [Habit Tracker Printable 2027](https://www.bingocardgo.com/habit-tracker/): Free printable habit tracker for 2027: monthly, yearly or 30-day layouts on one page (A4 or Letter), or tick the days online and see your streaks.
+- [52 Week Savings Challenge](https://www.bingocardgo.com/savings-challenge/): Free 52 week savings challenge tracker for 2027: tick off each week, then print it or save it as a phone wallpaper. Also for the 100 envelope challenge.
+- [Word of the Year Generator 2027](https://www.bingocardgo.com/word-of-the-year-generator/): Find your word of the year for 2027: answer three quick questions, get word ideas that fit your goals and download your word as a free card. No sign-up.
+- [2027 Calendar Printable](https://www.bingocardgo.com/2027-calendar-printable/): Free printable 2027 calendar PDF with US holidays: one month per page, US Letter or A4, Sunday or Monday start. Download all 12 months or just one.
+
+## Ideas and lists (English)
+
+- [New Year's Resolution Ideas 2027: 150 Ideas + Free Printable List](https://www.bingocardgo.com/new-years-resolution-ideas/): 150 New Year's resolution ideas for 2027 in 10 categories. Get 5 random picks, save your top 10, then print them or turn them into a bingo card. Free.
+- [Bucket List Ideas: 200 Ideas + Free Bucket List Maker & Printable](https://www.bingocardgo.com/bucket-list-ideas/): 200 bucket list ideas in 10 categories. Build your own list of up to 100, tick items off with the date, then print it or save it as a phone wallpaper.
+- [Reading Bingo 2027](https://www.bingocardgo.com/reading-bingo-2027/): Free 2027 reading bingo card with 24 book prompts. Swap any square, write in the books you read and track your bingos. Print it or save it as an image.
+
+## Party, class and couples bingo (English)
+
+- [New Year's Eve Bingo Cards](https://www.bingocardgo.com/new-years-eve-bingo/): Free New Year's Eve bingo cards for family or party games. Make up to 30 different cards, then print 2 per page or download them. No sign-up.
+- [Valentine's Day Bingo Cards](https://www.bingocardgo.com/valentines-bingo/): Free printable Valentine's Day bingo cards for the classroom or a party. Make up to 30 different cards, print 2 per page, plus a caller list. No sign-up.
+- [Couples Bingo](https://www.bingocardgo.com/couples-bingo/): Free couples bingo cards: things to do together in 2027, or date night bingo for tonight. Add your own ideas, tap to mark, print or save. No sign-up.
+- [Blank Bingo Card Template](https://www.bingocardgo.com/blank-bingo-card-template/): Free blank bingo card template: 5×5, 4×4 or 3×3, with or without a free space. Print 1, 2 or 4 cards per page on Letter or A4, or download a PNG.
+
+## Français
+
+- [Bingo 2027 à imprimer : ta carte bingo objectifs gratuite](https://www.bingocardgo.com/fr/): Remplis ta carte bingo 2027 avec tes objectifs ou des idées prêtes, choisis la couleur, puis imprime-la ou garde-la en image. Gratuit, sans inscription.
+- [Vision board 2027](https://www.bingocardgo.com/fr/vision-board/): Crée ton vision board 2027 gratuitement : choisis un modèle, ajoute tes photos et tes mots, puis télécharge un fond d'écran ou imprime-le en A4.
+- [Roue de la vie : modèle gratuit en ligne, à imprimer (PNG)](https://www.bingocardgo.com/fr/roue-de-la-vie/): Roue de la vie gratuite en ligne : note 8 domaines de 0 à 10, fixe tes objectifs et vois les écarts. À imprimer sur une page ou à enregistrer en image.
+- [Défi 52 semaines 2027 : tableau d'épargne gratuit à imprimer (+ 100 enveloppes)](https://www.bingocardgo.com/fr/defi-52-semaines/): Tableau gratuit du défi 52 semaines 2027 : coche chaque semaine, imprime-le ou garde-le en fond d'écran. Marche aussi pour le défi 100 enveloppes.
+
+## 日本語
+
+- [目標ビンゴ 2027](https://www.bingocardgo.com/ja/): 2027年の目標ビンゴを1分で作成。目標を書き込むか例から選んで、色を決めて、印刷またはPNG画像で保存できます。登録不要・無料。
+- [マンダラチャート テンプレート](https://www.bingocardgo.com/ja/mandala-chart/): マンダラチャート（9×9の目標達成シート）を無料でオンライン作成。中心の目標と8つの要素を書くと自動で展開。記入例つき、PNG画像・A4のPDFで保存、そのまま印刷もできます。登録不要。
+- [ビジョンボード作成ツール](https://www.bingocardgo.com/ja/vision-board/): ビジョンボードを無料でオンライン作成。テンプレートを選んで、自分の写真と言葉を入れるだけ。スマホの待ち受け画像やA4印刷用に保存できます。アプリ不要・登録不要。
+- [忘年会ビンゴカード 無料作成・印刷](https://www.bingocardgo.com/ja/bonenkai-bingo/): 忘年会のビンゴカードを無料で作成・印刷。1〜100枚まですべて違う数字のカードを作り、A4に2枚または4枚で印刷できます。人数が多い会や時間が短い会向けの3×3時短モード、番号を引くビンゴマシン付き。登録不要。
+- [封筒貯金シート 無料作成・印刷](https://www.bingocardgo.com/ja/fuutou-chokin/): 旅行・帰省・車検など、目的ごとに封筒を分けて貯める「封筒貯金」の計画表と封筒ラベルを無料で作成・印刷。毎月の金額から何か月で貯まるかを自動計算します。505,000円を貯める100封筒チャレンジの記録シート付き。登録不要。
+- [今年の抱負 例文100](https://www.bingocardgo.com/ja/kotoshi-no-houfu/): 今年の抱負の例文を場面（自己紹介・年賀状・SNS・スピーチ）と長さ（一言・一文・30秒）に合わせて自動で作成。社会人・学生・子ども向けの例文100個、抱負に使える四字熟語30選、A4の抱負シート（印刷・画像保存）も無料で使えます。
+- [やりたいことリスト100](https://www.bingocardgo.com/ja/yaritaikoto-list/): やりたいことリスト100を無料で作成。旅行・体験・学び・お金など10ジャンル150個の例から＋で追加、自分で書くことも。達成日つきでチェックでき、A4で印刷（100行テンプレート）やスマホ壁紙として保存できます。登録不要。
+- [2027年カレンダー 無料ダウンロード・印刷](https://www.bingocardgo.com/ja/2027-calendar/): 2027年（令和9年）のカレンダーを無料で印刷。A4横・1か月1ページ、祝日・振替休日とメモ欄つき。12か月まとめたPDFと月ごとのPDF、日曜始まり・月曜始まりを選べます。登録不要。
+- [お年玉の相場 2027](https://www.bingocardgo.com/ja/otoshidama/): 2027年のお年玉の相場を学年別に紹介。未就学児から大学生まで、渡す人数を入れると合計金額と用意する新札の枚数を自動で計算します。渡し方のマナーや避けたい金額も。無料・登録不要。
+
+## Optional
+
+- [About bingocardgo](https://www.bingocardgo.com/about/): Why bingocardgo exists: free, simple tools to set your goals for the year and check in on them, made by Stephen.
+- [À propos de bingocardgo](https://www.bingocardgo.com/fr/about/): Pourquoi bingocardgo existe : des outils simples et gratuits pour fixer ses objectifs de l'année et les suivre, créés par Stephen.
+- [このサイトについて](https://www.bingocardgo.com/ja/about/): bingocardgoは、1年の目標を立てて見直すための無料ツールを集めたサイトです。運営：Stephen
+- [Privacy](https://www.bingocardgo.com/privacy/): what the site does and doesn't collect.
+- [Will You Be My Valentine link maker (tidbat.com)](https://tidbat.com/): a sister site for asking someone to be your Valentine.
