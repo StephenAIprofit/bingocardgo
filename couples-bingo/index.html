@@ -81,6 +81,7 @@ textarea{resize:vertical;line-height:1.4}
 
 
 <style id="bp-css">
+.bp-wrap{min-width:0}
 .bp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .bp-modes{display:inline-flex;border:1.5px solid #d6dde6;border-radius:999px;padding:3px;background:#fff}
 .bp-modes button{border:0;background:none;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;color:#5b6672;cursor:pointer}
@@ -257,7 +258,7 @@ function init(o){
   bar.innerHTML=`<div class="bp-modes" role="group"><button type="button" data-m="mark"${mode==="mark"?' class="on"':""}>⭕ ${L.mark}</button><button type="button" data-m="edit"${mode==="edit"?' class="on"':""}>✏️ ${L.edit}</button></div><span class="bp-st" aria-live="polite"></span><button type="button" class="bp-clr">${L.clear}</button>`;
   const hint=document.createElement("p");hint.className="bp-hint";hint.textContent=mode==="mark"?L.hintM:L.hintE;
   if(o.clear===false)bar.querySelector(".bp-clr").remove();
-  root.parentNode.insertBefore(bar,root);root.parentNode.insertBefore(hint,root);
+  const wrap=document.createElement("div");wrap.className="bp-wrap";root.parentNode.insertBefore(wrap,root);wrap.append(bar,hint,root);
   root.classList.add("bp-on","bp-"+mode);
   const cellsEl=()=>[...root.querySelectorAll(o.cellSel||".grid .cell")];
   const N=()=>Math.round(Math.sqrt(o.cells().length));
