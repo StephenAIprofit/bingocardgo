@@ -45,7 +45,7 @@ const save=()=>store.set("blank_bingo",S);
 const hasFree=()=>S.free&&S.size%2===1;
 function card(){const n=S.size*S.size,f=hasFree()?Math.floor(n/2):-1,[k,l]=COLORS[S.color];
   const lt=S.letters&&S.size===5?`<div class="bl" style="grid-template-columns:repeat(5,minmax(0,1fr))">${"BINGO".split("").map(x=>`<div>${x}</div>`).join("")}</div>`:"";
-  return `<div class="bc" style="--k:${k};--l:${l}"><div class="bt">${esc(S.title)}</div>${lt}<div class="bg" style="grid-template-columns:repeat(${S.size},minmax(0,1fr))">${Array.from({length:n},(_,i)=>i===f?'<div class="fr">FREE</div>':"<div></div>").join("")}</div></div>`}
+  return `<div class="bc" style="--k:${k};--l:${l}"><div class="bt">${esc(S.title)}</div>${lt}<div class="bg" style="grid-template-columns:repeat(${S.size},minmax(0,1fr))">${Array.from({length:n},(_,i)=>i===f?'<div class="fr">FREE</div>':`<div>${esc((S.cells||[])[i]||"")}</div>`).join("")}</div></div>`}
 function render(){$("cardBox").innerHTML=card();
   $("size").value=S.size;$("free").checked=S.free;$("free").disabled=S.size%2===0;$("letters").checked=S.letters;$("letters").disabled=S.size!==5;
   $("title").value=S.title;$("per").value=S.per;$("paper").value=S.paper;
@@ -77,8 +77,11 @@ $("png").addEventListener("click",async()=>{try{await document.fonts.ready}catch
   let y=pad+(hasT?120:0);
   if(hasL){"BINGO".split("").forEach((c,i)=>{const X=pad+i*(cs+gap);rr(x,X,y,cs,96,16);x.fillStyle=k;x.fill();x.fillStyle="#fff";x.font="700 70px Fredoka,Arial";x.fillText(c,X+cs/2,y+50)});y+=110}
   for(let i=0;i<n*n;i++){const X=pad+(i%n)*(cs+gap),Y=y+Math.floor(i/n)*(cs+gap);rr(x,X+3,Y+3,cs-6,cs-6,16);
-    if(i===f){x.fillStyle=k;x.fill();x.fillStyle="#fff";x.font="700 46px Fredoka,Arial";x.fillText("FREE",X+cs/2,Y+cs/2)}else{x.lineWidth=6;x.strokeStyle=k;x.stroke()}}
+    if(i===f){x.fillStyle=k;x.fill();x.fillStyle="#fff";x.font="700 46px Fredoka,Arial";x.fillText("FREE",X+cs/2,Y+cs/2)}else{x.lineWidth=6;x.strokeStyle=k;x.stroke();const tx=(S.cells||[])[i]||"";
+      if(tx){x.fillStyle="#1d232b";x.font="700 28px Nunito,Arial";const ls=wrapLines(x,tx,cs-30,4);ls.forEach((l,j)=>x.fillText(l,X+cs/2,Y+cs/2+(j-(ls.length-1)/2)*33))}
+      if((S.hit||[]).includes(i))BP.ring(x,X+cs/2,Y+cs/2,cs*0.42)}}
   download(cv,`blank-bingo-card-${n}x${n}.png`)});
+$("clearText").addEventListener("click",()=>{S.cells=[];S.hit=[];save();render()});
 render();
 '''
 
@@ -129,7 +132,8 @@ def blank_page():
   <label>Color</label><div class="sw" id="sw"></div>
   <label for="paper">Paper</label><select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select>
   <div class="row"><button class="btn primary" type="button" id="print">Print</button><button class="btn" type="button" id="png">Download PNG</button></div>
-  <div class="hint">Your choices are remembered in this browser.</div>
+  <div class="hint">Type in the squares on the card to fill them before printing, or leave them empty to write by hand. Your card is remembered in this browser.</div>
+  <button class="btn link" type="button" id="clearText">Clear all text</button>
 </div>
 <div class="cardwrap" id="cardBox">{static}</div>
 </div>
@@ -179,8 +183,9 @@ function render(){const g=$("card").querySelector(".bg");
   g.innerHTML=S.cells.map((p,i)=>i===12?'<div class="fr">FREE</div>':`<div data-i="${i}" class="rc${S.done[i]?" dn":""}${i===sel?" sl":""}"><span class="pp">${esc(p)}</span>${S.books[i]?`<span class="bk">${esc(S.books[i])}</span>`:""}</div>`).join("");
   const n=S.done.filter(Boolean).length-1;$("prog").textContent=`${n} / 24 read · ${lines()} bingo${lines()===1?"":"s"}`;
   const ed=$("ed");if(sel<0){ed.hidden=true;$("pick").hidden=false;return}ed.hidden=false;$("pick").hidden=true;
-  $("edP").textContent=S.cells[sel];$("edB").value=S.books[sel];$("edD").checked=S.done[sel]}
+  $("edP").value=S.cells[sel];$("edB").value=S.books[sel];$("edD").checked=S.done[sel]}
 $("card").addEventListener("click",e=>{const c=e.target.closest(".rc");if(!c)return;sel=+c.dataset.i;render();if(innerWidth<900)$("ed").scrollIntoView({behavior:"smooth",block:"center"});else $("edB").focus()});
+$("edP").addEventListener("input",e=>{S.cells[sel]=e.target.value;save();const c=$("card").querySelector(`[data-i="${sel}"] .pp`);if(c)c.textContent=e.target.value});
 $("edB").addEventListener("input",e=>{S.books[sel]=e.target.value;save();const c=$("card").querySelector(`[data-i="${sel}"]`);let b=c.querySelector(".bk");if(!b){b=document.createElement("span");b.className="bk";c.appendChild(b)}b.textContent=e.target.value});
 $("edD").addEventListener("change",e=>{S.done[sel]=e.target.checked;save();render()});
 $("edSwap").addEventListener("click",()=>{const used=new Set(S.cells);const pool=P.filter(p=>!used.has(p));if(!pool.length)return;S.cells[sel]=pool[Math.floor(Math.random()*pool.length)];S.books[sel]="";S.done[sel]=false;save();render()});
@@ -266,9 +271,9 @@ def reading_page():
   <div class="tbl"><h2>Your reading challenge</h2><p class="prog" id="prog"></p></div>
   <div class="row"><button class="btn primary" type="button" id="print">Print (1 page)</button><button class="btn" type="button" id="png">Download PNG</button>
   <button class="btn" type="button" id="shuffle">New card</button></div>
-  <div id="pick" class="hint" style="font-size:14px">Click a square on the card to add the book you read.</div>
+  <div id="pick" class="hint" style="font-size:14px">Click a square on the card to add the book you read, tick it off or change the prompt.</div>
   <div class="ed" id="ed" hidden>
-    <p id="edP"></p>
+    <label for="edP">Prompt</label><input id="edP" maxlength="80">
     <label for="edB">Book title</label><input id="edB" maxlength="80" placeholder="Title – Author">
     <label class="ck"><input type="checkbox" id="edD"> Read it</label>
     <div class="row"><button class="btn" type="button" id="edSwap">Swap prompt</button><button class="btn link" type="button" id="edClose">Close</button></div>
