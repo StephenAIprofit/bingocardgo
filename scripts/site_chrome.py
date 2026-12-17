@@ -9,7 +9,7 @@ It is safe to run again: it replaces the nav and the menu each time.
 import os, re, sys
 
 NAV = {
-    "en": [("/", "Home"), ("/new-years-eve-bingo/", "NYE bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
+    "en": [("/", "Home"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
     "fr": [("/fr/", "Accueil"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
     "ja": [("/ja/", "ホーム"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
 }

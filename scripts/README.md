@@ -33,7 +33,7 @@ Wheel of life pages (EN `/wheel-of-life/` + FR `/fr/roue-de-la-vie/`):
 python3 scripts/build_wheel.py .
 ```
 
-`habit-tracker/`, `ja/fuutou-chokin/`, `ja/bonenkai-bingo/` and `new-years-eve-bingo/` are standalone pages and are edited directly.
+`habit-tracker/`, `ja/fuutou-chokin/`, `ja/bonenkai-bingo/` `new-years-eve-bingo/` and `valentines-bingo/` are standalone pages and are edited directly.
 
 2027 printable calendar (EN `/2027-calendar-printable/` + JA `/ja/2027-calendar/`) and its PDFs in `/downloads/2027-calendar/` (needs `google-chrome` and `qpdf`; add `--no-pdf` to rebuild only the pages):
 
