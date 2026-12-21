@@ -124,7 +124,7 @@ PRIVACY = {
 <ul>
 <li><b>Vercel</b> hosts the site. Like any web server, it may log technical data such as your IP address and browser for security and performance.</li>
 <li><b>Google Fonts</b> provides the fonts. Your browser requests them from Google's servers, which receive your IP address.</li>
-<li><b>Creem</b> and <b>Gumroad</b> handle purchases of our printable products. If you buy something, your payment and contact details are processed by the payment provider under its own privacy policy (<a href="https://www.creem.io/privacy" rel="nofollow">Creem</a>, <a href="https://gumroad.com/privacy" rel="nofollow">Gumroad</a>). We receive the order details they share with sellers (such as your email address) and use them only to deliver your files and answer your questions.</li>
+<li><b>Coconala</b>, <b>Creem</b> and <b>Gumroad</b> handle purchases of our printable products (Japanese products are sold on Coconala). If you buy something, your payment and contact details are processed by that service under its own privacy policy (<a href="https://coconala.com/pages/privacy" rel="nofollow">Coconala</a>, <a href="https://www.creem.io/privacy" rel="nofollow">Creem</a>, <a href="https://gumroad.com/privacy" rel="nofollow">Gumroad</a>). We receive the order details these services share with sellers (such as your email address) and use them only to deliver your files and answer your questions.</li>
 </ul>
 <h2>4. Affiliate links</h2>
 <p>Some pages may in the future include affiliate links to products we recommend. If you buy through such a link, we may earn a small commission at no extra cost to you. These links will be clearly marked.</p>
@@ -161,7 +161,7 @@ PRIVACY = {
 <ul>
 <li><b>Vercel</b> héberge le site. Comme tout serveur web, il peut enregistrer des données techniques (adresse IP, navigateur) pour la sécurité et les performances.</li>
 <li><b>Google Fonts</b> fournit les polices. Ton navigateur les demande aux serveurs de Google, qui reçoivent ton adresse IP.</li>
-<li><b>Creem</b> et <b>Gumroad</b> gèrent les achats de nos fichiers à imprimer. Si tu achètes, tes données de paiement et de contact sont traitées par le prestataire de paiement selon sa propre politique de confidentialité (<a href="https://www.creem.io/privacy" rel="nofollow">Creem</a>, <a href="https://gumroad.com/privacy" rel="nofollow">Gumroad</a>). Nous recevons les informations de commande qu'il partage avec les vendeurs (comme ton adresse e-mail) et ne les utilisons que pour t'envoyer tes fichiers et répondre à tes questions.</li>
+<li><b>Coconala</b>, <b>Creem</b> et <b>Gumroad</b> gèrent les achats de nos fichiers à imprimer (les produits en japonais sont vendus sur Coconala). Si tu achètes, tes données de paiement et de contact sont traitées par ce service selon sa propre politique de confidentialité (<a href="https://coconala.com/pages/privacy" rel="nofollow">Coconala</a>, <a href="https://www.creem.io/privacy" rel="nofollow">Creem</a>, <a href="https://gumroad.com/privacy" rel="nofollow">Gumroad</a>). Nous recevons les informations de commande que ces services partagent avec les vendeurs (comme ton adresse e-mail) et ne les utilisons que pour t'envoyer tes fichiers et répondre à tes questions.</li>
 </ul>
 <h2>4. Liens d'affiliation</h2>
 <p>Certaines pages pourront contenir à l'avenir des liens d'affiliation vers des produits que nous recommandons. Si tu achètes via un tel lien, nous pouvons toucher une petite commission, sans coût supplémentaire pour toi. Ces liens seront clairement signalés.</p>
@@ -227,9 +227,9 @@ TERMS = {
 <p>The bingo cards, trackers, calendars and other tools on the site are free to use. They are provided as they are, without any guarantee that they will always be available or free of errors. What you create stays in your browser (see the <a href="/privacy/">privacy policy</a>), so please save or print anything you want to keep.</p>
 <h2>2. Printable products</h2>
 <p>We also sell printable PDF files, such as goal bingo packs, trackers and planners. Each product page describes what is included, the number of pages and the paper sizes. The price is shown before you buy.</p>
-<p>All products are digital downloads. Nothing is shipped. After payment you receive a download link by email, and you can download the files again from the payment provider's customer page.</p>
+<p>All products are digital downloads. Nothing is shipped. After payment you receive a download link by email or on the service you bought through, and you can download the files again from that service.</p>
 <h2>3. Payments</h2>
-<p>Orders are processed by our payment provider (Creem or Gumroad), which acts as the reseller of our products. The payment provider handles payment, sales tax or VAT, and your receipt or invoice, under its own terms and privacy policy.</p>
+<p>Orders are processed by the service you buy through: Creem or Gumroad for our English and French products, and Coconala for our Japanese products. That service handles payment, sales tax or VAT, and your receipt or invoice, under its own terms and privacy policy.</p>
 <h2>4. Licence</h2>
 <p>When you buy a product, you may print and use it as many times as you like for yourself, your family, or your own classroom or group. You may not resell, share, upload or distribute the files, in whole or in part, or use them in products of your own.</p>
 <p>The free tools and everything you make with them (for example your own bingo card) are yours to print, share and use as you like.</p>
@@ -250,9 +250,9 @@ TERMS = {
 <p>Les cartes de bingo, trackers, calendriers et autres outils du site sont gratuits. Ils sont fournis tels quels, sans garantie qu'ils soient toujours disponibles ou sans erreur. Ce que tu crées reste dans ton navigateur (voir la <a href="/fr/privacy/">politique de confidentialité</a>) : pense à enregistrer ou imprimer ce que tu veux garder.</p>
 <h2>2. Fichiers à imprimer</h2>
 <p>Nous vendons aussi des fichiers PDF à imprimer (cahiers, défis, trackers). Chaque page produit indique le contenu, le nombre de pages et les formats de papier. Le prix est affiché avant l'achat.</p>
-<p>Tous les produits sont des téléchargements numériques : rien n'est envoyé par la poste. Après le paiement, tu reçois un lien de téléchargement par e-mail et tu peux retélécharger les fichiers depuis l'espace client du prestataire de paiement.</p>
+<p>Tous les produits sont des téléchargements numériques : rien n'est envoyé par la poste. Après le paiement, tu reçois un lien de téléchargement par e-mail ou sur le service utilisé pour l'achat, et tu peux retélécharger les fichiers depuis ce service.</p>
 <h2>3. Paiement</h2>
-<p>Les commandes sont traitées par notre prestataire de paiement (Creem ou Gumroad), qui agit en tant que revendeur de nos produits. Il gère le paiement, la TVA et ton reçu ou ta facture, selon ses propres conditions et sa politique de confidentialité.</p>
+<p>Les commandes sont traitées par le service sur lequel tu achètes : Creem ou Gumroad pour nos produits en anglais et en français, Coconala pour nos produits en japonais. Ce service gère le paiement, la TVA et ton reçu ou ta facture, selon ses propres conditions et sa politique de confidentialité.</p>
 <h2>4. Licence</h2>
 <p>Après l'achat, tu peux imprimer et utiliser les fichiers autant de fois que tu veux pour toi, ta famille, ta classe ou ton groupe. Tu ne peux pas revendre, partager, mettre en ligne ou distribuer les fichiers, en tout ou en partie, ni les utiliser dans tes propres produits.</p>
 <p>Les outils gratuits et ce que tu crées avec (par exemple ta carte de bingo) t'appartiennent : imprime-les, partage-les et utilise-les comme tu veux.</p>
@@ -274,7 +274,7 @@ TERMS = {
 <h2>2. 印刷用データ</h2>
 <p>当サイトでは、印刷用のPDFデータも紹介・販売しています。内容、ページ数、用紙サイズ、価格は各商品ページに記載しています。商品はすべてデータでのお渡しで、郵送はありません。</p>
 <h2>3. お支払い</h2>
-<p>ご注文とお支払いは、各販売サービス（ココナラ、Creem、Gumroad など）で行われ、決済・税金・領収書は各サービスの規約に従って処理されます。</p>
+<p>ご注文とお支払いは、各販売サービス（ココナラ、Creem、Gumroad）で行われ、決済・税金・領収書は各サービスの規約に従って処理されます。</p>
 <h2>4. ご利用範囲</h2>
 <p>購入したデータは、ご本人、ご家族、ご自身のクラスやグループの中で、何度でも印刷して使えます。データの全部または一部を転売・共有・アップロード・配布すること、ご自身の商品に使うことはできません。</p>
 <p>無料ツールで作成したもの（ご自身のビンゴカードなど）は、自由に印刷・共有・利用できます。</p>
@@ -297,7 +297,7 @@ REFUND = {
 <p>Our products are digital files that you can download as soon as you pay. Because of this, we do not offer refunds, returns or exchanges once a purchase is complete, including if you change your mind.</p>
 <p>Please read the product description (contents, number of pages, paper sizes) before you buy. If anything is unclear, email us first and we will answer before you purchase.</p>
 <h2>If something is wrong with your files</h2>
-<p>If a file is damaged, does not open, or the download link does not work, email {MAIL} with the email address you used to buy and the product name. We reply within 2 business days and send you a working copy.</p>
+<p>If a file is damaged, does not open, or the download link does not work, email {MAIL} with the email address you used to buy and the product name. We reply within 2 business days and send you a working copy. If you bought on Coconala, you can also contact us through Coconala messages.</p>
 <h2>Your legal rights</h2>
 <p>This policy does not affect any rights you have under the consumer laws of the country where you live.</p>
 <h2>Contact</h2>
@@ -310,7 +310,7 @@ REFUND = {
 <p>Nos produits sont des fichiers numériques que tu peux télécharger dès le paiement. Pour cette raison, nous ne proposons ni remboursement, ni retour, ni échange une fois l'achat effectué, y compris en cas de changement d'avis.</p>
 <p>Lis la description du produit (contenu, nombre de pages, formats de papier) avant l'achat. Si quelque chose n'est pas clair, écris-nous d'abord : nous te répondrons avant que tu achètes.</p>
 <h2>Si un fichier pose problème</h2>
-<p>Si un fichier est endommagé, ne s'ouvre pas ou si le lien de téléchargement ne fonctionne pas, écris à {MAIL} en indiquant l'adresse e-mail utilisée pour l'achat et le nom du produit. Nous répondons sous 2 jours ouvrés et t'envoyons une copie qui fonctionne.</p>
+<p>Si un fichier est endommagé, ne s'ouvre pas ou si le lien de téléchargement ne fonctionne pas, écris à {MAIL} en indiquant l'adresse e-mail utilisée pour l'achat et le nom du produit. Nous répondons sous 2 jours ouvrés et t'envoyons une copie qui fonctionne. Si tu as acheté sur Coconala, tu peux aussi nous écrire via la messagerie Coconala.</p>
 <h2>Tes droits</h2>
 <p>Cette politique ne limite pas les droits que te donne la loi applicable aux consommateurs dans ton pays.</p>
 <h2>Contact</h2>
