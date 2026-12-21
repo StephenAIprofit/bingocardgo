@@ -36,33 +36,33 @@ FOOT_CSS = ('footer.sf{border-top:1px solid #d6dde6;background:#fff;margin-top:3
             '@media (max-width:600px){.sf .fl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;max-width:340px;margin:0 auto 18px}}')
 # Printable pack banner, shown right under the tool on these pages only
 PACKS = {
-    "/": ("goal-bingo", "2027 Goal Bingo Printable Pack", "$4.90", "https://stephenzy2.gumroad.com/l/2027-goal-bingo",
+    "/": ("goal-bingo", "2027 Goal Bingo Printable Pack", "$4.90", "https://www.creem.io/payment/prod_1aF1XRSPQUw3oqLAdx09gO",
           ["12 blank cards in 6 colors, plus 4×4 and 3×3 cards", "10 ready-made goal cards: health, money, travel and more", "Monthly progress tracker and year-end review"], "28 pages"),
-    "/habit-tracker/": ("habit-tracker", "2027 Habit Tracker Printable Pack", "$3.90", "https://stephenzy2.gumroad.com/l/2027-habit-tracker",
+    "/habit-tracker/": ("habit-tracker", "2027 Habit Tracker Printable Pack", "$3.90", "https://www.creem.io/payment/prod_1WQ1UVnmlRdYuQ1DSHLOTh",
           ["12 monthly trackers dated for 2027, up to 15 habits each", "3 year-at-a-glance pages and 2 thirty-day challenges", "Habit planner and monthly review page"], "21 pages"),
-    "/savings-challenge/": ("savings-challenge", "2027 Savings Challenge Printable Pack", "$3.90", "https://stephenzy2.gumroad.com/l/2027-savings-challenge",
+    "/savings-challenge/": ("savings-challenge", "2027 Savings Challenge Printable Pack", "$3.90", "https://www.creem.io/payment/prod_7Ng4Q3PwOKPBxoY2qoZxd0",
           ["52 week challenge in 5 versions, dated for 2027", "100 envelope charts plus 100 cut-out envelope labels", "$1,000 / $5,000 / $10,000 goal charts, sinking funds and a savings log"], "19 pages"),
     "/ja/mandala-chart/": ("mandala-chart", "マンダラチャート 印刷テンプレート集", "¥1,000", "https://coconala.com/contents_market/pictures/cmxh4dq120bw48h0i7313knup",
           ["空白シート4色＋モノクロ、3×3の整理シート", "81マスすべて埋まった記入例5種（仕事・受験・スポーツ・副業・健康）", "行動計画シートと、月次・年間ふりかえりシート"], "",
           {"kick": "印刷用テンプレート集", "meta": "A4・全16ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "マンダラチャート 印刷テンプレート集のページ", "aria": "印刷用テンプレート集"}),
-    "/wheel-of-life/": ("wheel-of-life", "Wheel of Life Printable Workbook", "$3.90", "https://stephenzy2.gumroad.com/l/wheel-of-life",
+    "/wheel-of-life/": ("wheel-of-life", "Wheel of Life Printable Workbook", "$3.90", "https://www.creem.io/payment/prod_21zKnvmzxIfhg3tmglfui4",
           ["8, 10 and 12-area wheels, plus a today / goal wheel", "Questions for each area and a 90-day action plan", "Quarterly check-ins and a year-end review"], "14 pages"),
-    "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://stephenzy2.gumroad.com/l/roue-de-la-vie",
+    "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://www.creem.io/payment/prod_6YpMiNyhpYC6R1tbqEDLL4",
           ["Roues à 8, 10 et 12 domaines, et roue aujourd'hui / objectif", "Questions par domaine et plan d'action sur 90 jours", "Suivi trimestriel et bilan de fin d'année"], "",
           {"kick": "Cahier à imprimer", "meta": "14 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
-           "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Roue de la vie", "aria": "Cahier à imprimer"}),
+           "secure": "Paiement sécurisé sur Creem", "alt": "Pages du cahier Roue de la vie", "aria": "Cahier à imprimer"}),
     "/ja/fuutou-chokin/": ("fuutou-chokin", "封筒貯金 印刷セット", "¥1,000", "https://coconala.com/contents_market/pictures/cmxh6267f0fmy6v0istsf6rk9",
           ["そのまま折れる封筒10種（一万円札が折らずに入るサイズ）", "年間計画表と、月の袋分け記録表", "100封筒チャレンジ記録表と、番号ラベル1〜100"], "",
           {"kick": "印刷用テンプレート集", "meta": "A4・全20ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "封筒貯金 印刷セットのページ", "aria": "印刷用テンプレート集"}),
-    "/fr/defi-52-semaines/": ("defi-52-semaines", "Défi 52 semaines 2027 à imprimer", "3,90 €", "https://stephenzy2.gumroad.com/l/defi-52-semaines",
+    "/fr/defi-52-semaines/": ("defi-52-semaines", "Défi 52 semaines 2027 à imprimer", "3,90 €", "https://www.creem.io/payment/prod_3JmhPR1mUa6HLL8Dn92Xck",
           ["Défi 52 semaines en 5 versions, daté pour 2027", "Défi 100 enveloppes et 100 étiquettes à découper", "Objectifs 1 000 / 5 000 / 10 000 €, cagnottes et récap de l'année"], "",
           {"kick": "Cahier à imprimer", "meta": "19 pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
-           "secure": "Paiement sécurisé sur Gumroad", "alt": "Pages du cahier Défi 52 semaines", "aria": "Cahier à imprimer"}),
+           "secure": "Paiement sécurisé sur Creem", "alt": "Pages du cahier Défi 52 semaines", "aria": "Cahier à imprimer"}),
 }
 # Pages that show an existing pack
-PACKS["/2027-calendar-printable/"] = ("2027-planner", "2027 Calendar & Planner Printable", "$4.90", "https://stephenzy2.gumroad.com/l/2027-calendar",
+PACKS["/2027-calendar-printable/"] = ("2027-planner", "2027 Calendar & Planner Printable", "$4.90", "https://www.creem.io/payment/prod_5J2e9dQTnIBut3RweSqNK1",
           ["12 monthly pages and 53 weekly pages, dated for 2027", "Year at a glance with US holidays, goals and birthday pages", "Monthly reviews and notes pages; Sunday or Monday start"], "87 pages")
 PACKS["/word-of-the-year-generator/"] = PACKS["/"]
 PACKS["/ja/2027-calendar/"] = ("2027-techo", "2027年 カレンダー＆手帳リフィル", "¥1,000", "https://coconala.com/contents_market/pictures/cmxn59uze00dy990h2bk81n2y",
@@ -97,7 +97,7 @@ def pack_banner(path):
         return ""
     slug, name, price, url, bullets, pages = p[:6]
     t = {"kick": "Printable pack", "meta": f"{pages} · US Letter + A4 · instant download", "btn": "Get the pack",
-         "secure": "Secure checkout on Gumroad", "alt": f"Pages from the {name}", "aria": "Printable pack"}
+         "secure": "Secure checkout on Creem", "alt": f"Pages from the {name}", "aria": "Printable pack"}
     if len(p) > 6:
         t.update(p[6])
     lis = "".join(f"<li>{b}</li>" for b in bullets)
