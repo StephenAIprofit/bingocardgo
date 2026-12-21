@@ -1,4 +1,4 @@
-"""Build About and Privacy pages in EN / FR / JA.
+"""Build About, Privacy, Terms and Refund pages in EN / FR / JA, and the thank-you page (EN / FR).
 
     python3 scripts/build_info_pages.py .
 """
@@ -6,8 +6,8 @@ import os, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 SITE = "https://www.bingocardgo.com"
-EMAIL = "shizukastephen@gmail.com"
-UPDATED = {"en": "Last updated: 9 December 2026", "fr": "Dernière mise à jour : 9 décembre 2026", "ja": "最終更新日：2026年12月9日"}
+EMAIL = "support@bingocardgo.com"
+UPDATED = {"en": "Last updated: 21 December 2026", "fr": "Dernière mise à jour : 21 décembre 2026", "ja": "最終更新日：2026年12月21日"}
 PREFIX = {"en": "/", "fr": "/fr/", "ja": "/ja/"}
 LOGO = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1f3a5f"/><g fill="#ffffff" fill-opacity=".9"><rect x="12" y="12" width="11" height="11" rx="3"/><rect x="26.5" y="12" width="11" height="11" rx="3"/><rect x="41" y="12" width="11" height="11" rx="3"/><rect x="12" y="26.5" width="11" height="11" rx="3"/><rect x="41" y="26.5" width="11" height="11" rx="3"/><rect x="12" y="41" width="11" height="11" rx="3"/><rect x="26.5" y="41" width="11" height="11" rx="3"/><rect x="41" y="41" width="11" height="11" rx="3"/></g><circle cx="32" cy="32" r="7" fill="#f2b544"/></svg>'
 ANALYTICS_TOP = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K22ZLTQ5"></script>
@@ -63,7 +63,7 @@ ABOUT = {
 <p>Give it a try. A year from now, you may find that this year's effort was not wasted, however ordinary we are.</p>
 <p class="sign">— Stephen</p>
 <p>Questions or ideas? Write to me at {MAIL}.</p>
-<p class="more">Other project by Stephen: <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, free kana charts and games for learning Japanese.</p>
+<p class="nextp">Other project by Stephen: <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, free kana charts and games for learning Japanese.</p>
 '''),
 "fr": ("À propos de bingocardgo", "Pourquoi bingocardgo existe : des outils simples et gratuits pour fixer ses objectifs de l'année et les suivre, créés par Stephen.", f'''
 <h1>À propos de bingocardgo</h1>
@@ -82,7 +82,7 @@ ABOUT = {
 <p>Essaie. Dans un an, tu verras peut-être que les efforts de cette année n'ont pas été vains, aussi ordinaires que nous soyons.</p>
 <p class="sign">— Stephen</p>
 <p>Une question, une idée ? Écris-moi à {MAIL}.</p>
-<p class="more">Autre projet de Stephen : <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, des tableaux de kana et des jeux gratuits pour apprendre le japonais.</p>
+<p class="nextp">Autre projet de Stephen : <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, des tableaux de kana et des jeux gratuits pour apprendre le japonais.</p>
 '''),
 "ja": ("このサイトについて｜bingocardgo", "bingocardgoは、1年の目標を立てて見直すための無料ツールを集めたサイトです。運営：Stephen", f'''
 <h1>このサイトについて</h1>
@@ -124,7 +124,7 @@ PRIVACY = {
 <ul>
 <li><b>Vercel</b> hosts the site. Like any web server, it may log technical data such as your IP address and browser for security and performance.</li>
 <li><b>Google Fonts</b> provides the fonts. Your browser requests them from Google's servers, which receive your IP address.</li>
-<li><b>Gumroad</b> handles purchases of our printable pack. If you buy something, your payment and contact details are processed by Gumroad under <a href="https://gumroad.com/privacy" rel="nofollow">its own privacy policy</a>. We receive the order details Gumroad shares with sellers, such as your email address, and use them only to deliver your purchase and answer your questions.</li>
+<li><b>Creem</b> and <b>Gumroad</b> handle purchases of our printable products. If you buy something, your payment and contact details are processed by the payment provider under its own privacy policy (<a href="https://www.creem.io/privacy" rel="nofollow">Creem</a>, <a href="https://gumroad.com/privacy" rel="nofollow">Gumroad</a>). We receive the order details they share with sellers (such as your email address) and use them only to deliver your files and answer your questions.</li>
 </ul>
 <h2>4. Affiliate links</h2>
 <p>Some pages may in the future include affiliate links to products we recommend. If you buy through such a link, we may earn a small commission at no extra cost to you. These links will be clearly marked.</p>
@@ -161,7 +161,7 @@ PRIVACY = {
 <ul>
 <li><b>Vercel</b> héberge le site. Comme tout serveur web, il peut enregistrer des données techniques (adresse IP, navigateur) pour la sécurité et les performances.</li>
 <li><b>Google Fonts</b> fournit les polices. Ton navigateur les demande aux serveurs de Google, qui reçoivent ton adresse IP.</li>
-<li><b>Gumroad</b> gère les achats de notre pack à imprimer. Si tu achètes, tes données de paiement et de contact sont traitées par Gumroad selon <a href="https://gumroad.com/privacy" rel="nofollow">sa propre politique de confidentialité</a>. Nous recevons les informations de commande que Gumroad transmet aux vendeurs, comme ton adresse e-mail, et nous les utilisons uniquement pour te livrer et répondre à tes questions.</li>
+<li><b>Creem</b> et <b>Gumroad</b> gèrent les achats de nos fichiers à imprimer. Si tu achètes, tes données de paiement et de contact sont traitées par le prestataire de paiement selon sa propre politique de confidentialité (<a href="https://www.creem.io/privacy" rel="nofollow">Creem</a>, <a href="https://gumroad.com/privacy" rel="nofollow">Gumroad</a>). Nous recevons les informations de commande qu'il partage avec les vendeurs (comme ton adresse e-mail) et ne les utilisons que pour t'envoyer tes fichiers et répondre à tes questions.</li>
 </ul>
 <h2>4. Liens d'affiliation</h2>
 <p>Certaines pages pourront contenir à l'avenir des liens d'affiliation vers des produits que nous recommandons. Si tu achètes via un tel lien, nous pouvons toucher une petite commission, sans coût supplémentaire pour toi. Ces liens seront clairement signalés.</p>
@@ -198,7 +198,7 @@ PRIVACY = {
 <ul>
 <li><b>Vercel</b>：サイトのホスティング。一般的なWebサーバーと同様に、セキュリティと性能のためにIPアドレスやブラウザなどの技術情報を記録することがあります。</li>
 <li><b>Google Fonts</b>：フォントの提供。ブラウザがGoogleのサーバーからフォントを読み込む際、IPアドレスがGoogleに送られます。</li>
-<li><b>Gumroad</b>：印刷用パックの販売。購入時の決済情報や連絡先はGumroadが<a href="https://gumroad.com/privacy" rel="nofollow">同社のプライバシーポリシー</a>に基づいて処理します。当サイトはGumroadから販売者に共有される注文情報（メールアドレスなど）を受け取り、商品のお届けとお問い合わせへの対応にのみ使用します。</li>
+<li><b>ココナラ・Creem・Gumroad</b>：印刷用データの販売。購入時の決済情報や連絡先は、各販売サービスがそれぞれのプライバシーポリシーに基づいて処理します。当サイトは販売者に共有される注文情報（メールアドレスなど）を受け取り、商品のお届けとお問い合わせへの対応にのみ使用します。</li>
 </ul>
 <h2>4. アフィリエイトリンク</h2>
 <p>今後、おすすめの商品へのアフィリエイトリンクを掲載することがあります。リンク経由で購入された場合、当サイトが紹介料を受け取ることがありますが、購入者の負担が増えることはありません。該当するリンクにはその旨を明記します。</p>
@@ -215,6 +215,158 @@ PRIVACY = {
 <p>新しいサービスを導入するなど、サイトの変更に合わせて本ポリシーを改定することがあります。最新の改定日はページ上部に記載します。</p>
 <h2>8. お問い合わせ</h2>
 <p>運営者：Stephen（bingocardgo.com）　連絡先：{MAIL}</p>
+'''),
+}
+
+TERMS = {
+"en": ("Terms of Service | bingocardgo", "Terms for using bingocardgo.com and buying our printable products: what you get, personal-use licence, payments and contact.", f'''
+<h1>Terms of Service</h1>
+<p class="upd">{UPDATED["en"]}</p>
+<p>These terms apply to bingocardgo.com ("the site"), run by Stephen, and to the printable products sold through it. By using the site or buying a product, you agree to them. Questions: {MAIL}.</p>
+<h2>1. Free tools</h2>
+<p>The bingo cards, trackers, calendars and other tools on the site are free to use. They are provided as they are, without any guarantee that they will always be available or free of errors. What you create stays in your browser (see the <a href="/privacy/">privacy policy</a>), so please save or print anything you want to keep.</p>
+<h2>2. Printable products</h2>
+<p>We also sell printable PDF files, such as goal bingo packs, trackers and planners. Each product page describes what is included, the number of pages and the paper sizes. The price is shown before you buy.</p>
+<p>All products are digital downloads. Nothing is shipped. After payment you receive a download link by email, and you can download the files again from the payment provider's customer page.</p>
+<h2>3. Payments</h2>
+<p>Orders are processed by our payment provider (Creem or Gumroad), which acts as the reseller of our products. The payment provider handles payment, sales tax or VAT, and your receipt or invoice, under its own terms and privacy policy.</p>
+<h2>4. Licence</h2>
+<p>When you buy a product, you may print and use it as many times as you like for yourself, your family, or your own classroom or group. You may not resell, share, upload or distribute the files, in whole or in part, or use them in products of your own.</p>
+<p>The free tools and everything you make with them (for example your own bingo card) are yours to print, share and use as you like.</p>
+<h2>5. Refunds</h2>
+<p>Because the files are delivered immediately, all sales are final. See the <a href="/refund-policy/">refund policy</a> for details and what we do if a file does not work.</p>
+<h2>6. Liability</h2>
+<p>We do our best to keep the site and the files accurate and working, but we are not liable for any indirect loss arising from using them. Nothing in these terms limits any rights you have under the consumer laws that apply to you.</p>
+<h2>7. Changes</h2>
+<p>We may update these terms when the site or our products change. The date at the top shows the latest version. The terms in force when you made a purchase apply to that purchase.</p>
+<h2>8. Contact</h2>
+<p>Stephen, bingocardgo.com — {MAIL}</p>
+'''),
+"fr": ("Conditions générales | bingocardgo", "Conditions d'utilisation de bingocardgo.com et d'achat de nos fichiers à imprimer : contenu, licence d'usage personnel, paiement et contact.", f'''
+<h1>Conditions générales</h1>
+<p class="upd">{UPDATED["fr"]}</p>
+<p>Ces conditions s'appliquent au site bingocardgo.com (« le site »), édité par Stephen, et aux fichiers à imprimer vendus sur le site. En utilisant le site ou en achetant un produit, tu les acceptes. Questions : {MAIL}.</p>
+<h2>1. Outils gratuits</h2>
+<p>Les cartes de bingo, trackers, calendriers et autres outils du site sont gratuits. Ils sont fournis tels quels, sans garantie qu'ils soient toujours disponibles ou sans erreur. Ce que tu crées reste dans ton navigateur (voir la <a href="/fr/privacy/">politique de confidentialité</a>) : pense à enregistrer ou imprimer ce que tu veux garder.</p>
+<h2>2. Fichiers à imprimer</h2>
+<p>Nous vendons aussi des fichiers PDF à imprimer (cahiers, défis, trackers). Chaque page produit indique le contenu, le nombre de pages et les formats de papier. Le prix est affiché avant l'achat.</p>
+<p>Tous les produits sont des téléchargements numériques : rien n'est envoyé par la poste. Après le paiement, tu reçois un lien de téléchargement par e-mail et tu peux retélécharger les fichiers depuis l'espace client du prestataire de paiement.</p>
+<h2>3. Paiement</h2>
+<p>Les commandes sont traitées par notre prestataire de paiement (Creem ou Gumroad), qui agit en tant que revendeur de nos produits. Il gère le paiement, la TVA et ton reçu ou ta facture, selon ses propres conditions et sa politique de confidentialité.</p>
+<h2>4. Licence</h2>
+<p>Après l'achat, tu peux imprimer et utiliser les fichiers autant de fois que tu veux pour toi, ta famille, ta classe ou ton groupe. Tu ne peux pas revendre, partager, mettre en ligne ou distribuer les fichiers, en tout ou en partie, ni les utiliser dans tes propres produits.</p>
+<p>Les outils gratuits et ce que tu crées avec (par exemple ta carte de bingo) t'appartiennent : imprime-les, partage-les et utilise-les comme tu veux.</p>
+<h2>5. Remboursement</h2>
+<p>Les fichiers étant livrés immédiatement, toutes les ventes sont définitives. Consulte la <a href="/fr/refund-policy/">politique de remboursement</a> pour les détails et ce que nous faisons si un fichier ne fonctionne pas.</p>
+<h2>6. Responsabilité</h2>
+<p>Nous faisons de notre mieux pour que le site et les fichiers soient exacts et fonctionnent, mais nous ne sommes pas responsables des pertes indirectes liées à leur utilisation. Ces conditions ne limitent pas les droits que te donne la loi applicable aux consommateurs.</p>
+<h2>7. Modifications</h2>
+<p>Nous pouvons mettre à jour ces conditions quand le site ou nos produits évoluent. La date en haut de page indique la dernière version. Les conditions en vigueur au moment de l'achat s'appliquent à cet achat.</p>
+<h2>8. Contact</h2>
+<p>Stephen, bingocardgo.com — {MAIL}</p>
+'''),
+"ja": ("利用規約｜bingocardgo", "bingocardgo.com の利用規約。無料ツールの利用条件、印刷用データの販売、ライセンス、お問い合わせ先について。", f'''
+<h1>利用規約</h1>
+<p class="upd">{UPDATED["ja"]}</p>
+<p>この規約は、Stephenが運営する bingocardgo.com（以下「当サイト」）と、当サイトで紹介・販売する印刷用データに適用されます。当サイトの利用または商品の購入により、本規約に同意したものとみなします。ご質問は {MAIL} までお送りください。</p>
+<h2>1. 無料ツール</h2>
+<p>当サイトのビンゴカード、トラッカー、カレンダーなどのツールは無料でご利用いただけます。常に利用できることや誤りがないことを保証するものではありません。作成した内容はブラウザ内に保存されます（<a href="/ja/privacy/">プライバシーポリシー</a>参照）。残したい内容は保存または印刷してください。</p>
+<h2>2. 印刷用データ</h2>
+<p>当サイトでは、印刷用のPDFデータも紹介・販売しています。内容、ページ数、用紙サイズ、価格は各商品ページに記載しています。商品はすべてデータでのお渡しで、郵送はありません。</p>
+<h2>3. お支払い</h2>
+<p>ご注文とお支払いは、各販売サービス（ココナラ、Creem、Gumroad など）で行われ、決済・税金・領収書は各サービスの規約に従って処理されます。</p>
+<h2>4. ご利用範囲</h2>
+<p>購入したデータは、ご本人、ご家族、ご自身のクラスやグループの中で、何度でも印刷して使えます。データの全部または一部を転売・共有・アップロード・配布すること、ご自身の商品に使うことはできません。</p>
+<p>無料ツールで作成したもの（ご自身のビンゴカードなど）は、自由に印刷・共有・利用できます。</p>
+<h2>5. 返金</h2>
+<p>データはすぐにお渡しする商品のため、購入後の返金はお受けしていません。詳しくは<a href="/ja/refund-policy/">返金ポリシー</a>をご覧ください。</p>
+<h2>6. 免責</h2>
+<p>当サイトとデータの内容が正確で正しく動作するよう努めていますが、利用によって生じた間接的な損害について責任を負いません。本規約は、適用される消費者保護法上のお客様の権利を制限するものではありません。</p>
+<h2>7. 改定</h2>
+<p>サイトや商品の変更に合わせて本規約を改定することがあります。最新の改定日はページ上部に記載します。購入時に有効だった規約がその購入に適用されます。</p>
+<h2>8. お問い合わせ</h2>
+<p>運営者：Stephen（bingocardgo.com）　連絡先：{MAIL}</p>
+'''),
+}
+
+REFUND = {
+"en": ("Refund Policy | bingocardgo", "All sales of our printable PDF products are final. If a file is damaged or will not download, we send you a working copy.", f'''
+<h1>Refund Policy</h1>
+<p class="upd">{UPDATED["en"]}</p>
+<h2>All sales are final</h2>
+<p>Our products are digital files that you can download as soon as you pay. Because of this, we do not offer refunds, returns or exchanges once a purchase is complete, including if you change your mind.</p>
+<p>Please read the product description (contents, number of pages, paper sizes) before you buy. If anything is unclear, email us first and we will answer before you purchase.</p>
+<h2>If something is wrong with your files</h2>
+<p>If a file is damaged, does not open, or the download link does not work, email {MAIL} with the email address you used to buy and the product name. We reply within 2 business days and send you a working copy.</p>
+<h2>Your legal rights</h2>
+<p>This policy does not affect any rights you have under the consumer laws of the country where you live.</p>
+<h2>Contact</h2>
+<p>{MAIL}</p>
+'''),
+"fr": ("Politique de remboursement | bingocardgo", "Les ventes de nos fichiers PDF à imprimer sont définitives. Si un fichier est endommagé ou ne se télécharge pas, nous t'envoyons une copie qui fonctionne.", f'''
+<h1>Politique de remboursement</h1>
+<p class="upd">{UPDATED["fr"]}</p>
+<h2>Toutes les ventes sont définitives</h2>
+<p>Nos produits sont des fichiers numériques que tu peux télécharger dès le paiement. Pour cette raison, nous ne proposons ni remboursement, ni retour, ni échange une fois l'achat effectué, y compris en cas de changement d'avis.</p>
+<p>Lis la description du produit (contenu, nombre de pages, formats de papier) avant l'achat. Si quelque chose n'est pas clair, écris-nous d'abord : nous te répondrons avant que tu achètes.</p>
+<h2>Si un fichier pose problème</h2>
+<p>Si un fichier est endommagé, ne s'ouvre pas ou si le lien de téléchargement ne fonctionne pas, écris à {MAIL} en indiquant l'adresse e-mail utilisée pour l'achat et le nom du produit. Nous répondons sous 2 jours ouvrés et t'envoyons une copie qui fonctionne.</p>
+<h2>Tes droits</h2>
+<p>Cette politique ne limite pas les droits que te donne la loi applicable aux consommateurs dans ton pays.</p>
+<h2>Contact</h2>
+<p>{MAIL}</p>
+'''),
+"ja": ("返金ポリシー｜bingocardgo", "印刷用PDFデータは購入後の返金をお受けしていません。データが開けない場合などは、正常なデータをお送りします。", f'''
+<h1>返金ポリシー</h1>
+<p class="upd">{UPDATED["ja"]}</p>
+<h2>購入後の返金はお受けしていません</h2>
+<p>当サイトの商品は、お支払い後すぐにダウンロードできるデータです。そのため、購入完了後の返金・返品・交換は、お客様のご都合による場合も含めてお受けしていません。</p>
+<p>ご購入前に、商品の内容（収録内容、ページ数、用紙サイズ）をご確認ください。わからない点があれば、購入前にお問い合わせください。</p>
+<h2>データに問題があった場合</h2>
+<p>データが破損している、開けない、ダウンロードリンクが使えないといった場合は、購入時のメールアドレスと商品名を添えて {MAIL} までご連絡ください。2営業日以内に返信し、正常なデータをお送りします。ココナラで購入された場合は、ココナラのメッセージからもご連絡いただけます。</p>
+<h2>法律上の権利</h2>
+<p>本ポリシーは、お住まいの国の消費者保護法上の権利に影響するものではありません。</p>
+<h2>お問い合わせ</h2>
+<p>{MAIL}</p>
+'''),
+}
+
+THANKS = {
+"en": ("Thank you for your order | bingocardgo", "Your download link is on its way.", f'''
+<h1>Thank you for your order!</h1>
+<p class="q">Your download link is on its way to your inbox.</p>
+<h2>Getting your files</h2>
+<ul>
+<li>The email with your download link usually arrives within a few minutes. If you can't find it, check your spam or promotions folder.</li>
+<li>You can download the files again at any time from the payment provider's customer page, using the link in that email.</li>
+<li>Most packs include two PDFs: US Letter and A4. Pick the one that matches your paper.</li>
+</ul>
+<h2>Printing tips</h2>
+<ul>
+<li>Print at 100% ("actual size"), not "fit to page".</li>
+<li>Pages print well in color or in black and white, at home or at a print shop.</li>
+</ul>
+<h2>Need help?</h2>
+<p>If a file doesn't open or the link doesn't work, email {MAIL} with the email you used to buy. We reply within 2 business days.</p>
+<p class="nextp">While you're here: make a free <a href="/">2027 goal bingo card</a>, track your days with the <a href="/habit-tracker/">habit tracker</a>, or print a <a href="/2027-calendar-printable/">2027 calendar</a>.</p>
+'''),
+"fr": ("Merci pour ta commande | bingocardgo", "Ton lien de téléchargement arrive.", f'''
+<h1>Merci pour ta commande !</h1>
+<p class="q">Ton lien de téléchargement arrive dans ta boîte mail.</p>
+<h2>Récupérer tes fichiers</h2>
+<ul>
+<li>L'e-mail avec ton lien de téléchargement arrive en général en quelques minutes. Si tu ne le trouves pas, regarde dans tes spams ou l'onglet Promotions.</li>
+<li>Tu peux retélécharger les fichiers à tout moment depuis l'espace client du prestataire de paiement, avec le lien de cet e-mail.</li>
+<li>Les cahiers contiennent deux PDF : A4 et US Letter. En France, choisis le format A4.</li>
+</ul>
+<h2>Conseils d'impression</h2>
+<ul>
+<li>Imprime à 100 % (« taille réelle »), pas « ajuster à la page ».</li>
+<li>Les pages s'impriment bien en couleur ou en noir et blanc, chez toi ou en boutique.</li>
+</ul>
+<h2>Besoin d'aide ?</h2>
+<p>Si un fichier ne s'ouvre pas ou si le lien ne fonctionne pas, écris à {MAIL} avec l'adresse e-mail utilisée pour l'achat. Nous répondons sous 2 jours ouvrés.</p>
+<p class="nextp">Pendant que tu es là : crée ta <a href="/fr/">carte bingo objectifs 2027</a>, fais le point avec la <a href="/fr/roue-de-la-vie/">roue de la vie</a> ou lance le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>.</p>
 '''),
 }
 
@@ -242,15 +394,17 @@ header{{background:#fff;border-bottom:1px solid #d6dde6}}
 .top{{display:flex;align-items:center;justify-content:space-between;height:56px}}
 .logo{{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f}}.logo svg{{width:32px;height:32px}}.logo b{{color:#e2a33b;font-weight:600}}
 .topr{{display:flex;align-items:center}}
+.top nav{{display:flex;align-items:center}}
 .top nav a{{color:#5b6672;text-decoration:none;margin-left:16px;font-size:14px;font-weight:700}}
-.langs{{display:flex;gap:2px;margin-left:16px;border:1.5px solid #d6dde6;border-radius:999px;padding:3px}}.langs a{{font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;text-decoration:none;color:#5b6672;border-radius:999px;padding:3px 9px}}.langs a.on{{background:#1f3a5f;color:#fff}}
+.langs{{flex:none;display:flex;gap:2px;margin-left:16px;border:1.5px solid #d6dde6;border-radius:999px;padding:3px}}.langs a{{white-space:nowrap;font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;text-decoration:none;color:#5b6672;border-radius:999px;padding:3px 9px}}.langs a.on{{background:#1f3a5f;color:#fff}}
 article{{background:#fff;border:1px solid #d6dde6;border-radius:12px;padding:28px 32px;margin:28px auto;max-width:780px}}
 article h1{{font-size:30px;color:#1f3a5f;margin:0 0 14px;line-height:1.3}}
 article h2{{font-size:19px;color:#1f3a5f;margin:26px 0 6px}}
 article a{{color:#1f3a5f}}
+article ul{{padding-left:1.3em}}
 .q{{font-size:20px;font-weight:700;color:#1f3a5f}}
 .sign{{font-weight:700;margin-top:18px}}
-.more{{border-top:1px solid #e6eaef;padding-top:14px;margin-top:22px;color:#5b6672;font-size:15px}}
+.nextp{{border-top:1px solid #e6eaef;padding-top:14px;margin-top:22px;color:#5b6672;font-size:15px}}
 .upd{{color:#5b6672;font-size:14px;margin-top:-8px}}
 footer{{color:#5b6672;font-size:13px;text-align:center;padding:10px 0 40px}}footer a{{color:#5b6672}}
 @media (max-width:760px){{.top nav{{display:none}}article{{padding:20px 18px;margin:18px 0}}article h1{{font-size:24px}}}}
@@ -268,19 +422,21 @@ footer{{color:#5b6672;font-size:13px;text-align:center;padding:10px 0 40px}}foot
 def url(code, kind):
     return PREFIX[code] + kind + "/"
 
-def build(code, kind, data):
+def build(code, kind, data, langs=("en", "fr", "ja"), noindex=False):
     title, desc, body = data[code]
     canonical = SITE + url(code, kind)
-    hreflang = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{url(c, kind)}">' for c in ("en", "fr", "ja")) + \
+    hreflang = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{url(c, kind)}">' for c in langs) + \
                f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", kind)}">'
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV[code])
     lab = {"en": "EN", "fr": "FR", "ja": "日本語"}
     langs = '<div class="langs">' + "".join(
-        f'<a href="{url(c, kind)}" hreflang="{c}"{" class=\"on\"" if c == code else ""}>{lab[c]}</a>' for c in ("en", "fr", "ja")) + "</div>"
+        f'<a href="{url(c, kind)}" hreflang="{c}"{" class=\"on\"" if c == code else ""}>{lab[c]}</a>' for c in langs) + "</div>"
     html = PAGE.format(lang=code, analytics_top=ANALYTICS_TOP, analytics_end=ANALYTICS_END, title=title, desc=desc,
         canonical=canonical, hreflang=hreflang, fonts=FONTS[code], uifont=UIFONT[code], home=PREFIX[code], logo=LOGO,
         nav=nav, langs=langs, body=body, about_url=url(code, "about"), about_label=FOOT[code][0],
         privacy_url=url(code, "privacy"), privacy_label=FOOT[code][1])
+    if noindex:
+        html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"', 1)
     out = os.path.join(ROOT, url(code, kind).strip("/"), "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
@@ -289,3 +445,7 @@ def build(code, kind, data):
 for c in ("en", "fr", "ja"):
     build(c, "about", ABOUT)
     build(c, "privacy", PRIVACY)
+    build(c, "terms", TERMS)
+    build(c, "refund-policy", REFUND)
+for c in ("en", "fr"):
+    build(c, "thank-you", THANKS, langs=("en", "fr"), noindex=True)
