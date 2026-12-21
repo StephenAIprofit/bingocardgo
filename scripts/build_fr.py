@@ -126,7 +126,7 @@ R = [
  ('<h3>Is my card saved?</h3>', '<h3>Ma carte est-elle enregistrée ?</h3>'),
  ('<p>It is saved in this browser only. Use "Copy share link" to open the same card on another device.</p>', '<p>Elle est enregistrée uniquement dans ce navigateur. Utilise « Copier le lien » pour l\'ouvrir sur un autre appareil.</p>'),
  # script strings
- ('const GUMROAD_URL = "https://stephenzy2.gumroad.com/l/2027-goal-bingo";', 'const GUMROAD_URL = ""; // pas de pack PDF en français pour l\'instant'),
+ ('const GUMROAD_URL = "https://www.creem.io/payment/prod_1aF1XRSPQUw3oqLAdx09gO";', 'const GUMROAD_URL = ""; // pas de pack PDF en français pour l\'instant'),
  ('title:"My 2027 Bingo"', 'title:"Mon bingo 2027"'),
  ('"Tap a square to type your goal. Done one? Switch to ✓ Mark done."', '"Touche une case pour écrire ton objectif. Objectif atteint ? Passe en mode ✓ Cocher."'),
  ('"Tap a square to circle it. Tap again to undo."', '"Touche une case pour l\'entourer. Touche-la encore pour annuler."'),
