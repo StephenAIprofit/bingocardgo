@@ -71,8 +71,21 @@ PACKS["/ja/2027-calendar/"] = ("2027-techo", "2027年 カレンダー＆手帳�
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "2027年 カレンダー＆手帳リフィルのページ", "aria": "印刷用カレンダー＆手帳リフィル"})
 # Home pages that show several existing packs as small cards
 PACK_PAIRS = {
-    "/fr/": ("Cahiers à imprimer", "Pour aller plus loin que ta carte : deux cahiers PDF, A4 + US Letter, téléchargement immédiat.",
-             ["/fr/defi-52-semaines/", "/fr/roue-de-la-vie/"]),
+    "/fr/": ("Cahiers à imprimer", "PDF A4 + US Letter, téléchargement immédiat.",
+             ["fr-bingo", "fr-agenda", "fr-habitudes", "/fr/defi-52-semaines/", "/fr/roue-de-la-vie/"]),
+}
+# compact card for each product: (slug, name, price, url, one line, page or "")
+CARDS = {
+    "fr-bingo": ("bingo-objectifs-2027", "Bingo objectifs 2027", "3,90 €", "https://www.creem.io/payment/prod_4ICi7JV9Bwlei1Hkz1LQ9z",
+                 "28 pages · 12 cartes vierges, 10 cartes prêtes", ""),
+    "fr-agenda": ("calendrier-agenda-2027", "Calendrier & agenda 2027", "4,90 €", "https://www.creem.io/payment/prod_5gXFUa92wDeP9ngWGI7icU",
+                  "87 pages · 12 mois, 53 semaines, jours fériés", ""),
+    "fr-habitudes": ("suivi-habitudes-2027", "Suivi d'habitudes 2027", "3,90 €", "https://www.creem.io/payment/prod_Pnj8Z0NzSLXz9oEhVXZFd",
+                     "21 pages · 12 mois datés, défis 30 jours", ""),
+    "/fr/defi-52-semaines/": ("defi-52-semaines", "Défi 52 semaines 2027", "3,90 €", "https://www.creem.io/payment/prod_3JmhPR1mUa6HLL8Dn92Xck",
+                              "19 pages · 52 semaines, 100 enveloppes", "/fr/defi-52-semaines/"),
+    "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://www.creem.io/payment/prod_6YpMiNyhpYC6R1tbqEDLL4",
+                            "14 pages · roues, plan d'action sur 90 jours", "/fr/roue-de-la-vie/"),
 }
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
@@ -94,33 +107,32 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
             '.pk-mini b{font-family:"Fredoka",sans-serif;font-weight:600;color:#b8902f;white-space:nowrap}.pk-mini:hover{border-color:#c9a24b}'
             '@media (max-width:820px){.pk{grid-template-columns:1fr;gap:16px;padding:16px;text-align:left}.pk img{max-width:460px;margin:0 auto}'
             '.pk .pk-b{min-width:0}.pk .pk-p{font-size:30px}.pk h2{font-size:21px}}'
-            '.pk2{margin:26px 0;padding:20px;background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px}'
-            '.pk2>h2{margin:0 0 4px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f}.pk2>p{margin:0 0 14px;font-size:14px;color:#5b6672}'
-            '.pk2 .pk2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}'
-            '.pk2 .pk2-c{display:flex;flex-direction:column;background:#fff;border:1px solid #eadfbf;border-radius:12px;padding:12px}'
-            '.pk2 .pk2-c img{width:100%;height:auto;display:block;border-radius:8px;margin:0 0 10px}'
-            '.pk2 h3{margin:0 0 6px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#1f3a5f}'
-            '.pk2 ul{margin:0 0 12px;padding:0;list-style:none;font-size:13.5px;flex:1}.pk2 li{position:relative;padding-left:20px;margin:3px 0;line-height:1.4}'
-            '.pk2 li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:5px;border-left:2.5px solid #3f6b55;border-bottom:2.5px solid #3f6b55;transform:rotate(-45deg)}'
-            '.pk2 .pk2-f{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}'
-            '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:24px;color:#1f3a5f}'
-            '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;padding:10px 18px;border-radius:10px;box-shadow:0 3px 0 #a9852f}'
+            '.pk2{margin:26px 0;padding:18px;background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px}'
+            '.pk2>h2{margin:0 0 2px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:21px;color:#1f3a5f}.pk2>p{margin:0 0 12px;font-size:13.5px;color:#5b6672}'
+            '.pk2 .pk2-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}'
+            '.pk2 .pk2-c{display:flex;flex-direction:column;background:#fff;border:1px solid #eadfbf;border-radius:11px;padding:9px}'
+            '.pk2 .pk2-c img{width:100%;height:auto;display:block;border-radius:7px;margin:0 0 8px}'
+            '.pk2 h3{margin:0 0 3px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;line-height:1.25;color:#1f3a5f}'
+            '.pk2 .pk2-l{margin:0 0 8px;font-size:12px;line-height:1.4;color:#5b6672;flex:1}'
+            '.pk2 .pk2-f{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}'
+            '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#1f3a5f}'
+            '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;box-shadow:0 2px 0 #a9852f}'
             '.pk2 .pk-s{margin:10px 0 0;font-size:12px;color:#8a94a0;text-align:center}'
-            '@media (max-width:640px){.pk2 .pk2-g{grid-template-columns:1fr}.pk2{padding:16px}}')
+            '@media (max-width:980px){.pk2 .pk2-g{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+            '@media (max-width:600px){.pk2 .pk2-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk2{padding:14px}}')
 
 
 def pack_pair(path):
-    title, sub, paths = PACK_PAIRS[path]
-    cards, secure = "", ""
-    for pp in paths:
-        slug, name, price, url, bullets = PACKS[pp][:5]
-        t = PACKS[pp][6] if len(PACKS[pp]) > 6 else {}
-        secure = t.get("secure", "Secure checkout on Creem")
-        cards += (f'<div class="pk2-c"><a href="{pp}"><img src="/img/packs/{slug}.jpg" alt="{t.get("alt", name)}" width="720" height="480" loading="lazy"></a>'
-                  f'<h3>{name}</h3><ul>{"".join(f"<li>{b}</li>" for b in bullets)}</ul>'
-                  f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{t.get("btn", "Get the pack")}</a></div></div>')
+    title, sub, keys = PACK_PAIRS[path]
+    cards = ""
+    for k in keys:
+        slug, name, price, url, line, page = CARDS[k]
+        img = f'<img src="/img/packs/{slug}.jpg" alt="Pages du cahier {name}" width="720" height="480" loading="lazy">'
+        cards += (f'<div class="pk2-c">{f"<a href=\"{page}\">{img}</a>" if page else img}'
+                  f'<h3>{name}</h3><p class="pk2-l">{line}</p>'
+                  f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">Obtenir</a></div></div>')
     return (f'<section class="pk2" id="pack" aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g">{cards}</div>'
-            f'<p class="pk-s">{secure}</p></section>\n')
+            f'<p class="pk-s">Paiement sécurisé sur Creem</p></section>\n')
 
 
 def pack_banner(path):
