@@ -6,6 +6,9 @@ src = open(f"{root}/index.html", encoding="utf-8").read()
 src = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", src, flags=re.S)
 src = re.sub(r"<!--og-->.*?<!--/og-->\n", "", src, flags=re.S)
 src = re.sub(r'<style id="hs-css">.*?</style>\n?', "", src)
+# the old JS-filled idea list (replaced by the static list from home_static.py)
+src = re.sub(r'<section class="seo" id="ideas">\s*<h2>[^<]*</h2>\s*<p>.*?</p>\s*<ul class="ideas" id="ideaList"></ul>\s*</section>\n?', "", src, flags=re.S)
+src = src.replace('$("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");', "")
 
 HREFLANG = ('<link rel="alternate" hreflang="en" href="https://www.bingocardgo.com/">\n'
             '<link rel="alternate" hreflang="fr" href="https://www.bingocardgo.com/fr/">\n'
@@ -60,7 +63,7 @@ R = [
  ('<h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>', '<h1>Bingo 2027 : crée ta carte bingo objectifs gratuite</h1>'),
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
   '<p class="lead">Transforme tes objectifs 2027 en carte bingo. Écris tes propres objectifs ou pioche dans nos idées, choisis une couleur, puis imprime-la ou télécharge-la en image. Gratuit, sans inscription.</p>'),
- ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print. Hosting a party? Print free <a href="/new-years-eve-bingo/">New Year\'s Eve bingo cards</a>. Saving up? Try the <a href="/savings-challenge/">52 week savings challenge</a>. Not sure where to start? Score your <a href="/wheel-of-life/">wheel of life</a> or print a <a href="/habit-tracker/">habit tracker</a>. Need ideas? Browse <a href="/new-years-resolution-ideas/">150 New Year\'s resolution ideas</a> or start a <a href="/bucket-list-ideas/">bucket list</a>.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer. Envie d\'épargner ? Relève le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>. Pour faire le point, remplis ta <a href="/fr/roue-de-la-vie/">roue de la vie</a>.</p>'),
+ ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print. Hosting a party? Print free <a href="/new-years-eve-bingo/">New Year\'s Eve bingo cards</a>. Saving up? Try the <a href="/savings-challenge/">52 week savings challenge</a>. Not sure where to start? Score your <a href="/wheel-of-life/">wheel of life</a> or print a <a href="/habit-tracker/">habit tracker</a>. Need ideas? Browse <a href="/new-years-resolution-ideas/">150 New Year\'s resolution ideas</a> or start a <a href="/bucket-list-ideas/">bucket list</a>.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer. Envie d\'épargner ? Relève le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>. Pour faire le point, remplis ta <a href="/fr/roue-de-la-vie/">roue de la vie</a>. Du monde pour le réveillon ? Imprime des <a href="/fr/bingo-nouvel-an/">cartes bingo du Nouvel An</a>.</p>'),
  ('<h2>1. Your card</h2>', '<h2>1. Ta carte</h2>'),
  ('<label for="title">Title</label>', '<label for="title">Titre</label>'),
  ('value="My 2027 Bingo"', 'value="Mon bingo 2027"'),
@@ -108,8 +111,6 @@ R = [
  ('<h3>4. Make one with friends</h3>', '<h3>4. Fais-le entre amis</h3>'),
  ('<p>Send your share link to friends or family. Everyone makes a card, and you compare bingos at the end of 2027.</p>',
   '<p>Envoie ton lien de partage à tes amis ou ta famille. Chacun crée sa carte, et vous comparez vos bingos fin 2027.</p>'),
- ('<h2>2027 bingo card ideas</h2>', '<h2>Idées pour ton bingo objectifs 2027</h2>'),
- ('<p>Need ideas? Pick from the list, or use the "fill with ideas" option above.</p>', '<p>Besoin d\'idées ? Pioche dans la liste, ou utilise l\'option « Remplir les cases vides » plus haut.</p>'),
  ('<h3>Can I get a blank 2027 bingo card template?</h3>', '<h3>Existe-t-il un modèle de bingo 2027 vierge ?</h3>'),
  ('<p>Yes. Click "Blank template", choose a color, then print it and fill in your goals by hand.</p>', '<p>Oui. Clique sur « Modèle vierge », choisis une couleur, puis imprime la carte et écris tes objectifs à la main.</p>'),
  ('<h3>What is a 2027 bingo card?</h3>', '<h3>Qu\'est-ce qu\'un bingo 2027 ?</h3>'),

@@ -10,7 +10,7 @@ import os, re, sys
 
 NAV = {
     "en": [("/", "Home"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
-    "fr": [("/fr/", "Accueil"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
+    "fr": [("/fr/", "Accueil"), ("/fr/bingo-nouvel-an/", "Bingo Nouvel An"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
     "ja": [("/ja/", "ホーム"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav
@@ -69,6 +69,11 @@ PACKS["/ja/2027-calendar/"] = ("2027-techo", "2027年 カレンダー＆手帳�
           ["月間カレンダー12枚＋週間ページ53枚（月曜始まり）", "祝日・振替休日入りの年間カレンダー、目標・誕生日リスト", "月ごとの振り返りシート、メモ・ドット方眼"], "",
           {"kick": "印刷用カレンダー＆手帳リフィル", "meta": "A4（A5縮小印刷OK）・全88ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "2027年 カレンダー＆手帳リフィルのページ", "aria": "印刷用カレンダー＆手帳リフィル"})
+# Home pages that show several existing packs as small cards
+PACK_PAIRS = {
+    "/fr/": ("Cahiers à imprimer", "Pour aller plus loin que ta carte : deux cahiers PDF, A4 + US Letter, téléchargement immédiat.",
+             ["/fr/defi-52-semaines/", "/fr/roue-de-la-vie/"]),
+}
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
             '.pk img{width:100%;height:auto;display:block;border-radius:10px}'
@@ -88,11 +93,40 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
             'background:#fdf8ec;border-radius:10px;text-decoration:none;color:#1f3a5f;font-weight:700;font-size:14px}'
             '.pk-mini b{font-family:"Fredoka",sans-serif;font-weight:600;color:#b8902f;white-space:nowrap}.pk-mini:hover{border-color:#c9a24b}'
             '@media (max-width:820px){.pk{grid-template-columns:1fr;gap:16px;padding:16px;text-align:left}.pk img{max-width:460px;margin:0 auto}'
-            '.pk .pk-b{min-width:0}.pk .pk-p{font-size:30px}.pk h2{font-size:21px}}')
+            '.pk .pk-b{min-width:0}.pk .pk-p{font-size:30px}.pk h2{font-size:21px}}'
+            '.pk2{margin:26px 0;padding:20px;background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px}'
+            '.pk2>h2{margin:0 0 4px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#1f3a5f}.pk2>p{margin:0 0 14px;font-size:14px;color:#5b6672}'
+            '.pk2 .pk2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}'
+            '.pk2 .pk2-c{display:flex;flex-direction:column;background:#fff;border:1px solid #eadfbf;border-radius:12px;padding:12px}'
+            '.pk2 .pk2-c img{width:100%;height:auto;display:block;border-radius:8px;margin:0 0 10px}'
+            '.pk2 h3{margin:0 0 6px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#1f3a5f}'
+            '.pk2 ul{margin:0 0 12px;padding:0;list-style:none;font-size:13.5px;flex:1}.pk2 li{position:relative;padding-left:20px;margin:3px 0;line-height:1.4}'
+            '.pk2 li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:5px;border-left:2.5px solid #3f6b55;border-bottom:2.5px solid #3f6b55;transform:rotate(-45deg)}'
+            '.pk2 .pk2-f{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}'
+            '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:24px;color:#1f3a5f}'
+            '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;padding:10px 18px;border-radius:10px;box-shadow:0 3px 0 #a9852f}'
+            '.pk2 .pk-s{margin:10px 0 0;font-size:12px;color:#8a94a0;text-align:center}'
+            '@media (max-width:640px){.pk2 .pk2-g{grid-template-columns:1fr}.pk2{padding:16px}}')
+
+
+def pack_pair(path):
+    title, sub, paths = PACK_PAIRS[path]
+    cards, secure = "", ""
+    for pp in paths:
+        slug, name, price, url, bullets = PACKS[pp][:5]
+        t = PACKS[pp][6] if len(PACKS[pp]) > 6 else {}
+        secure = t.get("secure", "Secure checkout on Creem")
+        cards += (f'<div class="pk2-c"><a href="{pp}"><img src="/img/packs/{slug}.jpg" alt="{t.get("alt", name)}" width="720" height="480" loading="lazy"></a>'
+                  f'<h3>{name}</h3><ul>{"".join(f"<li>{b}</li>" for b in bullets)}</ul>'
+                  f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{t.get("btn", "Get the pack")}</a></div></div>')
+    return (f'<section class="pk2" id="pack" aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g">{cards}</div>'
+            f'<p class="pk-s">{secure}</p></section>\n')
 
 
 def pack_banner(path):
     p = PACKS.get(path)
+    if path in PACK_PAIRS:
+        return pack_pair(path)
     if not p:
         return ""
     slug, name, price, url, bullets, pages = p[:6]
@@ -195,7 +229,7 @@ def apply(html, path):
               f'<p class="fc">© 2027 bingocardgo.com · {tag}</p></div></footer>')
     html = re.sub(r"<footer[^>]*>.*?</footer>", footer, html, count=1, flags=re.S)
     html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS, 1)
-    html = re.sub(r'<section class="pk".*?</section>\n?', "", html, flags=re.S)
+    html = re.sub(r'<section class="pk2?".*?</section>\n?', "", html, flags=re.S)
     b = pack_banner(path)
     if b:
         i = html.find('<section class="seo"')

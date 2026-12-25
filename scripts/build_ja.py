@@ -6,6 +6,9 @@ src = open(f"{root}/index.html", encoding="utf-8").read()
 src = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", src, flags=re.S)
 src = re.sub(r"<!--og-->.*?<!--/og-->\n", "", src, flags=re.S)
 src = re.sub(r'<style id="hs-css">.*?</style>\n?', "", src)
+# the old JS-filled idea list (replaced by the static list from home_static.py)
+src = re.sub(r'<section class="seo" id="ideas">\s*<h2>[^<]*</h2>\s*<p>.*?</p>\s*<ul class="ideas" id="ideaList"></ul>\s*</section>\n?', "", src, flags=re.S)
+src = src.replace('$("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");', "")
 ja = src.replace('hreflang="en" class="on">EN', 'hreflang="en">EN').replace('href="/ja/" hreflang="ja">日本語', 'href="/ja/" hreflang="ja" class="on">日本語')
 
 IDEAS_JA = '''const IDEAS={
@@ -90,8 +93,6 @@ R = [
  ('<h3>4. Make one with friends</h3>', '<h3>4. 友達や家族と一緒に作る</h3>'),
  ('<p>Send your share link to friends or family. Everyone makes a card, and you compare bingos at the end of 2027.</p>',
   '<p>共有リンクを友達や家族に送って、みんなでカードを作るのもおすすめです。2027年の終わりに、何ビンゴできたか見せ合いましょう。</p>'),
- ('<h2>2027 bingo card ideas</h2>', '<h2>目標ビンゴに使える目標の例</h2>'),
- ('<p>Need ideas? Pick from the list, or use the "fill with ideas" option above.</p>', '<p>迷ったらこの中から選ぶか、上の「空いたマスに入れる目標のジャンル」を使ってください。</p>'),
  ('<h3>Can I get a blank 2027 bingo card template?</h3>', '<h3>白紙のビンゴカードはありますか？</h3>'),
  ('<p>Yes. Click "Blank template", choose a color, then print it and fill in your goals by hand.</p>', '<p>あります。「白紙テンプレート」を押して色を選び、印刷して手書きで目標を書き込めます。</p>'),
  ('<h3>What is a 2027 bingo card?</h3>', '<h3>目標ビンゴとは何ですか？</h3>'),

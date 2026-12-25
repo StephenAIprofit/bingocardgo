@@ -13,8 +13,34 @@ IDEA_TEXT = {
            "Use these as squares on your card, or as a starting point for your own. Each category below is also in the “Fill empty squares” menu above. Prefer to write by hand? Print a <a href=\"/blank-bingo-card-template/\">blank bingo card template</a>. Reading more in 2027? Try <a href=\"/reading-bingo-2027/\">reading bingo</a>."),
     "ja": ("2027年ビンゴカードの目標アイデア",
            "マスに入れる目標の例です。そのまま使っても、自分向けに書き換えてもかまいません。上の「空いたマスを埋める例」のメニューでも同じジャンルを選べます。"),
+    "fr": ("Idées pour ton bingo objectifs 2027",
+           "Mets-les dans les cases de ta carte, telles quelles ou à ta façon. Chaque catégorie se retrouve aussi dans le menu « Remplir les cases vides » plus haut. Tu préfères écrire à la main ? Clique sur « Modèle vierge » pour imprimer une carte vide."),
 }
+# one line under the intro: the list items can be clicked
+PICK_TEXT = {
+    "en": ("Click an idea to add it to “Your goals”, then click “Make my card”.", "added", "Make my card"),
+    "fr": ("Clique sur une idée pour l’ajouter à « Tes objectifs », puis sur « Créer ma carte ».", "dans ta liste", "Créer ma carte"),
+    "ja": ("目標をクリックすると「あなたの目標」に追加されます。追加したら「カードを作る」を押してください。", "件追加", "カードを作る"),
+}
+PICK_JS = r"""<script id="hs-js">(function(){var t=document.getElementById("goals"),sec=document.getElementById("ideas"),bar=document.getElementById("hsBar");if(!t||!sec)return;
+function cur(){return t.value.split("\n").map(function(s){return s.trim()}).filter(Boolean)}
+function mark(){var c=cur(),n=0;sec.querySelectorAll("ul.il li").forEach(function(li){var on=c.indexOf(li.textContent)>=0;li.classList.toggle("on",on);if(on)n++});
+ if(bar){bar.hidden=!n;bar.querySelector("b").textContent=n}}
+sec.addEventListener("click",function(e){var li=e.target.closest("ul.il li");if(!li)return;var c=cur(),x=li.textContent,i=c.indexOf(x);if(i<0)c.push(x);else c.splice(i,1);
+ t.value=c.join("\n");t.dispatchEvent(new Event("input",{bubbles:true}));mark()});
+sec.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("ul.il li")){e.preventDefault();e.target.click()}});
+if(bar)bar.querySelector("button").addEventListener("click",function(){var m=document.getElementById("make");if(m)m.click();var g=document.getElementById("grid");(g||t).scrollIntoView({behavior:"smooth",block:"center"})});
+t.addEventListener("input",mark);mark()})();</script>"""
+OLD = re.compile(r'<section class="seo" id="ideas">\s*<h2>[^<]*</h2>\s*<p>.*?</p>\s*<ul class="ideas" id="ideaList"></ul>\s*</section>\n?', re.S)
+JSLINE = '$("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");'
+
 CSS = ('<style id="hs-css">ul.il{columns:3;column-gap:24px;margin:4px 0 0;padding-left:1.2em}ul.il li{break-inside:avoid;margin:0 0 3px}'
+       'ul.il li{cursor:pointer;border-radius:4px}ul.il li:hover{color:#1f3a5f;text-decoration:underline}ul.il li.on{color:#2f6f4f;font-weight:700}ul.il li.on::after{content:" ✓"}'
+       '.hs-pick{font-size:14px;color:#5b6672;margin:-4px 0 6px}'
+       '.hs-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;background:#1f3a5f;color:#fff;'
+       'padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-weight:700;font-size:14px;white-space:nowrap}'
+       '.hs-bar[hidden]{display:none}.hs-bar button{border:0;background:#c9a24b;color:#fff;font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer}'
+       '@media print{.hs-bar{display:none!important}}'
        '@media (max-width:700px){ul.il{columns:2}}</style>')
 
 
@@ -79,12 +105,17 @@ def run(path, lang):
     assert n == 1, (path, "grid")
     s = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", s, flags=re.S)
     s = re.sub(r'<style id="hs-css">.*?</style>\n?', "", s)
+    s = OLD.sub("", s)          # old JS-filled list, now static
+    s = s.replace(JSLINE, "")
     if lang in IDEA_TEXT:
         h2, p = IDEA_TEXT[lang]
         lab = labels_of(s)
-        sec = (f'\n<!--ideas--><section class="seo" id="ideas"><h2>{h2}</h2><p>{p}</p>'
-               + "".join(f'<h3>{lab.get(k, k)}</h3><ul class="il">' + "".join(f"<li>{E(t)}</li>" for t in v) + "</ul>"
-                         for k, v in ideas.items()) + "</section><!--/ideas-->")
+        pick, added, btn = PICK_TEXT[lang]
+        sec = (f'\n<!--ideas--><section class="seo" id="ideas"><h2>{h2}</h2><p>{p}</p><p class="hs-pick">{pick}</p>'
+               + "".join(f'<h3>{lab.get(k, k)}</h3><ul class="il">' + "".join(f'<li tabindex="0">{E(t)}</li>' for t in v) + "</ul>"
+                         for k, v in ideas.items())
+               + f'<div class="hs-bar" id="hsBar" hidden><span><b>0</b> {added}</span><button type="button">{btn}</button></div>'
+               + PICK_JS + "</section><!--/ideas-->")
         i = s.index('<section class="seo" id="faq">')
         s = s[:i].rstrip("\n") + sec + "\n" + s[i:]
         s = s.replace("</head>", CSS + "\n</head>", 1)

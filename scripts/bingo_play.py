@@ -32,6 +32,8 @@ JS = r"""<script id="bp-js">
 window.BP=(function(){
 const T={en:{mark:"Mark squares",edit:"Edit text",clear:"Clear marks",hintM:"Tap a square to circle it. Tap again to undo.",hintE:"Click a square and type. Changes are saved in this browser.",
   line:n=>`BINGO! ${n} line${n>1?"s":""}`,full:"Full card! 🎉",cnt:(d,a)=>`${d}/${a} marked`,confirm:"Make new cards? Your edits and marks will be lost."},
+ fr:{mark:"Marquer",edit:"Modifier le texte",clear:"Effacer les marques",hintM:"Touche une case pour l'entourer. Touche-la encore pour annuler.",hintE:"Clique sur une case et écris. Les changements sont enregistrés dans ce navigateur.",
+  line:n=>`BINGO ! ${n} ligne${n>1?"s":""}`,full:"Carton plein ! 🎉",cnt:(d,a)=>`${d}/${a} cochées`,confirm:"Créer de nouvelles cartes ? Tes modifications et tes marques seront perdues."},
  ja:{mark:"マークする",edit:"文字を編集",clear:"マークを消す",hintM:"マスをタップすると丸がつきます。もう一度タップで取り消し。",hintE:"マスをクリックして文字を入力。内容はこのブラウザに保存されます。",
   line:n=>`ビンゴ！ ${n}列`,full:"全部埋まりました！🎉",cnt:(d,a)=>`${d}/${a} マス`,confirm:"新しいカードを作りますか？ 編集内容とマークは消えます。"}};
 function ring(x,cx,cy,r){x.save();x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.lineWidth=Math.max(4,r*0.09);x.strokeStyle="rgba(201,162,75,.95)";x.stroke();x.restore()}
@@ -81,6 +83,10 @@ return {init,ring,ok,sel};
 # per-page init code
 INIT = {
  "new-years-eve-bingo/index.html": ("en", """BP.init({root:$("preview"),make:"make",
+  cells:()=>cards[cur]?cards[cur].cells:[],setCell:(i,t)=>{cards[cur].cells[i]=t;cards[cur].ed=1},
+  hits:()=>(cards[cur]&&cards[cur].hit)||[],setHits:h=>{cards[cur].hit=h},save:()=>save(),
+  dirty:()=>cards.some(c=>c.ed||(c.hit||[]).length)});"""),
+ "fr/bingo-nouvel-an/index.html": ("fr", """BP.init({root:$("preview"),make:"make",
   cells:()=>cards[cur]?cards[cur].cells:[],setCell:(i,t)=>{cards[cur].cells[i]=t;cards[cur].ed=1},
   hits:()=>(cards[cur]&&cards[cur].hit)||[],setHits:h=>{cards[cur].hit=h},save:()=>save(),
   dirty:()=>cards.some(c=>c.ed||(c.hit||[]).length)});"""),
