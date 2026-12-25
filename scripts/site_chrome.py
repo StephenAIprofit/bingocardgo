@@ -71,6 +71,10 @@ PACKS["/ja/2027-calendar/"] = ("2027-techo", "2027年 カレンダー＆手帳�
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "2027年 カレンダー＆手帳リフィルのページ", "aria": "印刷用カレンダー＆手帳リフィル"})
 # Home pages that show several existing packs as small cards
 PACK_PAIRS = {
+    "/": ("Printable packs", "PDF, US Letter + A4, instant download.",
+          ["/", "/2027-calendar-printable/", "/habit-tracker/", "/savings-challenge/", "/wheel-of-life/"]),
+    "/ja/": ("印刷用テンプレート集", "A4のPDF・購入後すぐにダウンロード",
+             ["/ja/mandala-chart/", "/ja/2027-calendar/", "/ja/fuutou-chokin/"]),
     "/fr/": ("Cahiers à imprimer", "PDF A4 + US Letter, téléchargement immédiat.",
              ["fr-bingo", "fr-agenda", "fr-habitudes", "/fr/defi-52-semaines/", "/fr/roue-de-la-vie/"]),
 }
@@ -86,6 +90,25 @@ CARDS = {
                               "19 pages · 52 semaines, 100 enveloppes", "/fr/defi-52-semaines/"),
     "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://www.creem.io/payment/prod_6YpMiNyhpYC6R1tbqEDLL4",
                             "14 pages · roues, plan d'action sur 90 jours", "/fr/roue-de-la-vie/"),
+}
+# one line per card for packs that already have their own page (name, price and link come from PACKS)
+CARD_LINES = {
+    "/": "28 pages · 12 blank cards, 10 ready-made goal cards",
+    "/2027-calendar-printable/": "87 pages · 12 months, 53 weeks, US holidays",
+    "/habit-tracker/": "21 pages · 12 dated months, 30-day challenges",
+    "/savings-challenge/": "19 pages · 52 weeks, 100 envelopes, goal charts",
+    "/wheel-of-life/": "14 pages · wheels, 90-day action plan",
+    "/ja/mandala-chart/": "全16ページ・空白シートと記入例5種",
+    "/ja/2027-calendar/": "全88ページ・月間12枚＋週間53枚",
+    "/ja/fuutou-chokin/": "全20ページ・封筒10種と記録表",
+}
+for _k, _line in CARD_LINES.items():
+    _p = PACKS[_k]
+    CARDS[_k] = (_p[0], _p[1], _p[2], _p[3], _line, _k if _k != "/" else "")
+CARD_TEXT = {
+    "en": ("Get the pack", "Secure checkout on Creem", "Pages from the {}"),
+    "fr": ("Obtenir", "Paiement sécurisé sur Creem", "Pages du cahier {}"),
+    "ja": ("ココナラで見る", "ココナラのコンテンツマーケットで販売中", "{}のページ"),
 }
 PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;gap:26px;align-items:center;margin:26px 0;padding:20px 26px 20px 20px;'
             'background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px;box-shadow:0 6px 20px rgba(31,58,95,.07)}'
@@ -118,21 +141,24 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
             '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#1f3a5f}'
             '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;box-shadow:0 2px 0 #a9852f}'
             '.pk2 .pk-s{margin:10px 0 0;font-size:12px;color:#8a94a0;text-align:center}'
+            '.pk2 .pk2-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk2 h3{word-break:auto-phrase}'
             '@media (max-width:980px){.pk2 .pk2-g{grid-template-columns:repeat(3,minmax(0,1fr))}}'
             '@media (max-width:600px){.pk2 .pk2-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk2{padding:14px}}')
 
 
 def pack_pair(path):
     title, sub, keys = PACK_PAIRS[path]
+    btn, secure, alt = CARD_TEXT[lang_of(path)]
     cards = ""
     for k in keys:
         slug, name, price, url, line, page = CARDS[k]
-        img = f'<img src="/img/packs/{slug}.jpg" alt="Pages du cahier {name}" width="720" height="480" loading="lazy">'
+        img = f'<img src="/img/packs/{slug}.jpg" alt="{alt.format(name)}" width="720" height="480" loading="lazy">'
         cards += (f'<div class="pk2-c">{f"<a href=\"{page}\">{img}</a>" if page else img}'
                   f'<h3>{name}</h3><p class="pk2-l">{line}</p>'
-                  f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">Obtenir</a></div></div>')
-    return (f'<section class="pk2" id="pack" aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g">{cards}</div>'
-            f'<p class="pk-s">Paiement sécurisé sur Creem</p></section>\n')
+                  f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{btn}</a></div></div>')
+    n = " pk2-g3" if len(keys) == 3 else ""
+    return (f'<section class="pk2" id="pack" aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g{n}">{cards}</div>'
+            f'<p class="pk-s">{secure}</p></section>\n')
 
 
 def pack_banner(path):
