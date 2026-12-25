@@ -35,6 +35,8 @@ t.addEventListener("input",mark);mark()})();</script>"""
 TIPS = {
     ("en", "Learn 100 words in a new language"):
         '<li class="hs-tip" hidden>Learning Japanese? Start with the <a href="https://hiragana-chart.com/" target="_blank" rel="noopener">hiragana chart</a> at hiragana-chart.com.</li>',
+    ("fr", "Apprendre 100 mots d'une nouvelle langue"):
+        '<li class="hs-tip" hidden>Tu veux apprendre le japonais ? Commence par les hiragana sur <a href="https://hiragana-chart.com/" target="_blank" rel="noopener">hiragana-chart.com</a> (site en anglais).</li>',
 }
 OLD = re.compile(r'<section class="seo" id="ideas">\s*<h2>[^<]*</h2>\s*<p>.*?</p>\s*<ul class="ideas" id="ideaList"></ul>\s*</section>\n?', re.S)
 JSLINE = '$("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");'
