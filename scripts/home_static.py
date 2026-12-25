@@ -24,18 +24,23 @@ PICK_TEXT = {
 }
 PICK_JS = r"""<script id="hs-js">(function(){var t=document.getElementById("goals"),sec=document.getElementById("ideas"),bar=document.getElementById("hsBar");if(!t||!sec)return;
 function cur(){return t.value.split("\n").map(function(s){return s.trim()}).filter(Boolean)}
-function mark(){var c=cur(),n=0;sec.querySelectorAll("ul.il li").forEach(function(li){var on=c.indexOf(li.textContent)>=0;li.classList.toggle("on",on);if(on)n++});
+function mark(){var c=cur(),n=0;sec.querySelectorAll("ul.il li[tabindex]").forEach(function(li){var on=c.indexOf(li.textContent)>=0;li.classList.toggle("on",on);if(on)n++;var tp=li.nextElementSibling;if(tp&&tp.classList.contains("hs-tip"))tp.hidden=!on});
  if(bar){bar.hidden=!n;bar.querySelector("b").textContent=n}}
-sec.addEventListener("click",function(e){var li=e.target.closest("ul.il li");if(!li)return;var c=cur(),x=li.textContent,i=c.indexOf(x);if(i<0)c.push(x);else c.splice(i,1);
+sec.addEventListener("click",function(e){var li=e.target.closest("ul.il li[tabindex]");if(!li)return;var c=cur(),x=li.textContent,i=c.indexOf(x);if(i<0)c.push(x);else c.splice(i,1);
  t.value=c.join("\n");t.dispatchEvent(new Event("input",{bubbles:true}));mark()});
-sec.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("ul.il li")){e.preventDefault();e.target.click()}});
+sec.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("ul.il li[tabindex]")){e.preventDefault();e.target.click()}});
 if(bar)bar.querySelector("button").addEventListener("click",function(){var m=document.getElementById("make");if(m)m.click();var g=document.getElementById("grid");(g||t).scrollIntoView({behavior:"smooth",block:"center"})});
 t.addEventListener("input",mark);mark()})();</script>"""
+# a short tip shown under an idea once it is picked
+TIPS = {
+    ("en", "Learn 100 words in a new language"):
+        '<li class="hs-tip" hidden>Learning Japanese? Start with the <a href="https://hiragana-chart.com/" target="_blank" rel="noopener">hiragana chart</a> at hiragana-chart.com.</li>',
+}
 OLD = re.compile(r'<section class="seo" id="ideas">\s*<h2>[^<]*</h2>\s*<p>.*?</p>\s*<ul class="ideas" id="ideaList"></ul>\s*</section>\n?', re.S)
 JSLINE = '$("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");'
 
 CSS = ('<style id="hs-css">ul.il{columns:3;column-gap:24px;margin:4px 0 0;padding-left:1.2em}ul.il li{break-inside:avoid;margin:0 0 3px}'
-       'ul.il li{cursor:pointer;border-radius:4px}ul.il li:hover{color:#1f3a5f;text-decoration:underline}ul.il li.on{color:#2f6f4f;font-weight:700}ul.il li.on::after{content:" ✓"}'
+       'ul.il li{cursor:pointer;border-radius:4px}ul.il li:hover{color:#1f3a5f;text-decoration:underline}ul.il li.on{color:#2f6f4f;font-weight:700}ul.il li.hs-tip{list-style:none;cursor:auto;font-size:13.5px;color:#5b6672;margin:-1px 0 6px}ul.il li.hs-tip:hover{color:#5b6672;text-decoration:none}ul.il li.hs-tip a{color:#1f3a5f;font-weight:700}ul.il li.on::after{content:" ✓"}'
        '.hs-pick{font-size:14px;color:#5b6672;margin:-4px 0 6px}'
        '.hs-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;background:#1f3a5f;color:#fff;'
        'padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-weight:700;font-size:14px;white-space:nowrap}'
@@ -112,7 +117,7 @@ def run(path, lang):
         lab = labels_of(s)
         pick, added, btn = PICK_TEXT[lang]
         sec = (f'\n<!--ideas--><section class="seo" id="ideas"><h2>{h2}</h2><p>{p}</p><p class="hs-pick">{pick}</p>'
-               + "".join(f'<h3>{lab.get(k, k)}</h3><ul class="il">' + "".join(f'<li tabindex="0">{E(t)}</li>' for t in v) + "</ul>"
+               + "".join(f'<h3>{lab.get(k, k)}</h3><ul class="il">' + "".join(f'<li tabindex="0">{E(t)}</li>' + TIPS.get((lang, t), "") for t in v) + "</ul>"
                          for k, v in ideas.items())
                + f'<div class="hs-bar" id="hsBar" hidden><span><b>0</b> {added}</span><button type="button">{btn}</button></div>'
                + PICK_JS + "</section><!--/ideas-->")
