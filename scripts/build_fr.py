@@ -49,11 +49,11 @@ fr = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: JSONL
 
 R = [
  ('<html lang="en">', '<html lang="fr">'),
- ('<title>2027 Bingo Card – Free Printable Template &amp; Generator</title>', '<title>Bingo 2027 à imprimer : ta carte bingo objectifs gratuite</title>'),
+ ('<title>2027 Bingo Card – Free Printable Template &amp; Generator</title>', '<title>Bingo 2027 gratuit : crée ta carte à imprimer (24 objectifs)</title>'),
  ('content="Free 2027 bingo card generator. Add your New Year goals or pick from ready ideas, choose a color, then print it or save it as a PNG. No sign-up."',
-  'content="Remplis ta carte bingo 2027 avec tes objectifs ou des idées prêtes, choisis la couleur, puis imprime-la ou garde-la en image. Gratuit, sans inscription."'),
+  'content="Crée ta carte bingo 2027 (5×5, 4×4 ou 3×3) avec tes objectifs ou nos idées. Imprime-la ou télécharge-la en PNG pour ton fond d\'écran. Gratuit, sans compte."'),
  ('<link rel="canonical" href="https://www.bingocardgo.com/">', '<link rel="canonical" href="https://www.bingocardgo.com/fr/">'),
- ('content="2027 Bingo Card – Free Printable Template"', 'content="Bingo 2027 – Carte bingo objectifs gratuite"'),
+ ('content="2027 Bingo Card – Free Printable Template"', 'content="Bingo 2027 gratuit : crée ta carte à imprimer (24 objectifs)"'),
  ('content="Turn your 2027 goals into a bingo card. Edit, print or download free."', 'content="Transforme tes objectifs 2027 en carte bingo. Modifie, imprime ou télécharge gratuitement."'),
  ('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">'),
  ('<a class="logo" href="/"', '<a class="logo" href="/fr/"'),
