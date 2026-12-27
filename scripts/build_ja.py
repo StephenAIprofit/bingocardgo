@@ -110,6 +110,7 @@ R = [
  ('<p>It is saved in this browser only. Use "Copy share link" to open the same card on another device.</p>', '<p>このブラウザにのみ保存されます。別の端末で開くときは「共有リンクをコピー」を使ってください。</p>'),
  ('const GUMROAD_URL = "https://www.creem.io/payment/prod_1aF1XRSPQUw3oqLAdx09gO";', 'const GUMROAD_URL = ""; // 日本語版のPDFはまだないので非表示'),
  ('title:"My 2027 Bingo"', 'title:"わたしの2027年ビンゴ"'),
+ ('const FREE_MSG="The middle square is your free space. It already counts as done.";', 'const FREE_MSG="真ん中はフリーマスです。最初から達成済みとして数えます。";'),
  ('"Tap a square to type your goal. Done one? Switch to ✓ Mark done."', '"マスをタップして目標を書きます。達成したら「✓ 達成」に切り替えましょう。"'),
  ('"Tap a square to circle it. Tap again to undo."', '"マスをタップすると丸がつきます。もう一度タップで取り消し。"'),
  ('`${done} / ${total} done`', '`${done} / ${total} 達成`'),

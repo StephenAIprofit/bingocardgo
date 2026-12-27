@@ -129,6 +129,7 @@ R = [
  # script strings
  ('const GUMROAD_URL = "https://www.creem.io/payment/prod_1aF1XRSPQUw3oqLAdx09gO";', 'const GUMROAD_URL = ""; // pas de pack PDF en français pour l\'instant'),
  ('title:"My 2027 Bingo"', 'title:"Mon bingo 2027"'),
+ ('const FREE_MSG="The middle square is your free space. It already counts as done.";', 'const FREE_MSG="La case du milieu est ta case libre : elle compte déjà comme faite.";'),
  ('"Tap a square to type your goal. Done one? Switch to ✓ Mark done."', '"Touche une case pour écrire ton objectif. Objectif atteint ? Passe en mode ✓ Cocher."'),
  ('"Tap a square to circle it. Tap again to undo."', '"Touche une case pour l\'entourer. Touche-la encore pour annuler."'),
  ('`${done} / ${total} done`', '`${done} / ${total} atteints`'),
