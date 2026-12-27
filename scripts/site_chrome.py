@@ -153,7 +153,8 @@ def pack_pair(path):
     for k in keys:
         slug, name, price, url, line, page = CARDS[k]
         img = f'<img src="/img/packs/{slug}.jpg" alt="{alt.format(name)}" width="720" height="480" loading="lazy">'
-        cards += (f'<div class="pk2-c">{f"<a href=\"{page}\">{img}</a>" if page else img}'
+        link = f'<a href="{page}">' if page else f'<a href="{url}" target="_blank" rel="noopener">'
+        cards += (f'<div class="pk2-c">{link}{img}</a>'
                   f'<h3>{name}</h3><p class="pk2-l">{line}</p>'
                   f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{btn}</a></div></div>')
     n = " pk2-g3" if len(keys) == 3 else ""
