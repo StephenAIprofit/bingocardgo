@@ -112,6 +112,7 @@ def run(path, lang):
     assert n == 1, (path, "grid")
     s = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", s, flags=re.S)
     s = re.sub(r'<style id="hs-css">.*?</style>\n?', "", s)
+    s = re.sub(r'<section class="seo(?: t2| tf)"', '<section class="seo"', s)  # tones are added again by site_chrome.py
     s = OLD.sub("", s)          # old JS-filled list, now static
     s = s.replace(JSLINE, "")
     if lang in IDEA_TEXT:
