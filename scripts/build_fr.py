@@ -44,6 +44,7 @@ JSONLD_FR = '''<script type="application/ld+json">
 {"@type":"WebApplication","name":"Générateur de bingo 2027","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Générateur gratuit pour créer une carte bingo objectifs 2027 à imprimer."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Qu'est-ce qu'un bingo 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Un bingo 2027 est une grille d'objectifs pour l'année. Chaque case contient un objectif : tu l'entoures quand il est atteint et tu essaies de compléter une ligne, une colonne ou une diagonale."}},
+{"@type":"Question","name":"Le bingo de l'année, c'est quoi ?","acceptedAnswer":{"@type":"Answer","text":"C'est un autre nom du bingo objectifs. Tu remplis une grille avec ce que tu veux vivre ou réussir en 2027, puis tu entoures chaque case réalisée jusqu'au 31 décembre."}},
 {"@type":"Question","name":"Combien d'objectifs mettre sur une carte bingo ?","acceptedAnswer":{"@type":"Answer","text":"Une carte classique 5x5 contient 24 objectifs et une case libre au centre. Si 24, c'est trop, choisis une carte 4x4 (16 objectifs) ou 3x3 (9 objectifs)."}},
 {"@type":"Question","name":"Ce générateur est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sans inscription. Tu peux imprimer la carte ou la télécharger en PNG pour ton fond d'écran ou ton bullet journal."}},
 {"@type":"Question","name":"Ma carte est-elle enregistrée ?","acceptedAnswer":{"@type":"Answer","text":"Elle est enregistrée uniquement dans ce navigateur. Utilise le lien de partage pour l'ouvrir sur un autre appareil."}}
@@ -63,7 +64,7 @@ R = [
  ('<a class="logo" href="/"', '<a class="logo" href="/fr/"'),
  ('<h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>', '<h1>Bingo 2027 : crée ta carte bingo objectifs gratuite</h1>'),
  ('<p class="lead">Turn your 2027 goals into a bingo card. Type your own goals or fill the card with ideas, pick a color, then print it or download it as an image. Free, no sign-up.</p>',
-  '<p class="lead">Transforme tes objectifs 2027 en carte bingo. Écris tes propres objectifs ou pioche dans nos idées, choisis une couleur, puis imprime-la ou télécharge-la en image. Gratuit, sans inscription.</p>'),
+  '<p class="lead">Transforme tes objectifs 2027 en bingo de l\'année. Écris tes propres objectifs ou pioche dans nos idées, choisis une couleur, puis imprime-la ou télécharge-la en image. Gratuit, sans inscription.</p>'),
  ('<p class="lead also">New: make a <a href="/vision-board-maker/">2027 vision board</a> with your own photos, for your phone or to print. Hosting a party? Print free <a href="/new-years-eve-bingo/">New Year\'s Eve bingo cards</a>. Saving up? Try the <a href="/savings-challenge/">52 week savings challenge</a>. Not sure where to start? Score your <a href="/wheel-of-life/">wheel of life</a> or print a <a href="/habit-tracker/">habit tracker</a>. Need ideas? Browse <a href="/new-years-resolution-ideas/">150 New Year\'s resolution ideas</a> or start a <a href="/bucket-list-ideas/">bucket list</a>.</p>', '<p class="lead also">Nouveau : crée aussi ton <a href="/fr/vision-board/">vision board 2027</a> avec tes photos, en fond d\'écran ou à imprimer. Envie d\'épargner ? Relève le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>. Pour faire le point, remplis ta <a href="/fr/roue-de-la-vie/">roue de la vie</a>. Du monde pour le réveillon ? Imprime des <a href="/fr/bingo-nouvel-an/">cartes bingo du Nouvel An</a>.</p>'),
  ('<h2>1. Your card</h2>', '<h2>1. Ta carte</h2>'),
  ('<label for="title">Title</label>', '<label for="title">Titre</label>'),
@@ -117,7 +118,7 @@ R = [
  ('<h3>What is a 2027 bingo card?</h3>', '<h3>Qu\'est-ce qu\'un bingo 2027 ?</h3>'),
  ('<p>A grid of goals for the year. Each square holds one goal; you cross it off when it\'s done and try to get a full row, column or diagonal.</p>',
   '<p>Une grille d\'objectifs pour l\'année. Chaque case contient un objectif : tu l\'entoures quand il est atteint et tu essaies de compléter une ligne, une colonne ou une diagonale.</p>'),
- ('<h3>How many goals go on a bingo card?</h3>', '<h3>Combien d\'objectifs mettre sur une carte bingo ?</h3>'),
+ ('<h3>How many goals go on a bingo card?</h3>', '<h3>Le bingo de l\'année, c\'est quoi ?</h3>\n<p>C\'est un autre nom du bingo objectifs. Tu remplis une grille avec ce que tu veux vivre ou réussir en 2027, puis tu entoures chaque case réalisée jusqu\'au 31 décembre.</p>\n<h3>Combien d\'objectifs mettre sur une carte bingo ?</h3>'),
  ('<p>A classic 5×5 card holds 24 goals plus a free space in the middle. If 24 feels like too many, use a 4×4 (16 goals) or 3×3 (9 goals) card.</p>',
   '<p>Une carte classique 5×5 contient 24 objectifs et une case libre au centre. Si 24, c\'est trop, choisis une carte 4×4 (16 objectifs) ou 3×3 (9 objectifs).</p>'),
  ('<h3>Is this generator free?</h3>', '<h3>Ce générateur est-il gratuit ?</h3>'),
