@@ -120,14 +120,14 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
             '.pk li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2.5px solid #3f6b55;border-bottom:2.5px solid #3f6b55;transform:rotate(-45deg)}'
             '.pk .pk-m{margin:0;font-size:13px;color:#5b6672}'
             '.pk .pk-b{text-align:center;min-width:190px}'
-            '.pk .pk-p{margin:0 0 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:34px;line-height:1;color:#1f3a5f}'
-            '.pk .pk-btn{display:block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;'
+            '.pk .pk-p{margin:0 0 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:34px;line-height:1;color:#141c30}'
+            '.pk .pk-btn{display:block;background:#c9a24b;color:#232B40;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;'
             'padding:14px 24px;border-radius:11px;box-shadow:0 4px 0 #a9852f;transition:transform .1s,box-shadow .1s}'
             '.pk .pk-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 #a9852f}.pk .pk-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a9852f}'
             '.pk .pk-s{margin:8px 0 0;font-size:12px;color:#8a94a0}'
             '.pk-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 13px;border:1.5px solid #e8d7a6;'
             'background:#fdf8ec;border-radius:10px;text-decoration:none;color:#1f3a5f;font-weight:700;font-size:14px}'
-            '.pk-mini b{font-family:"Fredoka",sans-serif;font-weight:600;color:#b8902f;white-space:nowrap}.pk-mini:hover{border-color:#c9a24b}'
+            '.pk-mini b{font-family:"Fredoka",sans-serif;font-weight:600;color:#7a5c14;white-space:nowrap}.pk-mini:hover{border-color:#c9a24b}'
             '@media (max-width:820px){.pk{grid-template-columns:1fr;gap:16px;padding:16px;text-align:left}.pk img{max-width:460px;margin:0 auto}'
             '.pk .pk-b{min-width:0}.pk .pk-p{font-size:30px}.pk h2{font-size:21px}}'
             '.pk2{margin:26px 0;padding:18px;background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:16px}'
@@ -138,8 +138,8 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
             '.pk2 h3{margin:0 0 3px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;line-height:1.25;color:#1f3a5f}'
             '.pk2 .pk2-l{margin:0 0 8px;font-size:12px;line-height:1.4;color:#5b6672;flex:1}'
             '.pk2 .pk2-f{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}'
-            '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#1f3a5f}'
-            '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;box-shadow:0 2px 0 #a9852f}'
+            '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#141c30}'
+            '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#232B40;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;box-shadow:0 2px 0 #a9852f}'
             '.pk2 .pk-s{margin:10px 0 0;font-size:12px;color:#8a94a0;text-align:center}'
             '.pk2 .pk2-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk2 h3{word-break:auto-phrase}'
             '@media (max-width:980px){.pk2 .pk2-g{grid-template-columns:repeat(3,minmax(0,1fr))}}'
@@ -275,7 +275,89 @@ def apply(html, path):
         assert i > 0, path
         html = html[:i] + b + html[i:]
     html = html.replace("</body>", JS + "\n</body>", 1)
+    html = og_default(html, lang)
+    html = consent(html, lang)
     return html, True
+
+
+# ---------------------------------------------------------------- cookie consent (EEA, UK, Switzerland)
+# Same rule as ichingyui.com: visitors from these countries see the banner, and no statistics script
+# (GTM/GA, Clarity, pvuv) runs until they accept. /api/geo returns the country from Vercel's header.
+CK_SRC = ("googletagmanager.com", "clarity.ms", "pvuv.ai")
+CK_TEXT = {
+    "en": ("May we use statistics cookies?", "We use Google, Clarity and pvuv to see which pages are read and to fix what is hard to use. They stay off unless you accept. If you decline, every tool still works.",
+           "Privacy Policy", "Decline", "Accept", "Cookie settings", "/privacy/"),
+    "fr": ("Pouvons-nous utiliser des cookies de statistiques ?", "Nous utilisons Google, Clarity et pvuv pour savoir quelles pages sont lues et corriger ce qui est difficile à utiliser. Ils restent désactivés tant que tu n'acceptes pas. Si tu refuses, tous les outils fonctionnent quand même.",
+           "Politique de confidentialité", "Refuser", "Accepter", "Paramètres des cookies", "/fr/privacy/"),
+    "ja": ("集計のCookieを使ってもよいですか", "どのページが読まれているかを知り、使いにくいところを直すために、Google・Clarity・pvuvを使います。同意するまで動きません。断っても、すべてのツールを使えます。",
+           "プライバシーポリシー", "同意しない", "同意する", "Cookieの設定", "/ja/privacy/"),
+}
+CK_CSS = ('<style id="ck-css">.ck{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:12px 32px;'
+          'padding:14px max(4vw,16px);background:#fff;color:#1d232b;border-top:1.5px solid #d6dde6;box-shadow:0 -8px 24px rgba(31,58,95,.18);font-family:"Nunito",system-ui,sans-serif}'
+          '.ck[hidden]{display:none}.ck>div{max-width:680px}.ck h2{margin:0;font-size:17px;line-height:1.4;font-family:inherit;font-weight:800;color:#1f3a5f}.ck h2:focus{outline:0}'
+          '.ck p{margin:.2em 0 0;font-size:14px;line-height:1.55}.ck a{color:#1f3a5f}.ck .ck2{display:flex;gap:10px;margin:0;flex:none}'
+          '.ck button{min-height:44px;min-width:120px;padding:6px 16px;font:inherit;font-weight:800;font-size:15px;border-radius:10px;cursor:pointer;border:1.5px solid #1f3a5f;background:#fff;color:#1f3a5f}'
+          '.ck button[data-ck="1"]{background:#1f3a5f;color:#fff}'
+          'footer.sf .ckset{border:0;background:none;padding:0;font:inherit;color:#5b6672;text-decoration:underline;cursor:pointer}footer.sf #ckset[hidden]{display:none}'
+          '@media(max-width:700px){.ck{flex-direction:column;align-items:stretch;padding:12px 16px 14px}.ck p{font-size:13px}.ck button{flex:1;min-width:0}}'
+          '@media print{.ck{display:none!important}}</style>')
+CK_JS = (r"""<script id="ck-js">(function(){var K="bcg_ck",G="bcg_geo",d=document,v,m=/(?:^|; )bcg_ck=([01])/.exec(d.cookie);v=m&&m[1];
+function q(s){return d.querySelector(s)}
+function run(){d.querySelectorAll('script[type="text/plain"][data-ck]').forEach(function(s){var n=d.createElement("script");
+for(var i=0;i<s.attributes.length;i++){var a=s.attributes[i];if(a.name!=="type"&&a.name!=="data-ck")n.setAttribute(a.name,a.value)}n.text=s.text;s.parentNode.replaceChild(n,s)})}
+function eu(){var b=q("#ckset");if(b)b.hidden=false}
+function ask(){eu();var c=q("#ck");if(c){c.hidden=false}}
+function set(x){var was=v==="1";v=x;d.cookie=K+"="+x+"; Path=/; Max-Age=15552000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+var c=q("#ck");if(c)c.hidden=true;if(x==="1")run();
+if(x==="0"){var h=location.hostname.split(".");d.cookie.split("; ").forEach(function(c){var k=c.split("=")[0];if(!k||/^bcg_/.test(k))return;
+for(var i=0;i<=h.length;i++){d.cookie=k+"=; Path=/; Max-Age=0"+(i<h.length?"; Domain="+h.slice(i).join("."):"")}});if(was)location.reload()}}
+d.addEventListener("click",function(e){var b=e.target.closest("[data-ck]");if(!b||b.tagName==="SCRIPT")return;var x=b.getAttribute("data-ck");if(x==="")return ask();set(x)});
+function start(){if(v==="1")return eu(),run();if(v==="0")return eu();var g;try{g=localStorage.getItem(G)}catch(e){}
+if(g){var p=g.split("|");if(+p[1]>Date.now())return p[0]==="1"?ask():run()}
+fetch("/api/geo",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){try{localStorage.setItem(G,(j.eu?"1":"0")+"|"+(Date.now()+2592e6))}catch(e){}j.eu?ask():run()}).catch(ask)}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start()})();</script>""")
+
+
+def consent(html, lang):
+    h2, p, pl, no, yes, setl, pu = CK_TEXT[lang]
+    html = re.sub(r'<style id="ck-css">.*?</style>\n?', "", html, flags=re.S)
+    html = re.sub(r'<script id="ck-js">.*?</script>\n?', "", html, flags=re.S)
+    html = re.sub(r'<section class="ck".*?</section>\n?', "", html, flags=re.S)
+    # make every statistics script inert until consent
+    def inert(m):
+        attrs, body = m.group(1), m.group(2)
+        if 'type="text/plain"' in attrs or not any(k in attrs or k in body for k in CK_SRC):
+            return m.group(0)
+        return f'<script type="text/plain" data-ck="1"{attrs}>{body}</script>'
+    html = re.sub(r"<script(\b[^>]*)>(.*?)</script>", inert, html, flags=re.S)
+    if 'data-ck="1"' not in html:
+        return html
+    banner = (f'<section class="ck" id="ck" aria-labelledby="ckh" hidden><div><h2 id="ckh" tabindex="-1">{h2}</h2><p>{p} <a href="{pu}">{pl}</a></p></div>'
+              f'<p class="ck2"><button type="button" data-ck="0">{no}</button><button type="button" data-ck="1">{yes}</button></p></section>\n')
+    html = html.replace("</head>", CK_CSS + "\n</head>", 1)
+    html = html.replace("</body>", banner + CK_JS + "\n</body>", 1)
+    html = html.replace('<a href="mailto:support@bingocardgo.com">support@bingocardgo.com</a></div>',
+                        f'<a href="mailto:support@bingocardgo.com">support@bingocardgo.com</a><span id="ckset" hidden><i></i><button type="button" class="ckset" data-ck="">{setl}</button></span></div>', 1)
+    return html
+
+
+def og_default(html, lang):
+    """Pages without their own share image get the home page image of their language."""
+    html = re.sub(r"<!--ogd-->.*?<!--/ogd-->\n?", "", html, flags=re.S)
+    if 'property="og:image"' in html or "noindex" in html:
+        return html
+    img = f"https://www.bingocardgo.com/img/og/home-{lang}.png"
+    tags = [f'<meta property="og:image" content="{img}">', '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">']
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+    if m and 'property="og:url"' not in html:
+        tags.insert(0, f'<meta property="og:url" content="{m.group(1)}">')
+    if 'property="og:site_name"' not in html:
+        tags.append('<meta property="og:site_name" content="bingocardgo">')
+    if 'name="twitter:card"' not in html:
+        tags.append('<meta name="twitter:card" content="summary_large_image">')
+    tags.append(f'<meta name="twitter:image" content="{img}">')
+    return html.replace("</head>", "<!--ogd-->" + "".join(tags) + "<!--/ogd-->\n</head>", 1)
 
 
 def main(root):

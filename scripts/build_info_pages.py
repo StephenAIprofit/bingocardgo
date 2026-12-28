@@ -120,6 +120,7 @@ PRIVACY = {
 <li><b>pvuv.ai</b>: page view and visitor counts.</li>
 </ul>
 <p>We use this data only in aggregate to improve the site. We do not sell it and do not use it to identify you.</p>
+<p><b>If you visit from the European Economic Area, the United Kingdom or Switzerland</b>, these three services stay off until you accept them in the cookie notice. If you decline, every tool still works. You can change your choice at any time with “Cookie settings” at the bottom of each page. Your choice is kept in a cookie named <b>bcg_ck</b> for 180 days.</p>
 <h2>3. Other services the site relies on</h2>
 <ul>
 <li><b>Vercel</b> hosts the site. Like any web server, it may log technical data such as your IP address and browser for security and performance.</li>
@@ -157,6 +158,7 @@ PRIVACY = {
 <li><b>pvuv.ai</b> : nombre de pages vues et de visiteurs.</li>
 </ul>
 <p>Nous utilisons ces données uniquement de façon agrégée pour améliorer le site. Nous ne les vendons pas et ne cherchons pas à t'identifier.</p>
+<p><b>Si tu nous rends visite depuis l'Espace économique européen, le Royaume-Uni ou la Suisse</b>, ces trois services restent désactivés tant que tu ne les acceptes pas dans le bandeau cookies. Si tu refuses, tous les outils fonctionnent quand même. Tu peux changer ton choix à tout moment avec « Paramètres des cookies » en bas de chaque page. Ton choix est conservé 180 jours dans un cookie nommé <b>bcg_ck</b>.</p>
 <h2>3. Autres services utilisés par le site</h2>
 <ul>
 <li><b>Vercel</b> héberge le site. Comme tout serveur web, il peut enregistrer des données techniques (adresse IP, navigateur) pour la sécurité et les performances.</li>
@@ -194,6 +196,7 @@ PRIVACY = {
 <li><b>pvuv.ai</b>：ページビュー数・訪問者数の計測</li>
 </ul>
 <p>これらのデータは集計した形でのみサイト改善に利用し、販売することや個人を特定する目的で使うことはありません。</p>
+<p><b>ヨーロッパ経済領域・イギリス・スイスからご覧の場合</b>、これら3つのサービスは、Cookieのお知らせで同意をいただくまで動きません。同意しなくても、すべてのツールを使えます。選択は、各ページ下の「Cookieの設定」からいつでも変えられます。選択は <b>bcg_ck</b> というCookieに180日間保存します。</p>
 <h2>3. 当サイトが利用しているその他のサービス</h2>
 <ul>
 <li><b>Vercel</b>：サイトのホスティング。一般的なWebサーバーと同様に、セキュリティと性能のためにIPアドレスやブラウザなどの技術情報を記録することがあります。</li>
