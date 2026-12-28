@@ -275,7 +275,27 @@ def apply(html, path):
         assert i > 0, path
         html = html[:i] + b + html[i:]
     html = html.replace("</body>", JS + "\n</body>", 1)
+    html = og_default(html, lang)
     return html, True
+
+
+def og_default(html, lang):
+    """Pages without their own share image get the home page image of their language."""
+    html = re.sub(r"<!--ogd-->.*?<!--/ogd-->\n?", "", html, flags=re.S)
+    if 'property="og:image"' in html or "noindex" in html:
+        return html
+    img = f"https://www.bingocardgo.com/img/og/home-{lang}.png"
+    tags = [f'<meta property="og:image" content="{img}">', '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">']
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+    if m and 'property="og:url"' not in html:
+        tags.insert(0, f'<meta property="og:url" content="{m.group(1)}">')
+    if 'property="og:site_name"' not in html:
+        tags.append('<meta property="og:site_name" content="bingocardgo">')
+    if 'name="twitter:card"' not in html:
+        tags.append('<meta name="twitter:card" content="summary_large_image">')
+    tags.append(f'<meta name="twitter:image" content="{img}">')
+    return html.replace("</head>", "<!--ogd-->" + "".join(tags) + "<!--/ogd-->\n</head>", 1)
 
 
 def main(root):
