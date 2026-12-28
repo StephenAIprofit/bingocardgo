@@ -186,6 +186,9 @@ HOME_ICON = ('<svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentCol
 MENU_LABEL = {"en": "Menu", "fr": "Menu", "ja": "メニュー"}
 
 CSS = ('<style id="mm-css">'
+       '.pkf{margin:10px 0 0;max-width:820px;padding:9px 14px;background:#fdf8ec;border-left:3px solid #c9a24b;border-radius:0 10px 10px 0;font-size:14px;line-height:1.55;color:#3a4350}'
+       '.pkf .pkf-k{font-weight:800;color:#7a5c14;text-transform:uppercase;letter-spacing:.04em;font-size:12px}.pkf b{color:#1f3a5f}.pkf .pkf-p{color:#141c30}.pkf a{color:#1f3a5f;font-weight:700;white-space:nowrap}'
+       '@media print{.pkf{display:none}}'
        'header{position:relative}'
        '.mbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:10px;border:1.5px solid #d6dde6;border-radius:10px;background:#fff;color:#1f3a5f;cursor:pointer;padding:0}'
        '.mbtn svg{width:20px;height:20px}'
@@ -275,6 +278,8 @@ def apply(html, path):
         assert i > 0, path
         html = html[:i] + b + html[i:]
     html = html.replace("</body>", JS + "\n</body>", 1)
+    html = pack_facts(html, path)
+    html = seo_tones(html)
     html = og_default(html, lang)
     html = consent(html, lang)
     return html, True
@@ -341,6 +346,134 @@ def consent(html, lang):
     return html
 
 
+# ---------------------------------------------------------------- pack facts (top of page, Product schema, llms.txt)
+# key -> (lang, source key in PACKS or CARDS, ISO currency, amount, pages, formats, what is inside, sold on)
+FACTS = {
+    "en-bingo": ("en", "/", "USD", "4.90", 28, "PDF, US Letter + A4",
+                 "12 blank cards in 6 colors, 4×4 and 3×3 cards, 10 ready-made goal cards (240 goals), a monthly tracker and a year-end review", "Creem"),
+    "en-planner": ("en", "/2027-calendar-printable/", "USD", "4.90", 87, "PDF, US Letter + A4, weeks starting Sunday or Monday (4 files)",
+                   "year at a glance with US holidays, goals and birthday pages, 12 monthly pages, 53 weekly pages, 12 monthly reviews and notes pages", "Creem"),
+    "en-habit": ("en", "/habit-tracker/", "USD", "3.90", 21, "PDF, US Letter (weeks start Sunday) + A4 (weeks start Monday)",
+                 "12 monthly trackers dated for 2027 (up to 15 habits each), 3 year-at-a-glance pages, 2 thirty-day challenges, a habit planner and a monthly review", "Creem"),
+    "en-savings": ("en", "/savings-challenge/", "USD", "3.90", 19, "PDF, US Letter (in $) + A4 (any currency)",
+                   "the 52 Week Challenge in 5 versions (up to $13,780), the 100 Envelope Challenge with 100 labels, $1,000 to $10,000 goal charts, sinking funds and a monthly log", "Creem"),
+    "en-wheel": ("en", "/wheel-of-life/", "USD", "3.90", 14, "PDF, US Letter + A4",
+                 "wheels with 8, 10 and 12 areas, a today / goal wheel, questions for each area, a 90-day action plan, quarterly check-ins and a year-end review", "Creem"),
+    "fr-bingo": ("fr", "fr-bingo", "EUR", "3.90", 28, "PDF, A4 + US Letter",
+                 "12 cartes vierges en 6 coloris, cartes 4×4 et 3×3, 10 cartes d'objectifs prêtes (240 idées), un suivi mensuel et un bilan de l'année", "Creem"),
+    "fr-agenda": ("fr", "fr-agenda", "EUR", "4.90", 87, "PDF, A4 + US Letter, semaines du lundi au dimanche",
+                  "vue de l'année avec les jours fériés français, objectifs, anniversaires, 12 mois, 53 semaines numérotées, 12 bilans mensuels et des pages de notes", "Creem"),
+    "fr-habitudes": ("fr", "fr-habitudes", "EUR", "3.90", 21, "PDF, A4 + US Letter, semaines du lundi au dimanche",
+                     "12 suivis mensuels datés 2027 (jusqu'à 15 habitudes), 3 vues de l'année, 2 défis de 30 jours, un plan d'habitudes et un bilan du mois", "Creem"),
+    "fr-defi": ("fr", "/fr/defi-52-semaines/", "EUR", "3.90", 19, "PDF, A4 + US Letter, en euros",
+                "le défi 52 semaines en 5 versions (jusqu'à 13 780 €), le défi 100 enveloppes avec 100 étiquettes, des objectifs de 1 000 à 10 000 €, des cagnottes et un suivi mensuel", "Creem"),
+    "fr-roue": ("fr", "/fr/roue-de-la-vie/", "EUR", "3.90", 14, "PDF, A4 + US Letter",
+                "roues à 8, 10 et 12 domaines, roue aujourd'hui / objectif, questions par domaine, plan d'action sur 90 jours, suivi trimestriel et bilan de l'année", "Creem"),
+    "ja-mandala": ("ja", "/ja/mandala-chart/", "JPY", "1000", 16, "A4のPDF",
+                   "空白シート4色＋モノクロ、3×3の整理シート、81マスすべて埋まった記入例5種、行動計画シート、月次・年間ふりかえりシート", "ココナラ"),
+    "ja-techo": ("ja", "/ja/2027-calendar/", "JPY", "1000", 88, "A4のPDF（A5に縮小印刷も可）、月曜始まり",
+                 "祝日入りの年間カレンダー、月間カレンダー12枚、週間ページ53枚、目標・誕生日リスト、月ごとのふりかえり、メモ・ドット方眼", "ココナラ"),
+    "ja-fuutou": ("ja", "/ja/fuutou-chokin/", "JPY", "1000", 20, "A4のPDF",
+                  "そのまま折れる封筒10種、年間計画表、月の袋分け記録表、100封筒チャレンジ記録表、番号ラベル1〜100", "ココナラ"),
+}
+# pages -> packs to state at the top (first one in full, the rest by name and price)
+FACT_PAGES = {
+    "/": ["en-bingo", "en-planner", "en-habit", "en-savings", "en-wheel"],
+    "/word-of-the-year-generator/": ["en-bingo"],
+    "/2027-calendar-printable/": ["en-planner"], "/habit-tracker/": ["en-habit"], "/savings-challenge/": ["en-savings"], "/wheel-of-life/": ["en-wheel"],
+    "/fr/": ["fr-bingo", "fr-agenda", "fr-habitudes", "fr-defi", "fr-roue"],
+    "/fr/defi-52-semaines/": ["fr-defi"], "/fr/roue-de-la-vie/": ["fr-roue"],
+    "/ja/": ["ja-mandala", "ja-techo", "ja-fuutou"],
+    "/ja/mandala-chart/": ["ja-mandala"], "/ja/2027-calendar/": ["ja-techo"], "/ja/fuutou-chokin/": ["ja-fuutou"],
+}
+FACT_TEXT = {
+    "en": ("Printable pack", "{n}-page {f}", "See the pack", "Also:", "Sold on {p}, instant download."),
+    "fr": ("Cahier à imprimer", "{n} pages, {f}", "Voir le cahier", "Aussi :", "Vendu sur {p}, téléchargement immédiat."),
+    "ja": ("印刷用テンプレート", "全{n}ページ・{f}", "くわしく見る", "ほかに：", "{p}で販売・購入後すぐにダウンロード"),
+}
+
+
+def fact(k):
+    lang, src, cur, amt, n, f, inside, plat = FACTS[k]
+    if src in CARDS and not src.startswith("/"):
+        slug, name, price, url = CARDS[src][:4]
+    else:
+        slug, name, price, url = PACKS[src][:4]
+    return dict(lang=lang, cur=cur, amt=amt, n=n, f=f, inside=inside, plat=plat, slug=slug, name=name, price=price, url=url)
+
+
+def pack_facts(html, path):
+    html = re.sub(r'<p class="pkf">.*?</p>\n?', "", html, flags=re.S)
+    html = re.sub(r'<script type="application/ld\+json" id="pk-ld">.*?</script>\n?', "", html, flags=re.S)
+    keys = FACT_PAGES.get(path)
+    if not keys or 'class="lead"' not in html:
+        return html
+    F = [fact(k) for k in keys]; a = F[0]
+    kick, pages, see, also, sold = FACT_TEXT[a["lang"]]
+    sep = "・" if a["lang"] == "ja" else " · "
+    ja = a["lang"] == "ja"; dot, com = ("。", "、") if ja else (". ", ", ")
+    line = (f'<p class="pkf"><span class="pkf-k">{kick}</span> <b>{a["name"]}</b>{sep}<b class="pkf-p">{a["price"]}</b>{sep}'
+            f'{pages.format(n=a["n"], f=a["f"])}{sep}{a["inside"]}{dot}{sold.format(p=a["plat"])}{"。" if ja else ""}')
+    if len(F) > 1:
+        line += f'{"" if ja else " "}{also}{"" if ja else " "}' + com.join(f'{x["name"]} {x["price"]}' for x in F[1:]) + ("。" if ja else ".")
+        see = {"en": "See all packs", "fr": "Voir les cahiers", "ja": "一覧を見る"}[a["lang"]]
+    line += f' <a href="#pack">{see}</a></p>\n'
+    html = re.sub(r'(<p class="lead"[^>]*>.*?</p>\n?)', lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + line, html, count=1, flags=re.S)
+    ld = [{"@type": "Product", "name": x["name"], "description": f'{x["n"]} pages, {x["f"]}: {x["inside"]}.',
+           "image": f"https://www.bingocardgo.com/img/packs/{x['slug']}.jpg", "brand": {"@type": "Brand", "name": "bingocardgo"},
+           "offers": {"@type": "Offer", "price": x["amt"], "priceCurrency": x["cur"], "availability": "https://schema.org/InStock", "url": x["url"]}} for x in F]
+    import json
+    js = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)
+    return html.replace("</head>", f'<script type="application/ld+json" id="pk-ld">{js}</script>\n</head>', 1)
+
+
+LLMS_HEAD = {"en": "### English (Creem, USD)", "fr": "### Français (Creem, EUR)", "ja": "### 日本語 (ココナラ, JPY)"}
+
+
+def llms_packs(root):
+    p = os.path.join(root, "llms.txt")
+    s = open(p, encoding="utf-8").read()
+    s = re.sub(r"\n## Printable packs \(paid\).*?<!--/packs-->\n?", "\n", s, flags=re.S)
+    out = ["", "## Printable packs (paid)", "Everything on the site is free. These optional PDF packs are sold separately; prices include all pages listed.", ""]
+    for lang in ("en", "fr", "ja"):
+        out.append(LLMS_HEAD[lang])
+        for k in FACTS:
+            if FACTS[k][0] != lang:
+                continue
+            x = fact(k)
+            out.append(f'- {x["name"]}: {x["price"]}, {x["n"]} pages, {x["f"]}. Includes {x["inside"]}. Buy: {x["url"]}')
+        out.append("")
+    s = s.rstrip("\n") + "\n" + "\n".join(out) + "<!--/packs-->\n"
+    open(p, "w", encoding="utf-8").write(s)
+
+
+
+SEO_CSS = ('<style id="seo-css">section.seo.t2{background:#f3f6fa;border-color:#dce4ee}section.seo.tf{background:#fdf8ec;border-color:#ecdfbd}'
+           'section.seo h2{color:#1f3a5f}section.seo h2::before{content:"";display:inline-block;width:5px;height:.85em;background:#c9a24b;border-radius:3px;margin-right:10px;vertical-align:-.04em}'
+           'section.seo>h2:not(:first-child){margin-top:26px;padding-top:20px;border-top:1px dashed #cfd8e3}'
+           'section.seo.tf h3{color:#1f3a5f;margin:18px 0 4px;padding-top:14px;border-top:1px solid #ecdfbd}section.seo.tf h2+h3{border-top:0;padding-top:0}'
+           '@media print{section.seo.t2,section.seo.tf{background:#fff}}</style>')
+FAQ_H = ("FAQ", "Questions fréquentes", "Foire aux questions", "よくある質問", "よくあるご質問", "Q&A")
+
+
+def seo_tones(html):
+    """Alternate the text sections: white / light blue-grey; the FAQ section in cream."""
+    html = re.sub(r'<style id="seo-css">.*?</style>\n?', "", html, flags=re.S)
+    html = re.sub(r'<section class="seo(?: t2| tf)"', '<section class="seo"', html)
+    n = [0]
+    def tone(m):
+        i = m.start(); body = html[i:html.find("</section>", i)]
+        h2 = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)
+        faq = 'id="faq"' in m.group(0) or (h2 and any(k in re.sub(r"<[^>]+>", "", h2.group(1)) for k in FAQ_H))
+        if faq:
+            return m.group(0).replace('class="seo"', 'class="seo tf"')
+        n[0] += 1
+        return m.group(0).replace('class="seo"', 'class="seo t2"') if n[0] % 2 == 0 else m.group(0)
+    html = re.sub(r'<section class="seo"[^>]*>', tone, html)
+    if 'class="seo' in html:
+        html = html.replace("</head>", SEO_CSS + "\n</head>", 1)
+    return html
+
 def og_default(html, lang):
     """Pages without their own share image get the home page image of their language."""
     html = re.sub(r"<!--ogd-->.*?<!--/ogd-->\n?", "", html, flags=re.S)
@@ -372,6 +505,7 @@ def main(root):
             if ok and out != s:
                 open(p, "w", encoding="utf-8").write(out)
                 print("chrome", p)
+    llms_packs(root)
 
 
 if __name__ == "__main__":

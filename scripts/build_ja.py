@@ -6,6 +6,7 @@ src = open(f"{root}/index.html", encoding="utf-8").read()
 src = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", src, flags=re.S)
 src = re.sub(r"<!--og-->.*?<!--/og-->\n", "", src, flags=re.S)
 src = re.sub(r'<style id="hs-css">.*?</style>\n?', "", src)
+src = re.sub(r'<section class="seo(?: t2| tf)"', '<section class="seo"', src)  # tones come from site_chrome.py
 # the old JS-filled idea list (replaced by the static list from home_static.py)
 src = re.sub(r'<section class="seo" id="ideas">\s*<h2>[^<]*</h2>\s*<p>.*?</p>\s*<ul class="ideas" id="ideaList"></ul>\s*</section>\n?', "", src, flags=re.S)
 src = src.replace('$("ideaList").innerHTML=Object.values(IDEAS).flat().map(t=>`<li>${t}</li>`).join("");', "")
