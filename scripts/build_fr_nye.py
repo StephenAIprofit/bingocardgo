@@ -70,7 +70,7 @@ def js_list(a):
     return "[" + ",".join('"' + x.replace('"', '\\"') + '"' for x in a) + "]"
 
 
-fr = en
+fr = re.sub(r"<!--more-->.*?<!--/more-->\n?|<!--mfaq-->.*?<!--/mfaq-->", "", en, flags=re.S)  # page_more.py adds the French ones
 for tag in ("bp-css", "bp-js", "bp-init"):
     fr = re.sub(rf'<(style|script) id="{tag}">.*?</\1>\n?', "", fr, flags=re.S)
 fr = switch(fr, "fr")
