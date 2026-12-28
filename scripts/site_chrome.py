@@ -147,7 +147,10 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
 
 
 def pack_pair(path):
-    title, sub, keys = PACK_PAIRS[path]
+    return pack_cards(path, *PACK_PAIRS[path], ' id="pack"')
+
+
+def pack_cards(path, title, sub, keys, sec_id):
     btn, secure, alt = CARD_TEXT[lang_of(path)]
     cards = ""
     for k in keys:
@@ -157,13 +160,40 @@ def pack_pair(path):
         cards += (f'<div class="pk2-c">{link}{img}</a>'
                   f'<h3>{name}</h3><p class="pk2-l">{line}</p>'
                   f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{btn}</a></div></div>')
-    n = " pk2-g3" if len(keys) == 3 else ""
-    return (f'<section class="pk2" id="pack" aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g{n}">{cards}</div>'
+    n = {3: " pk2-g3", 4: " pk2-g4"}.get(len(keys), "")
+    return (f'<section class="pk2"{sec_id} aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g{n}">{cards}</div>'
             f'<p class="pk-s">{secure}</p></section>\n')
+
+
+# Home pages where one pack is shown large above the others:
+# path -> (key in CARDS, bullets, meta line, label, button)
+FEATURED = {
+    "/fr/": ("fr-bingo",
+             ["12 cartes vierges en 6 coloris, plus des cartes 4×4 et 3×3",
+              "10 cartes d'objectifs prêtes (240 idées)",
+              "Un suivi mensuel et un bilan de l'année"],
+             "28 pages · PDF A4 + US Letter · téléchargement immédiat", "Cahier à imprimer", "Obtenir le cahier", "Les autres cahiers"),
+}
+
+
+def pack_featured(path):
+    key, bullets, meta, kick, btn, rest_title = FEATURED[path]
+    slug, name, price, url = CARDS[key][:4]
+    small, secure, alt = CARD_TEXT[lang_of(path)]
+    lis = "".join(f"<li>{b}</li>" for b in bullets)
+    big = (f'<section class="pk" id="pack" aria-label="{name}">'
+           f'<img src="/img/packs/{slug}.jpg" alt="{alt.format(name)}" width="720" height="480" loading="lazy">'
+           f'<div><p class="pk-k">{kick}</p><h2>{name}</h2><ul>{lis}</ul><p class="pk-m">{meta}</p></div>'
+           f'<div class="pk-b"><p class="pk-p">{price}</p><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{btn}</a>'
+           f'<p class="pk-s">{secure}</p></div></section>\n')
+    _, sub, keys = PACK_PAIRS[path]
+    return big + pack_cards(path, rest_title, sub, [k for k in keys if k != key], "")
 
 
 def pack_banner(path):
     p = PACKS.get(path)
+    if path in FEATURED:
+        return pack_featured(path)
     if path in PACK_PAIRS:
         return pack_pair(path)
     if not p:
@@ -179,6 +209,59 @@ def pack_banner(path):
             f'<div><p class="pk-k">{t["kick"]}</p><h2>{name}</h2><ul>{lis}</ul><p class="pk-m">{t["meta"]}</p></div>'
             f'<div class="pk-b"><p class="pk-p">{price}</p><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{t["btn"]}</a>'
             f'<p class="pk-s">{t["secure"]}</p></div></section>\n')
+
+
+# ---------------------------------------------------------------- pack offer after saving the card
+# Shown once per visit, under the save buttons, after "download PNG" or "print". It never covers the page.
+# path -> (key in CARDS, title, text, button, close label)
+AFTER_SAVE = {
+    "/fr/": ("fr-bingo", "Ta carte est prête. Envie de la suite&nbsp;?",
+             "Le cahier <b>Bingo objectifs 2027</b>&nbsp;: 12 cartes vierges, 10 cartes d'objectifs prêtes, un suivi mensuel et un bilan de l'année. 28 pages en PDF.",
+             "Obtenir le cahier", "Fermer"),
+}
+PA_CSS = ('<style id="pa-css">.pa{position:relative;margin-top:14px;padding:12px;background:#fdf8ec;border:1.5px solid #e8d7a6;border-radius:12px;scroll-margin:90px}.pa[hidden]{display:none}'
+          '.pa img{width:100%;height:auto;display:block;border-radius:8px;margin:0 0 10px}'
+          '.pa .pa-t{margin:0 0 4px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;line-height:1.3;color:#1f3a5f}'
+          '.pa .pa-d{margin:0 0 10px;font-size:14px;line-height:1.5}.pa .pa-f{display:flex;align-items:center;justify-content:space-between;gap:10px}'
+          '.pa .pa-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px;color:#141c30;white-space:nowrap}'
+          '.pa .pa-b{flex:1;text-align:center;background:#c9a24b;color:#232B40;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;padding:11px 12px;border-radius:10px;box-shadow:0 3px 0 #a9852f}'
+          '.pa .pa-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}'
+          '.pa .pa-x span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:auto;border-radius:50%;background:#fff;border:1px solid #d6dde6;color:#1f3a5f;font-size:18px;line-height:1}'
+          '.pk2 .pk2-g4{grid-template-columns:repeat(4,minmax(0,1fr))}'
+          '@media (min-width:821px){#pack.pk{grid-template-columns:minmax(0,440px) minmax(0,1fr) auto}}'
+          '@media (max-width:980px){.pk2 .pk2-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+          '@media (max-width:700px) and (max-height:700px){.pa img{display:none}.pa .pa-t{padding-right:34px}}'
+          '@media print{.pa{display:none!important}}</style>')
+# the click carries its own pack value, so it is counted apart from the buttons in the pack section
+PA_JS = ('<script id="pa-js">(function(){var p=document.getElementById("pa"),K="bcg_pa",seen=false;if(!p)return;'
+         'function sent(n,k){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:n,pack:k});try{if(window.clarity)window.clarity("event",n+":"+k)}catch(e){}}'
+         'function show(){try{if(sessionStorage.getItem(K))seen=true;sessionStorage.setItem(K,"1")}catch(e){}if(seen)return;seen=true;p.hidden=false;'
+         'var r=p.getBoundingClientRect(),c=document.getElementById("ck"),h=innerHeight-(c&&!c.hidden?c.offsetHeight:0);'
+         'if(r.bottom>h)scrollBy({top:Math.min(r.bottom-h+12,r.top-70),behavior:"smooth"});sent("pack_view",p.getAttribute("data-pa"))}'
+         '["png","print"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(show,900)})});'
+         'p.querySelector(".pa-x").addEventListener("click",function(){p.hidden=true});'
+         'p.querySelector(".pa-b").addEventListener("click",function(){try{if(window.clarity)window.clarity("event","pack_click:"+p.getAttribute("data-pa"))}catch(e){}})})();</script>')
+
+
+def after_save(html, path):
+    html = re.sub(r'<style id="pa-css">.*?</style>\n?', "", html, flags=re.S)
+    html = re.sub(r'<script id="pa-js">.*?</script>\n?', "", html, flags=re.S)
+    html = re.sub(r'<aside class="pa".*?</aside>\n?', "", html, flags=re.S)
+    if path not in AFTER_SAVE:
+        return html
+    key, title, text, btn, close = AFTER_SAVE[path]
+    slug, name, price, url = CARDS[key][:4]
+    tag = slug + "-apres-carte"
+    alt = CARD_TEXT[lang_of(path)][2].format(name)
+    box = (f'<aside class="pa" id="pa" data-pa="{tag}" aria-label="{name}" hidden><img src="/img/packs/{slug}.jpg" alt="{alt}" width="720" height="480" loading="lazy">'
+           f'<p class="pa-t">{title}</p><p class="pa-d">{text}</p><div class="pa-f"><span class="pa-p">{price}</span>'
+           f'<a class="pa-b" href="{url}" target="_blank" rel="noopener" data-pack="{tag}">{btn}</a></div>'
+           f'<button class="pa-x" type="button" aria-label="{close}"><span aria-hidden="true">×</span></button></aside>\n')
+    anchor = '<div class="hint" id="msg"></div>\n'
+    assert html.count(anchor) == 1, path
+    html = html.replace(anchor, anchor + box, 1)
+    html = html.replace("</head>", PA_CSS + "\n</head>", 1)
+    return html.replace("</body>", PA_JS + "\n</body>", 1)
 
 
 HOME_ICON = ('<svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -278,6 +361,7 @@ def apply(html, path):
         assert i > 0, path
         html = html[:i] + b + html[i:]
     html = html.replace("</body>", JS + "\n</body>", 1)
+    html = after_save(html, path)
     html = pack_facts(html, path)
     html = seo_tones(html)
     html = og_default(html, lang)
