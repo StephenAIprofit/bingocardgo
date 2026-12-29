@@ -70,14 +70,44 @@ PACKS["/ja/2027-calendar/"] = ("2027-techo", "2027年 カレンダー＆手帳�
           ["月間カレンダー12枚＋週間ページ53枚（月曜始まり）", "祝日・振替休日入りの年間カレンダー、目標・誕生日リスト", "月ごとの振り返りシート、メモ・ドット方眼"], "",
           {"kick": "印刷用カレンダー＆手帳リフィル", "meta": "A4（A5縮小印刷OK）・全88ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
            "secure": "ココナラのコンテンツマーケットで販売中", "alt": "2027年 カレンダー＆手帳リフィルのページ", "aria": "印刷用カレンダー＆手帳リフィル"})
+# Packs for the planner pages (Dec 2026)
+FR_T = lambda n, alt: {"kick": "Cahier à imprimer", "meta": f"{n} pages · A4 + US Letter · téléchargement immédiat", "btn": "Obtenir le cahier",
+                       "secure": "Paiement sécurisé sur Creem", "alt": alt, "aria": "Cahier à imprimer"}
+JA_T = lambda n, alt: {"kick": "印刷用テンプレート集", "meta": f"A4・全{n}ページ・購入後すぐにダウンロード", "btn": "ココナラで見る",
+                       "secure": "ココナラのコンテンツマーケットで販売中", "alt": alt, "aria": "印刷用テンプレート集"}
+PACKS["/weekly-planner/"] = ("weekly-planner-pack", "Weekly Planner Printable – 8 Undated Layouts", "$3.90", "https://www.creem.io/payment/prod_9KLlZarxYcaxVRzuA0VSc",
+          ["Classic, vertical, horizontal and time-block weeks", "Student, family, work and habit layouts", "Monday and Sunday start, plus monthly calendar, weekly review and meal plan"], "23 pages")
+PACKS["/monthly-budget-template/"] = ("budget-planner-2027", "2027 Budget Planner Printable", "$3.90", "https://www.creem.io/payment/prod_2FUeZWqyyC8xoLLkcKtNbG",
+          ["12 monthly budgets and 12 expense trackers, dated for 2027", "Yearly overview, bill tracker and financial goals", "Sinking funds, debt snowball, savings goals and no-spend challenge"], "35 pages")
+PACKS["/st-patricks-day-bingo/"] = ("spring-bingo-classroom-pack", "St. Patrick's Day & Easter Bingo – Classroom Pack", "$3.90", "https://www.creem.io/payment/prod_46Ja5srCFo1zJMvfglygHs",
+          ["30 different 5×5 cards for each holiday", "16 easier 4×4 cards for each holiday, for ages 4–6", "Cut-out caller cards, caller checklists and blank cards"], "56 pages")
+PACKS["/easter-bingo/"] = PACKS["/st-patricks-day-bingo/"]
+PACKS["/reading-log/"] = ("reading-journal-2027", "2027 Reading Journal Printable", "$3.90", "https://www.creem.io/payment/prod_17IiNZUIfm1BdAjCHvKihA",
+          ["Reading goals, 52-book tracker and a book log for 60 books", "24 book review pages, to-read lists, quotes and series tracker", "Reading bingo and 12 monthly reading logs for kids"], "51 pages")
+PACKS["/reading-bingo-2027/"] = PACKS["/reading-log/"]
+PACKS["/fr/semainier/"] = ("semainier-a-imprimer", "Semainier à imprimer – 8 modèles non datés", "3,90 €", "https://www.creem.io/payment/prod_76qjyrhw9ZT5Y2G2ELqdJK",
+          ["Classique, colonnes, créneaux horaires et étudiant", "Famille, travail, habitudes et menus de la semaine", "12 mois 2027 avec jours fériés et vacances scolaires A, B, C"], "",
+          FR_T(26, "Pages du semainier à imprimer"))
+PACKS["/fr/to-do-list/"] = PACKS["/fr/semainier/"]
+PACKS["/fr/planning-de-revision/"] = ("planning-de-revision", "Planning de révision à imprimer", "3,90 €", "https://www.creem.io/payment/prod_1X3stgzg7va26xgFbfEgms",
+          ["Calendrier des épreuves et rétroplanning de mars à juillet 2027", "Inventaire des chapitres pour 8 matières et 12 plannings de semaine", "Suivi de la méthode des J, fiches de révision et suivi des annales"], "",
+          FR_T(42, "Pages du cahier Planning de révision"))
+PACKS["/ja/kakeibo/"] = ("kakeibo-2027", "家計簿2027 印刷用テンプレート", "¥1,000", "https://coconala.com/contents_market/pictures/cmy8ce8th04a7ak0i5yoed3y4",
+          ["月の家計簿（予算と実績）12か月分", "毎日の支出記録 12か月分（日付・曜日入り）", "特別費の年間計画・固定費の見直し・目的別貯金の記録"], "",
+          JA_T(32, "家計簿2027のページ"))
+PACKS["/ja/1nichi-schedule/"] = ("1nichi-schedule-set", "1日のスケジュール表セット", "¥1,000", "https://coconala.com/contents_market/pictures/cmy8cirg003cvat0ijetsj5h6",
+          ["縦型（30分・1時間）と24時間の円グラフ", "記入例6種（社会人・在宅勤務・休日・受験生・夏休み・中学生）", "1週間のタイムスケジュール・子ども用シート"], "",
+          JA_T(21, "1日のスケジュール表セットのページ"))
+PACKS["/ja/benkyou-keikaku/"] = PACKS["/ja/1nichi-schedule/"]
 # Home pages that show several existing packs as small cards
 PACK_PAIRS = {
     "/": ("Printable packs", "PDF, US Letter + A4, instant download.",
-          ["/", "/2027-calendar-printable/", "/habit-tracker/", "/savings-challenge/", "/wheel-of-life/"]),
+          ["/", "/2027-calendar-printable/", "/habit-tracker/", "/savings-challenge/", "/wheel-of-life/",
+           "/weekly-planner/", "/monthly-budget-template/", "/reading-log/", "/st-patricks-day-bingo/"]),
     "/ja/": ("印刷用テンプレート集", "A4のPDF・購入後すぐにダウンロード",
-             ["/ja/mandala-chart/", "/ja/2027-calendar/", "/ja/fuutou-chokin/"]),
+             ["/ja/mandala-chart/", "/ja/2027-calendar/", "/ja/fuutou-chokin/", "/ja/kakeibo/", "/ja/1nichi-schedule/"]),
     "/fr/": ("Cahiers à imprimer", "PDF A4 + US Letter, téléchargement immédiat.",
-             ["fr-bingo", "fr-agenda", "fr-habitudes", "/fr/defi-52-semaines/", "/fr/roue-de-la-vie/"]),
+             ["fr-bingo", "fr-agenda", "fr-habitudes", "/fr/defi-52-semaines/", "/fr/roue-de-la-vie/", "/fr/semainier/", "/fr/planning-de-revision/"]),
 }
 # compact card for each product: (slug, name, price, url, one line, page or "")
 CARDS = {
@@ -92,6 +122,10 @@ CARDS = {
     "/fr/roue-de-la-vie/": ("roue-de-la-vie", "Cahier Roue de la vie", "3,90 €", "https://www.creem.io/payment/prod_6YpMiNyhpYC6R1tbqEDLL4",
                             "14 pages · roues, plan d'action sur 90 jours", "/fr/roue-de-la-vie/"),
 }
+CARDS["/fr/semainier/"] = ("semainier-a-imprimer", "Semainier à imprimer", "3,90 €", "https://www.creem.io/payment/prod_76qjyrhw9ZT5Y2G2ELqdJK",
+                           "26 pages · 8 modèles, 12 mois, vacances scolaires", "/fr/semainier/")
+CARDS["/fr/planning-de-revision/"] = ("planning-de-revision", "Planning de révision", "3,90 €", "https://www.creem.io/payment/prod_1X3stgzg7va26xgFbfEgms",
+                                     "42 pages · rétroplanning, méthode des J", "/fr/planning-de-revision/")
 # one line per card for packs that already have their own page (name, price and link come from PACKS)
 CARD_LINES = {
     "/": "28 pages · 12 blank cards, 10 ready-made goal cards",
@@ -102,6 +136,12 @@ CARD_LINES = {
     "/ja/mandala-chart/": "全16ページ・空白シートと記入例5種",
     "/ja/2027-calendar/": "全88ページ・月間12枚＋週間53枚",
     "/ja/fuutou-chokin/": "全20ページ・封筒10種と記録表",
+    "/weekly-planner/": "23 pages · 8 undated weekly layouts",
+    "/monthly-budget-template/": "35 pages · 12 budgets, 12 expense trackers",
+    "/reading-log/": "51 pages · book log, 24 reviews, kids' logs",
+    "/st-patricks-day-bingo/": "56 pages · St. Patrick's & Easter classroom bingo",
+    "/ja/kakeibo/": "全32ページ・月の家計簿と毎日の支出記録",
+    "/ja/1nichi-schedule/": "全21ページ・縦型と円グラフ、記入例6種",
 }
 for _k, _line in CARD_LINES.items():
     _p = PACKS[_k]
@@ -327,6 +367,10 @@ WIDE = {
          ("Planners", [("/planners/", "All"), ("/weekly-planner/", "Weekly"), ("/habit-tracker/", "Habits"), ("/monthly-budget-template/", "Budget"),
                        ("/savings-challenge/", "Savings"), ("/2027-calendar-printable/", "2027 calendar"), ("/reading-log/", "Reading log")])],
     ]),
+    "fr": (901, "Tous les outils", [
+        [("", NAV["fr"])],
+        [("Plannings", MORE["fr"][1])],
+    ]),
     "ja": (1001, "すべてのツール", [
         [("", NAV["ja"] + [x for x in MORE["ja"][1] if x[0] not in PLAN_JA])],
         [("計画表", [x for x in MORE["ja"][1] if x[0] in PLAN_JA])],
@@ -509,14 +553,36 @@ FACTS = {
     "ja-fuutou": ("ja", "/ja/fuutou-chokin/", "JPY", "1000", 20, "A4のPDF",
                   "そのまま折れる封筒10種、年間計画表、月の袋分け記録表、100封筒チャレンジ記録表、番号ラベル1〜100", "ココナラ"),
 }
+FACTS.update({
+    "en-weekly": ("en", "/weekly-planner/", "USD", "3.90", 23, "PDF, US Letter + A4, Monday and Sunday start",
+                  "8 undated weekly layouts (classic, vertical, horizontal, time blocks, student, family, work, habits), a monthly calendar, a weekly review, a meal plan and notes", "Creem"),
+    "en-budget": ("en", "/monthly-budget-template/", "USD", "3.90", 35, "PDF, US Letter + A4",
+                  "12 monthly budgets and 12 expense trackers dated for 2027, a yearly overview, a bill tracker, financial goals, sinking funds, a debt snowball and payoff tracker, savings goals and a no-spend challenge", "Creem"),
+    "en-spring": ("en", "/st-patricks-day-bingo/", "USD", "3.90", 56, "PDF, US Letter + A4",
+                  "for St. Patrick's Day and for Easter: 30 different 5×5 cards, 16 easier 4×4 cards, cut-out caller cards, a caller checklist and blank cards", "Creem"),
+    "en-reading": ("en", "/reading-log/", "USD", "3.90", 51, "PDF, US Letter + A4",
+                   "reading goals, a 52-book tracker, a book log for 60 books, 24 book review pages, to-read lists, favorite quotes, a series tracker, reading bingo and 12 monthly reading logs for kids", "Creem"),
+    "fr-semainier": ("fr", "/fr/semainier/", "EUR", "3.90", 26, "PDF, A4 + US Letter",
+                     "8 semainiers non datés (classique, colonnes, créneaux horaires, étudiant, famille, travail, habitudes, menus), 12 mois 2027 avec les jours fériés, les vacances scolaires des zones A, B, C et un bilan de la semaine", "Creem"),
+    "fr-revision": ("fr", "/fr/planning-de-revision/", "EUR", "3.90", 42, "PDF, A4 + US Letter",
+                    "calendrier des épreuves, rétroplanning de mars à juillet 2027, inventaire des chapitres pour 8 matières, 12 plannings de semaine, suivi de la méthode des J, fiches de révision et suivi des annales", "Creem"),
+    "ja-kakeibo": ("ja", "/ja/kakeibo/", "JPY", "1000", 32, "A4のPDF",
+                   "月の家計簿12か月分、毎日の支出記録12か月分、年間の収支一覧、特別費の年間計画、固定費の見直しシート、目的別貯金の記録、1年のふりかえり", "ココナラ"),
+    "ja-schedule": ("ja", "/ja/1nichi-schedule/", "JPY", "1000", 21, "A4のPDF",
+                    "縦型（30分・1時間）と24時間の円グラフ、記入例6種（縦型と円グラフ）、1週間のタイムスケジュール、子ども用「夏休みの1日」、平日と休日の比べ表", "ココナラ"),
+})
 # pages -> packs to state at the top (first one in full, the rest by name and price)
 FACT_PAGES = {
-    "/": ["en-bingo", "en-planner", "en-habit", "en-savings", "en-wheel"],
+    "/": ["en-bingo", "en-planner", "en-habit", "en-savings", "en-wheel", "en-weekly", "en-budget", "en-reading", "en-spring"],
     "/word-of-the-year-generator/": ["en-bingo"],
     "/2027-calendar-printable/": ["en-planner"], "/habit-tracker/": ["en-habit"], "/savings-challenge/": ["en-savings"], "/wheel-of-life/": ["en-wheel"],
-    "/fr/": ["fr-bingo", "fr-agenda", "fr-habitudes", "fr-defi", "fr-roue"],
+    "/fr/": ["fr-bingo", "fr-agenda", "fr-habitudes", "fr-defi", "fr-roue", "fr-semainier", "fr-revision"],
     "/fr/defi-52-semaines/": ["fr-defi"], "/fr/roue-de-la-vie/": ["fr-roue"],
-    "/ja/": ["ja-mandala", "ja-techo", "ja-fuutou"],
+    "/ja/": ["ja-mandala", "ja-techo", "ja-fuutou", "ja-kakeibo", "ja-schedule"],
+    "/weekly-planner/": ["en-weekly"], "/monthly-budget-template/": ["en-budget"], "/st-patricks-day-bingo/": ["en-spring"], "/easter-bingo/": ["en-spring"],
+    "/reading-log/": ["en-reading"], "/reading-bingo-2027/": ["en-reading"],
+    "/fr/semainier/": ["fr-semainier"], "/fr/to-do-list/": ["fr-semainier"], "/fr/planning-de-revision/": ["fr-revision"],
+    "/ja/kakeibo/": ["ja-kakeibo"], "/ja/1nichi-schedule/": ["ja-schedule"], "/ja/benkyou-keikaku/": ["ja-schedule"],
     "/ja/mandala-chart/": ["ja-mandala"], "/ja/2027-calendar/": ["ja-techo"], "/ja/fuutou-chokin/": ["ja-fuutou"],
 }
 FACT_TEXT = {
@@ -548,7 +614,9 @@ def pack_facts(html, path):
     line = (f'<p class="pkf"><span class="pkf-k">{kick}</span> <b>{a["name"]}</b>{sep}<b class="pkf-p">{a["price"]}</b>{sep}'
             f'{pages.format(n=a["n"], f=a["f"])}{(sep + a["inside"]) if len(F) == 1 else ""}{dot}{sold.format(p=a["plat"])}{"。" if ja else ""}')
     if len(F) > 1:
-        line += f'{"" if ja else " "}{also}{"" if ja else " "}' + com.join(f'{x["name"]} {x["price"]}' for x in F[1:]) + ("。" if ja else ".")
+        n = len(F) - 1
+        more = {"en": f"{n} more packs below.", "fr": f"{n} autres cahiers plus bas.", "ja": f"ほかに{n}点。"}[a["lang"]]
+        line += ("" if ja else " ") + more
         see = {"en": "See all packs", "fr": "Voir les cahiers", "ja": "一覧を見る"}[a["lang"]]
     line += f' <a href="#pack">{see}</a></p>\n'
     if '<nav class="rel"' in html:   # after the "also free" links
