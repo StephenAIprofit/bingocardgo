@@ -269,7 +269,11 @@ HOME_ICON = ('<svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentCol
 MENU_LABEL = {"en": "Menu", "fr": "Menu", "ja": "メニュー"}
 
 CSS = ('<style id="mm-css">'
-       '.pkf{margin:10px 0 0;max-width:820px;padding:9px 14px;background:#fdf8ec;border-left:3px solid #c9a24b;border-radius:0 10px 10px 0;font-size:14px;line-height:1.55;color:#3a4350}'
+       'nav.rel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 14px}nav.rel span{font-size:13px;font-weight:700;color:#5b6672;margin-right:2px}'
+       'nav.rel a{border:1.5px solid #d6dde6;background:#fff;border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:600;color:#1f3a5f;text-decoration:none;line-height:1.5}nav.rel a:hover{border-color:#1f3a5f}'
+       '@media(max-width:700px){nav.rel{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}nav.rel::-webkit-scrollbar{display:none}nav.rel a,nav.rel span{flex:none}}'
+       '@media print{nav.rel{display:none}}'
+       '.pkf{margin:10px 0 18px;max-width:820px;padding:9px 14px;background:#fdf8ec;border-left:3px solid #c9a24b;border-radius:0 10px 10px 0;font-size:14px;line-height:1.55;color:#3a4350}'
        '.pkf .pkf-k{font-weight:800;color:#7a5c14;text-transform:uppercase;letter-spacing:.04em;font-size:12px}.pkf b{color:#1f3a5f}.pkf .pkf-p{color:#141c30}.pkf a{color:#1f3a5f;font-weight:700;white-space:nowrap}'
        '@media print{.pkf{display:none}}'
        'header{position:relative}'
@@ -497,12 +501,15 @@ def pack_facts(html, path):
     sep = "・" if a["lang"] == "ja" else " · "
     ja = a["lang"] == "ja"; dot, com = ("。", "、") if ja else (". ", ", ")
     line = (f'<p class="pkf"><span class="pkf-k">{kick}</span> <b>{a["name"]}</b>{sep}<b class="pkf-p">{a["price"]}</b>{sep}'
-            f'{pages.format(n=a["n"], f=a["f"])}{sep}{a["inside"]}{dot}{sold.format(p=a["plat"])}{"。" if ja else ""}')
+            f'{pages.format(n=a["n"], f=a["f"])}{(sep + a["inside"]) if len(F) == 1 else ""}{dot}{sold.format(p=a["plat"])}{"。" if ja else ""}')
     if len(F) > 1:
         line += f'{"" if ja else " "}{also}{"" if ja else " "}' + com.join(f'{x["name"]} {x["price"]}' for x in F[1:]) + ("。" if ja else ".")
         see = {"en": "See all packs", "fr": "Voir les cahiers", "ja": "一覧を見る"}[a["lang"]]
     line += f' <a href="#pack">{see}</a></p>\n'
-    html = re.sub(r'(<p class="lead"[^>]*>.*?</p>\n?)', lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + line, html, count=1, flags=re.S)
+    if '<nav class="rel"' in html:   # after the "also free" links
+        html = re.sub(r'(<nav class="rel".*?</nav>\n?)', lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + line, html, count=1, flags=re.S)
+    else:
+        html = re.sub(r'(<p class="lead"[^>]*>.*?</p>\n?)', lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + line, html, count=1, flags=re.S)
     ld = [{"@type": "Product", "name": x["name"], "description": f'{x["n"]} pages, {x["f"]}: {x["inside"]}.',
            "image": f"https://www.bingocardgo.com/img/packs/{x['slug']}.jpg", "brand": {"@type": "Brand", "name": "bingocardgo"},
            "offers": {"@type": "Offer", "price": x["amt"], "priceCurrency": x["cur"], "availability": "https://schema.org/InStock", "url": x["url"]}} for x in F]
