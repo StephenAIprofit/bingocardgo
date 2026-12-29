@@ -182,8 +182,8 @@ PACK_CSS = ('.pk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr
             '.pk2 .pk2-p{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:#141c30}'
             '.pk2 .pk-btn{display:inline-block;background:#c9a24b;color:#232B40;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;box-shadow:0 2px 0 #a9852f}'
             '.pk2 .pk-s{margin:10px 0 0;font-size:12px;color:#8a94a0;text-align:center}'
-            '.pk2 .pk2-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk2 h3{word-break:auto-phrase}'
-            '@media (max-width:980px){.pk2 .pk2-g{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+            '.pk2 .pk2-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk2 .pk2-g4{grid-template-columns:repeat(4,minmax(0,1fr))}.pk2 h3{word-break:auto-phrase}'
+            '@media (max-width:980px){.pk2 .pk2-g{grid-template-columns:repeat(3,minmax(0,1fr))}.pk2 .pk2-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}'
             '@media (max-width:600px){.pk2 .pk2-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk2{padding:14px}}')
 
 
@@ -201,7 +201,7 @@ def pack_cards(path, title, sub, keys, sec_id):
         cards += (f'<div class="pk2-c">{link}{img}</a>'
                   f'<h3>{name}</h3><p class="pk2-l">{line}</p>'
                   f'<div class="pk2-f"><span class="pk2-p">{price}</span><a class="pk-btn" href="{url}" target="_blank" rel="noopener" data-pack="{slug}">{btn}</a></div></div>')
-    n = {3: " pk2-g3", 4: " pk2-g4"}.get(len(keys), "")
+    n = {3: " pk2-g3", 4: " pk2-g4", 6: " pk2-g3", 8: " pk2-g4"}.get(len(keys), "")
     return (f'<section class="pk2"{sec_id} aria-label="{title}"><h2>{title}</h2><p>{sub}</p><div class="pk2-g{n}">{cards}</div>'
             f'<p class="pk-s">{secure}</p></section>\n')
 
@@ -209,6 +209,7 @@ def pack_cards(path, title, sub, keys, sec_id):
 # Home pages where one pack is shown large above the others:
 # path -> (key in CARDS, bullets, meta line, label, button)
 FEATURED = {
+    "/": ("/", PACKS["/"][4], "28 pages · PDF, US Letter + A4 · instant download", "Printable pack", "Get the pack", "More printable packs"),
     "/fr/": ("fr-bingo",
              ["12 cartes vierges en 6 coloris, plus des cartes 4×4 et 3×3",
               "10 cartes d'objectifs prêtes (240 idées)",
