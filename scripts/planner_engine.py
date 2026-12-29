@@ -134,7 +134,8 @@ input.n{border:0;border-radius:3px;padding:3px 6px;text-align:right;font-size:12
 input.n:focus{background:#fdf8ec;outline:0;box-shadow:inset 0 0 0 1.5px #e8d7a6}
 td.df{text-align:right;padding:3px 6px;font-size:12px;vertical-align:middle;color:#2f6f4f;font-weight:700}
 td.df.neg{color:#b33a3a}
-tr.tot td{background:#f3f6fa;font-weight:800}
+tr.tot td{background:#f3f6fa;font-weight:800;vertical-align:middle}
+.side .bx.bs{flex:none}
 .sum4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sum4 div{border:1.5px solid var(--g);border-radius:8px;padding:5px 8px}
 .sum4 small{display:block;font-size:11px;color:#5b6672;font-weight:700}
@@ -178,6 +179,7 @@ tr.tot td{background:#f3f6fa;font-weight:800}
   #printArea .slot,#printArea .ln{min-height:0}
   #printArea table.tb td .f{min-height:0}
   #printArea table.tb tr:first-child th{height:8mm}
+  #printArea table.bud td{height:6.6mm}
   #printArea .tr table.tb tr:first-child th{height:9mm}
   #printArea .sh-t{font-size:17pt}
   #printArea .tbx{overflow:visible}#printArea .tbx table.tb{min-width:0}
@@ -274,9 +276,9 @@ R.table=function(){const lay=C.layouts.find(l=>l.id===S.o.layout)||C.layouts[0];
     if(c.done&&String(fv(k)).trim())done++;return `<td>${F(k)}</td>`}).join("")+"</tr>"}
   const hasSum=lay.cols.some(c=>c.type==="num");
   const foot=hasSum?`<tr class="tot"><td></td>${lay.cols.map((c,j)=>c.type==="num"?`<td class="sum" data-sum="${j}">${(sums[j]||0).toLocaleString(LANG)}</td>`:`<td class="sum">${j===0?L.total:""}</td>`).join("")}</tr>`:"";
-  const meta=lay.goal?`${L.goal2} <b>${esc(fv(p+"goal")||"…")}</b> · ${L.finished} <b id="doneN">${done}</b>`:"";
+  const meta=lay.goal?`${L.finished} <b id="doneN">${done}</b>`:"";
   return head(lay.title||C.sheetTitle,meta)+(lay.hf?hf(lay.hf.map((l,i)=>[l,p+"h"+i])):"")+`<div class="tbw tbx"><table class="tb">${"<tr>"+th+"</tr>"+tr+foot}</table></div>`};
-function money(v){if(isNaN(v))return "";const cur=S.o.cur||C.cur;const s=Math.abs(v).toLocaleString(LANG,{maximumFractionDigits:C.dec==null?2:C.dec,minimumFractionDigits:C.dec==null?(Math.round(v)===v?0:2):C.dec});
+function money(v){if(isNaN(v))return "";const cur=S.o.cur!=null?S.o.cur:C.cur;const s=Math.abs(v).toLocaleString(LANG,{maximumFractionDigits:C.dec==null?2:C.dec,minimumFractionDigits:C.dec==null?(Math.round(v)===v?0:2):C.dec});
   return (v<0?"−":"")+(C.curAfter?s+cur:cur+s)}
 const nv=k=>{const v=parseFloat(String(fv(k)).replace(/[^\d.\-]/g,""));return isNaN(v)?0:v};
 function budgetTotals(){const t={};C.sections.forEach((sec,si)=>{let b=0,a=0;for(let i=0;i<sec.rows.length+(sec.extra||0);i++){b+=nv(`b${si}_${i}`);a+=nv(`a${si}_${i}`)}t[si]={b,a}});return t}
@@ -286,10 +288,10 @@ R.budget=function(){const [y,m]=(S.o.month||curMonth()).split("-").map(Number);c
       r+=`<tr><td>${F(lk)}</td><td>${NUM(`b${si}_${i}`)}</td><td>${NUM(`a${si}_${i}`)}</td><td class="df${has&&d<0?" neg":""}" data-df="${si}_${i}">${has?money(d):""}</td></tr>`}
     const d=sec.inc?t[si].a-t[si].b:t[si].b-t[si].a;
     r+=`<tr class="tot"><td><div style="padding:3px 6px">${L.total}</div></td><td class="sum" data-tb="${si}">${money(t[si].b)}</td><td class="sum" data-ta="${si}">${money(t[si].a)}</td><td class="df${d<0?" neg":""}" data-td="${si}">${money(d)}</td></tr>`;
-    return `<div class="bx"><h3><span>${sec.t}</span></h3><div class="tbx"><table class="tb"><tr><th style="width:46%">${L.cat}</th><th>${L.bud}</th><th>${L.act}</th><th>${L.diff}</th></tr>${r}</table></div></div>`};
+    return `<div class="bx bs"><h3><span>${sec.t}</span></h3><div class="tbx"><table class="tb bud"><tr><th style="width:46%">${L.cat}</th><th>${L.bud}</th><th>${L.act}</th><th>${L.diff}</th></tr>${r}</table></div></div>`};
   const left=[],right=[];C.sections.forEach((s,si)=>(s.col===2?right:left).push(sec(s,si)));
   const ex=(C.extra||[]).map((x,i)=>extraBox(x,"x"+i)).join("");
-  return head(C.sheetTitle,ym(y,m-1))+`<div class="sum4" id="sum4">${summary(t)}</div><div class="g2 fill" style="align-items:start"><div class="side">${left.join("")}${ex}</div><div class="side">${right.join("")}</div></div>`};
+  return head(C.sheetTitle,ym(y,m-1))+`<div class="sum4" id="sum4">${summary(t)}</div><div class="g2 fill"><div class="side">${left.join("")}${ex}</div><div class="side">${right.join("")}</div></div>`};
 function summary(t){let inc=0,exp=0,sav=0,incB=0,expB=0,savB=0;C.sections.forEach((s,si)=>{if(s.inc){inc+=t[si].a;incB+=t[si].b}else if(s.sav){sav+=t[si].a;savB+=t[si].b}else{exp+=t[si].a;expB+=t[si].b}});
   const left=inc-exp-sav,leftB=incB-expB-savB;
   return [[L.inc,inc,incB],[L.exp,exp,expB],[L.sav,sav,savB],[L.left,left,leftB]].map(([l,a,b],i)=>`<div><small>${l}</small><b class="${i===3&&a<0?"neg":""}">${money(a)}</b><small>${L.bud} ${money(b)}</small></div>`).join("")}
