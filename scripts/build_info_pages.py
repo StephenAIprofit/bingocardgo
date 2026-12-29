@@ -369,7 +369,7 @@ THANKS = {
 </ul>
 <h2>Besoin d'aide ?</h2>
 <p>Si un fichier ne s'ouvre pas ou si le lien ne fonctionne pas, écris à {MAIL} avec l'adresse e-mail utilisée pour l'achat. Nous répondons sous 2 jours ouvrés.</p>
-<p class="nextp">Pendant que tu es là : crée ta <a href="/fr/">carte bingo objectifs 2027</a>, fais le point avec la <a href="/fr/roue-de-la-vie/">roue de la vie</a> ou lance le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>.</p>
+<p class="nextp">Pendant que tu es là : crée ta <a href="/fr/">carte bingo 2027</a>, fais le point avec la <a href="/fr/roue-de-la-vie/">roue de la vie</a> ou lance le <a href="/fr/defi-52-semaines/">défi 52 semaines</a>.</p>
 '''),
 }
 

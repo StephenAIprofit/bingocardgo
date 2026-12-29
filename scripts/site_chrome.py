@@ -10,7 +10,7 @@ import os, re, sys
 
 NAV = {
     "en": [("/", "Home"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
-    "fr": [("/fr/", "Accueil"), ("/fr/bingo-nouvel-an/", "Bingo Nouvel An"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
+    "fr": [("/fr/", "Bingo 2027"), ("/fr/bingo-nouvel-an/", "Bingo Nouvel An"), ("/fr/defi-52-semaines/", "Défi épargne"), ("/fr/roue-de-la-vie/", "Roue de la vie"), ("/fr/vision-board/", "Vision board")],
     "ja": [("/ja/", "ホーム"), ("/ja/mandala-chart/", "マンダラチャート"), ("/ja/bonenkai-bingo/", "忘年会ビンゴ"), ("/ja/fuutou-chokin/", "封筒貯金"), ("/ja/vision-board/", "ビジョンボード")],
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav

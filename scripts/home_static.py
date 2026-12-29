@@ -6,6 +6,7 @@ and before site_chrome:
     python3 scripts/home_static.py . && python3 scripts/site_chrome.py .
 """
 import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 E = html.escape
 IDEA_TEXT = {
@@ -111,6 +112,7 @@ def run(path, lang):
                        + grid + "</div>", s)
     assert n == 1, (path, "grid")
     s = re.sub(r"\n?<!--ideas-->.*?<!--/ideas-->", "", s, flags=re.S)
+    s = re.sub(r"\n?<!--ex-->.*?<!--/ex-->", "", s, flags=re.S)
     s = re.sub(r'<style id="hs-css">.*?</style>\n?', "", s)
     s = re.sub(r'<section class="seo(?: t2| tf)"', '<section class="seo"', s)  # tones are added again by site_chrome.py
     s = OLD.sub("", s)          # old JS-filled list, now static
@@ -124,11 +126,47 @@ def run(path, lang):
                          for k, v in ideas.items())
                + f'<div class="hs-bar" id="hsBar" hidden><span><b>0</b> {added}</span><button type="button">{btn}</button></div>'
                + PICK_JS + "</section><!--/ideas-->")
+        sec = examples(lang) + sec
         i = s.index('<section class="seo" id="faq">')
         s = s[:i].rstrip("\n") + sec + "\n" + s[i:]
         s = s.replace("</head>", CSS + "\n</head>", 1)
     open(path, "w", encoding="utf-8").write(s)
     print("static card", path, len(cells), "ideas:", sum(len(v) for v in ideas.values()) if lang in IDEA_TEXT else 0)
+
+
+from examples_data import EXAMPLES
+EX_TEXT = {
+    "fr": ("Exemples de bingo 2027", "Trois cartes déjà remplies pour t'inspirer. Clique sur « Utiliser ce modèle » : les 24 objectifs vont dans ta carte, et tu peux ensuite les changer un par un.",
+           "Utiliser ce modèle", "Exemple de bingo 2027 « {t} » : carte 5×5 avec 24 objectifs, dont {a}, {b} et {c}"),
+    "en": ("2027 bingo card examples", "Three filled-in cards to get you started. Click “Use this card” to put its 24 goals on your card, then change any of them.",
+           "Use this card", "2027 bingo card example “{t}”: a 5×5 card with 24 goals, including {a}, {b} and {c}"),
+}
+EX_CSS = ('<style id="ex-css">.exg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}.exg figure{margin:0;display:flex;flex-direction:column;gap:8px}'
+          '.exg img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line,#d6dde6);display:block}.exg figcaption{font-size:14px;color:#3a4350;flex:1}'
+          '.exg button{align-self:flex-start;border:1.5px solid #1f3a5f;background:#fff;color:#1f3a5f;font:inherit;font-weight:800;font-size:14px;padding:7px 14px;border-radius:10px;cursor:pointer}'
+          '.exg button:hover{background:#1f3a5f;color:#fff}@media(max-width:700px){.exg{grid-template-columns:1fr}.exg figure{display:grid;grid-template-columns:40% 1fr;grid-template-rows:1fr auto;column-gap:12px;align-items:center}.exg img{grid-row:1/3}.exg button{align-self:start}}</style>')
+EX_JS = ('<script id="ex-js">document.querySelectorAll(".exg button").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById("goals");if(!t)return;'
+         't.value=b.getAttribute("data-goals").split("|").join("\\n");t.dispatchEvent(new Event("input",{bubbles:true}));var m=document.getElementById("make");if(m)m.click();'
+         'var g=document.getElementById("grid");(g||t).scrollIntoView({behavior:"smooth",block:"center"})})})</script>')
+
+
+def nbsp(t):
+    return re.sub(r"(\d) (?=\d{3}\b|€)", lambda m: m.group(1) + "\u00a0", t)
+
+
+def examples(lang):
+    if lang not in EXAMPLES:
+        return ""
+    h2, p, btn, alt = EX_TEXT[lang]
+    figs = ""
+    for slug, title, deep, acc, goals in EXAMPLES[lang]:
+        a = E(alt.format(t=title, a=goals[0], b=goals[1], c=goals[2]))
+
+        figs += (f'<figure><img src="/img/examples/bingo-2027-{lang}-{slug}.jpg" alt="{a}" width="1080" height="1350" loading="lazy" decoding="async">'
+                 f'<figcaption><b>{E(title)}</b><br>{nbsp(E(", ".join(goals[:3])))}…</figcaption>'
+                 f'<button type="button" data-goals="{E("|".join(goals))}">{btn}</button></figure>')
+    return (f'\n<!--ex--><section class="seo" id="examples"><h2>{h2}</h2><p>{p}</p><div class="exg">{figs}</div>'
+            + EX_CSS + EX_JS + "</section><!--/ex-->")
 
 
 if __name__ == "__main__":
