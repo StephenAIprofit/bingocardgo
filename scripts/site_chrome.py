@@ -16,8 +16,8 @@ NAV = {
 # Extra tools, shown in a "More" dropdown at the end of the nav
 MORE = {
     "en": ("More", [("/planners/", "All planners"), ("/monthly-budget-template/", "Monthly budget"), ("/reading-log/", "Reading log"), ("/st-patricks-day-bingo/", "St. Patrick's bingo"), ("/easter-bingo/", "Easter bingo"), ("/couples-bingo/", "Couples bingo"), ("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year"), ("/wellness-wheel/", "Wellness wheel"), ("/weekly-planner/", "Weekly planner")]),
-    "ja": ("その他", [("/ja/planner/", "計画表の一覧"), ("/ja/1nichi-schedule/", "1日のスケジュール表"), ("/ja/kakeibo/", "家計簿"), ("/ja/furikaeri-sheet/", "振り返りシート"), ("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
-    "fr": ("Plus", [("/fr/planificateurs/", "Tous les plannings"), ("/fr/semainier/", "Semainier"), ("/fr/planning-de-revision/", "Planning de révision")]),
+    "ja": ("その他", [("/ja/planner/", "計画表の一覧"), ("/ja/1nichi-schedule/", "1日のスケジュール表"), ("/ja/kakeibo/", "家計簿"), ("/ja/furikaeri-sheet/", "振り返りシート"), ("/ja/benkyou-keikaku/", "勉強計画表"), ("/ja/kondate/", "献立表"), ("/ja/shuukan-tracker/", "習慣トラッカー"), ("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
+    "fr": ("Plus", [("/fr/planificateurs/", "Tous les plannings"), ("/fr/semainier/", "Semainier"), ("/fr/planning-de-revision/", "Planning de révision"), ("/fr/to-do-list/", "To do list")]),
 }
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 BP = {"en": 1000, "fr": 900, "ja": 1000}
@@ -316,7 +316,7 @@ def page_path(root, f):
     return "/" + d
 
 
-PLAN_JA = ("/ja/planner/", "/ja/1nichi-schedule/", "/ja/kakeibo/", "/ja/furikaeri-sheet/")
+PLAN_JA = ("/ja/planner/", "/ja/1nichi-schedule/", "/ja/kakeibo/", "/ja/furikaeri-sheet/", "/ja/benkyou-keikaku/", "/ja/kondate/", "/ja/shuukan-tracker/")
 # Wide screens: every tool link in a second header row (EN grouped by type, JA in one line)
 WIDE = {
     "en": (1100, "All tools", [
