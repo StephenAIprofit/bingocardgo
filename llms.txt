@@ -49,6 +49,7 @@
 - [Semainier à imprimer](https://www.bingocardgo.com/fr/semainier/): Semainier gratuit à remplir en ligne puis à imprimer : 7 jours, 3 priorités et liste à faire, sur une page A4 ou en PDF.
 - [Planning de révision à imprimer](https://www.bingocardgo.com/fr/planning-de-revision/): Planning de révision gratuit à remplir puis imprimer : créneaux sur 7 jours, compte à rebours jusqu'à l'examen et suivi des révisions (méthode des J).
 - [Planificateurs et modèles à imprimer](https://www.bingocardgo.com/fr/planificateurs/): Tous les plannings gratuits du site au même endroit.
+- [To do list à imprimer](https://www.bingocardgo.com/fr/to-do-list/): To do list gratuite à remplir puis imprimer : liste simple, par priorité (Eisenhower), par jour ou tâches + courses. A4, PDF.
 
 ## 日本語
 
@@ -64,6 +65,9 @@
 - [1日のスケジュール表 テンプレート](https://www.bingocardgo.com/ja/1nichi-schedule/): 1日のスケジュール表を無料で作成・印刷。縦型の時間割タイプと24時間の円グラフを選べます。社会人・在宅勤務・休日・受験生・夏休みの例つき。A4で印刷、PDF保存も。
 - [家計簿テンプレート](https://www.bingocardgo.com/ja/kakeibo/): 無料の家計簿テンプレート。収入・固定費・変動費・貯金の予算と実績を入力すると差額と残りを自動計算。A4で印刷、PDF保存も。
 - [振り返りシート テンプレート](https://www.bingocardgo.com/ja/furikaeri-sheet/): KPT・YWT・1週間・1か月・1年の振り返りシートを無料で作成・印刷。
+- [勉強計画表 テンプレート](https://www.bingocardgo.com/ja/benkyou-keikaku/): 定期テスト・受験・資格の1週間の勉強計画表。試験日までのカウントダウンと復習チェック表つき。
+- [献立表 テンプレート](https://www.bingocardgo.com/ja/kondate/): 1週間の朝・昼・夜の献立表と買い物リスト。A4で印刷、PDF保存も。
+- [習慣トラッカー](https://www.bingocardgo.com/ja/shuukan-tracker/): 1か月の習慣化チェックシート。できた日をタップでチェックし、達成日数を自動で数えます。
 - [計画表・テンプレート一覧](https://www.bingocardgo.com/ja/planner/): bingocardgoの無料の計画表・テンプレートを目的別にまとめた一覧。
 
 ## Optional

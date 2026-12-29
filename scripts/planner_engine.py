@@ -126,6 +126,14 @@ table.tb td.rl{background:#f7f9fc;font-weight:800;color:var(--k);font-size:12px}
 table.tb td.num{text-align:center;color:#8a94a0;font-size:11px;vertical-align:middle}
 table.tb td.sum{text-align:right;font-weight:800;padding:3px 6px;vertical-align:middle}
 .tbw{flex:1;display:flex;flex-direction:column}
+.gd{display:grid;flex:1;border-top:1px solid var(--g);border-left:1px solid var(--g)}
+.gd>div{border-right:1px solid var(--g);border-bottom:1px solid var(--g);min-width:0}
+.gd .gh{background:var(--l);color:var(--k);font-size:11.5px;font-weight:800;padding:4px 3px;text-align:center;line-height:1.2}
+.gd .gh.we{background:#fbf3ea}
+.gd .gl{background:#f7f9fc;font-weight:800;color:var(--k);font-size:12px;padding:4px 6px;line-height:1.3}
+.gd .gc{display:flex}.gd .gc .f{flex:1;font-size:12px}
+.bx .lines.cols2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(24px,1fr);column-gap:0}
+.bx .lines.cols2 .ln:nth-child(odd){border-right:1px solid #e6ebf1}
 .tbw table{flex:1}
 .st{display:flex;gap:1px;justify-content:center;padding-top:4px}
 .st i{font-style:normal;color:#cfd6de;cursor:pointer;font-size:15px;line-height:1}
@@ -166,7 +174,7 @@ tr.tot td{background:#f3f6fa;font-weight:800;vertical-align:middle}
 }
 @media (max-width:600px){
   .g2,.dl{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.sum4{grid-template-columns:1fr 1fr}.cols2{columns:1}
-  .tbx{overflow-x:auto}.tbx table.tb{min-width:560px}
+  .tbx{overflow-x:auto}.tbx table.tb,.tbx .gd{min-width:560px}
 }
 @media print{
   @page{margin:9mm}
@@ -181,8 +189,10 @@ tr.tot td{background:#f3f6fa;font-weight:800;vertical-align:middle}
   #printArea table.tb tr:first-child th{height:8mm}
   #printArea table.bud td{height:6.6mm}
   #printArea .tr table.tb tr:first-child th{height:9mm}
+  #printArea .tr table.tb td{height:var(--rh,10mm)}
   #printArea .sh-t{font-size:17pt}
-  #printArea .tbx{overflow:visible}#printArea .tbx table.tb{min-width:0}
+  #printArea .tbx{overflow:visible}#printArea .tbx table.tb,#printArea .tbx .gd{min-width:0}
+  #printArea .gd{grid-template-rows:auto!important;grid-auto-rows:1fr}#printArea .bx .lines.cols2{grid-auto-rows:1fr}
   #printArea .g2{grid-template-columns:1fr 1fr!important}#printArea .g3{grid-template-columns:repeat(3,1fr)!important}
   #printArea .dl{grid-template-columns:1.35fr 1fr!important}#printArea .sum4{grid-template-columns:repeat(4,1fr)!important}#printArea .cols2{columns:2!important}
 }
@@ -257,10 +267,10 @@ function extraBox(x,pre){if(x.type==="table"){const th=x.heads.map((h,j)=>`<th${
 R.grid=function(){const st=parse(S.o.start)||parse(defWeek());const days=[...Array(7)].map((_,i)=>addD(st,i));
   const rows=(S.o.rows!=null?S.o.rows:C.rows.join("\n")).split("\n").map(s=>s.trim()).filter(Boolean).slice(0,12);
   const meta=`${md(days[0])} – ${md(days[6])}`+(C.exam?countdown():"");
-  let th=`<th style="width:${C.lw||"14%"}">${C.corner||""}</th>`+days.map(d=>`<th class="${d.getDay()%6===0?"we":""}">${wd(d,"short")}<br><span style="font-weight:600">${md(d)}</span></th>`).join("");
-  let tr=rows.map((r,i)=>`<tr><td class="rl"><div style="padding:4px 6px">${esc(r)}</div></td>${days.map((_,j)=>`<td>${F("g"+i+"_"+j)}</td>`).join("")}</tr>`).join("");
+  let gd=`<div class="gh">${C.corner||""}</div>`+days.map(d=>`<div class="gh${d.getDay()%6===0?" we":""}">${wd(d,"short")}<br><span style="font-weight:600">${md(d)}</span></div>`).join("");
+  rows.forEach((r,i)=>{gd+=`<div class="gl">${esc(r)}</div>`+days.map((_,j)=>`<div class="gc">${F("g"+i+"_"+j)}</div>`).join("")});
   const ex=(C.extra||[]).map((x,i)=>extraBox(x,"x"+i)).join("");
-  return head(C.sheetTitle,meta)+(C.hf?hf(C.hf.map((l,i)=>[l,"h"+i])):"")+`<div class="tbw tbx" style="flex:${C.gridFlex||1.3}"><table class="tb">${"<tr>"+th+"</tr>"+tr}</table></div>`+
+  return head(C.sheetTitle,meta)+(C.hf?hf(C.hf.map((l,i)=>[l,"h"+i])):"")+`<div class="tbx" style="flex:${C.gridFlex||1.3};display:flex;flex-direction:column"><div class="gd" style="grid-template-columns:${C.lw||"14%"} repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(${rows.length},minmax(44px,1fr))">${gd}</div></div>`+
     (ex?`<div class="${(C.extra||[]).length>1?"g2 fill":"grow"}" style="flex:1">${ex}</div>`:"")};
 R.boxes=function(){const lay=C.layouts.find(l=>l.id===S.o.layout)||C.layouts[0];const p=lay.id+"_";
   const d=parse(S.o.date);const meta=d?(LANG==="ja"?d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日":DF({dateStyle:"long"}).format(d)):"";
@@ -300,7 +310,7 @@ R.tracker=function(){const [y,m]=(S.o.month||curMonth()).split("-").map(Number);
   let tr="";for(let h=0;h<nh;h++){const hk="hb"+h;if(S.f[hk]==null&&C.defHabits&&C.defHabits[h])S.f[hk]=C.defHabits[h];let c=0,cells="";
     for(let d=1;d<=nd;d++){const k=pre+h+"_"+d,on=!!S.c[k];if(on)c++;const we=new Date(y,m-1,d).getDay()%6===0;cells+=`<td class="d${on?" on":""}${we?" we":""}" data-c="${k}"></td>`}
     tr+=`<tr><td>${F(hk)}</td>${cells}<td class="cnt" data-cnt="${h}">${c}/${nd}</td></tr>`}
-  return head(C.sheetTitle,ym(y,m-1))+`<div class="tbw tbx tr" style="flex:2"><table class="tb">${"<tr>"+th+"</tr>"+tr}</table></div>`+
+  return head(C.sheetTitle,ym(y,m-1))+`<div class="tbw tbx tr" style="flex:none;--rh:${Math.min(14,170/nh).toFixed(1)}mm"><table class="tb">${"<tr>"+th+"</tr>"+tr}</table></div>`+
     `<div class="g2 fill" style="flex:1">${BX(L.goal,lines(pre+"goal",3,false))}${BX(L.review,lines(pre+"rev",3,false))}</div>`};
 /* ---------- options ---------- */
 function opt(id){return S.o[id]!=null?S.o[id]:(typeof C.def[id]==="function"?C.def[id]():C.def[id])}

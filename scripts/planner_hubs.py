@@ -98,7 +98,8 @@ HUBS = {
           "ou s'imprime vierge pour l'écrire à la main. Gratuit, sans inscription, et ce que tu écris reste uniquement dans ton navigateur."),
     groups=[
         ("Organiser ta semaine", [
-            ("/fr/semainier/", "Semainier", "Les 7 jours datés, tes 3 priorités et une liste à faire sur une page A4.", "NOUVEAU")]),
+            ("/fr/semainier/", "Semainier", "Les 7 jours datés, tes 3 priorités et une liste à faire sur une page A4.", "NOUVEAU"),
+            ("/fr/to-do-list/", "To do list", "Liste simple, par priorité, par jour ou tâches + courses, avec cases à cocher.", "NOUVEAU")]),
         ("Études et examens", [
             ("/fr/planning-de-revision/", "Planning de révision", "Créneaux sur 7 jours, compte à rebours jusqu'à l'examen et suivi des révisions.", "NOUVEAU")]),
         ("Argent", [
@@ -116,6 +117,7 @@ HUBS = {
 <ul>
 <li><b>« Mes semaines partent dans tous les sens. »</b> Imprime un <a href="/fr/semainier/">semainier</a> chaque dimanche. Note d'abord tes trois priorités, puis donne un jour à chacune.</li>
 <li><b>« J'ai des examens qui arrivent. »</b> Le <a href="/fr/planning-de-revision/">planning de révision</a> répartit les matières sur la semaine, affiche le compte à rebours jusqu'au jour J et t'aide à revoir chaque chapitre au bon moment.</li>
+<li><b>« J'ai mille petites choses à faire. »</b> Vide ta tête sur une <a href="/fr/to-do-list/">to do list</a>, puis trie avec le modèle par priorité : urgent, important, à déléguer, à abandonner.</li>
 <li><b>« Je n'arrive pas à mettre de côté. »</b> Le <a href="/fr/defi-52-semaines/">défi 52 semaines</a> transforme l'épargne en petit jeu : une case à cocher par semaine.</li>
 <li><b>« Je veux que cette année soit différente. »</b> Fais d'abord le point avec la <a href="/fr/roue-de-la-vie/">roue de la vie</a>, puis note tes objectifs sur ta <a href="/fr/">carte bingo 2027</a> ou ton <a href="/fr/vision-board/">vision board</a>.</li>
 </ul>
@@ -141,7 +143,7 @@ HUBS = {
 <section class="seo">
 <h2>Pour les fêtes</h2>
 <p>En plus des plannings, bingocardgo crée des cartes bingo pour les soirées : le <a href="/fr/bingo-nouvel-an/">bingo du Nouvel An</a> fait jusqu'à 30 cartes différentes pour que tout le monde ne gagne pas en même temps. D'autres outils existent aussi en anglais, comme le <a href="/monthly-budget-template/">monthly budget template</a> (budget mensuel) et le <a href="/reading-log/">reading log</a> (carnet de lecture).</p>
-<p>Bientôt, d'autres modèles rejoindront cette page, comme une to do list à imprimer. Ils fonctionneront de la même façon : tu remplis la feuille à l'écran ou à la main, tu l'imprimes, et tu la gardes sous les yeux.</p>
+<p>Pour les petites tâches du quotidien, la <a href="/fr/to-do-list/">to do list à imprimer</a> propose quatre modèles : liste simple, par priorité (matrice d'Eisenhower), par jour de la semaine, ou tâches + courses. Elle fonctionne comme les autres : tu la remplis à l'écran ou à la main, tu l'imprimes, et tu la gardes sous les yeux.</p>
 <p>Chaque outil est pensé pour être simple : une page, quelques options, et le reste c'est toi qui l'écris. Si tu as une idée de planning qui te manque, écris-nous à support@bingocardgo.com.</p>
 </section>
 ''',
@@ -159,7 +161,11 @@ HUBS = {
     groups=[
         ("1日・1週間の計画", [
             ("/ja/1nichi-schedule/", "1日のスケジュール表", "縦型の時間割タイプと24時間の円グラフ。社会人・受験生・夏休みの例つき。", "NEW"),
+            ("/ja/shuukan-tracker/", "習慣トラッカー", "1か月の習慣化チェックシート。達成日数を自動で数えます。", "NEW"),
             ("/ja/2027-calendar/", "2027年カレンダー", "A4横・1か月1ページ、祝日つき。PDFで12か月まとめて保存。", "")]),
+        ("勉強と暮らし", [
+            ("/ja/benkyou-keikaku/", "勉強計画表", "定期テスト・受験・資格の1週間の計画。試験日までのカウントダウンつき。", "NEW"),
+            ("/ja/kondate/", "献立表", "1週間の朝・昼・夜の献立と、チェックできる買い物リスト。", "NEW")]),
         ("お金", [
             ("/ja/kakeibo/", "家計簿テンプレート", "収入・固定費・変動費・貯金の予算と実績を自動計算。", "NEW"),
             ("/ja/fuutou-chokin/", "封筒貯金シート", "目的別の封筒ラベルと計画表、100封筒チャレンジの記録表。", ""),
@@ -178,6 +184,9 @@ HUBS = {
 <h2>目的別のおすすめ</h2>
 <ul>
 <li><b>毎日を整えたい</b>：<a href="/ja/1nichi-schedule/">1日のスケジュール表</a>で、起床から就寝までの流れを決めます。平日用と休日用を1枚ずつ作って印刷しておくと便利です。</li>
+<li><b>テストや資格の勉強を進めたい</b>：<a href="/ja/benkyou-keikaku/">勉強計画表</a>に1週間の勉強を割り振り、試験日までの日数を確認しながら進めます。</li>
+<li><b>習慣を身につけたい</b>：<a href="/ja/shuukan-tracker/">習慣トラッカー</a>で、できた日に●をつけていきます。1か月の記録が目に見えると続けやすくなります。</li>
+<li><b>毎日のごはんづくりを楽にしたい</b>：<a href="/ja/kondate/">献立表</a>で1週間分の献立と買い物リストをまとめて作ります。</li>
 <li><b>お金の流れをつかみたい</b>：<a href="/ja/kakeibo/">家計簿テンプレート</a>に月の予算を入れ、週に1回実績を記入します。旅行や車検など目的別に貯めるなら<a href="/ja/fuutou-chokin/">封筒貯金</a>も。</li>
 <li><b>仕事や勉強を見直したい</b>：<a href="/ja/furikaeri-sheet/">振り返りシート</a>のKPTやYWTで、うまくいったこと・次に試すことを整理します。</li>
 <li><b>1年の目標を立てたい</b>：大きな目標を<a href="/ja/mandala-chart/">マンダラチャート</a>で81マスに分解するか、<a href="/ja/">目標ビンゴ</a>で24個の目標を楽しく管理します。</li>
