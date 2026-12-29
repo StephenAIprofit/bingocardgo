@@ -207,7 +207,7 @@ SECTIONS["fr/vision-board"].append("""<h2>Exemples de phrases pour ton tableau</
 <li>« Lire un livre par mois »</li>
 <li>« Une pièce rangée pour de bon »</li>
 </ul>
-<p>Écris au présent ou avec une date : c'est plus facile à vérifier qu'un souhait vague comme « être en forme ». Pour la liste des actions, crée aussi ta <a href="/fr/">carte bingo objectifs 2027</a>.</p>""")
+<p>Écris au présent ou avec une date : c'est plus facile à vérifier qu'un souhait vague comme « être en forme ». Pour la liste des actions, crée aussi ta <a href="/fr/">carte bingo 2027</a>.</p>""")
 SECTIONS["word-of-the-year-generator"].append("""<h2>A word of the year for children</h2>
 <p>Children enjoy choosing a word too. Keep it to short, concrete words they already use: "kind", "try", "brave", "share", "finish". Ask them what the word would look like at school or at home, and write one example next to it ("try: put my hand up once a day"). Draw or print the word and stick it on their bedroom door. At the end of each month, ask for one story about a time they used it.</p>""")
 SECTIONS["blank-bingo-card-template"].append("""<h2>Ideas for what to write in the squares</h2>

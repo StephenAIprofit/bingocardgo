@@ -135,7 +135,7 @@ R = [
  ('<p>The Family set is about countdowns, snacks, games and resolutions, so kids can play too. The Party set has more grown-up moments for a night out with friends, but it stays friendly.</p>',
   '<p>Les cases Famille parlent de compte à rebours, de grignotage, de jeux et de bonnes résolutions : les enfants peuvent jouer aussi. Les cases Soirée visent les moments d\'un réveillon entre amis, tout en restant bon enfant.</p>'),
  ('<p>Planning your own year next? Make a <a href="/">2027 goal bingo card</a> or a <a href="/vision-board-maker/">vision board</a>.</p>',
-  '<p>Et pour ta propre année ? Crée ta <a href="/fr/">carte bingo objectifs 2027</a> ou ton <a href="/fr/vision-board/">vision board</a>.</p>'),
+  '<p>Et pour ta propre année ? Crée ta <a href="/fr/">carte bingo 2027</a> ou ton <a href="/fr/vision-board/">vision board</a>.</p>'),
  ('<h3>Is every card different?</h3>', '<h3>Toutes les cartes sont-elles différentes ?</h3>'),
  ('<p>Yes. Each card uses a different mix and order of prompts, so guests won\'t all get bingo at the same moment.</p>',
   '<p>Oui. Chaque carte mélange les cases autrement, donc les invités ne font pas tous bingo au même moment.</p>'),
