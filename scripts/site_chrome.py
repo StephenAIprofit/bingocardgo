@@ -15,7 +15,7 @@ NAV = {
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav
 MORE = {
-    "en": ("More", [("/couples-bingo/", "Couples bingo"), ("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year"), ("/wellness-wheel/", "Wellness wheel")]),
+    "en": ("More", [("/st-patricks-day-bingo/", "St. Patrick's bingo"), ("/easter-bingo/", "Easter bingo"), ("/couples-bingo/", "Couples bingo"), ("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year"), ("/wellness-wheel/", "Wellness wheel")]),
     "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
 }
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -318,7 +318,7 @@ def page_path(root, f):
 # Wide screens: every tool link in a second header row (EN grouped by type, JA in one line)
 WIDE = {
     "en": (1100, "All tools", [
-        [("Bingo", [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine's"), ("/couples-bingo/", "Couples"),
+        [("Bingo", [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine's"), ("/st-patricks-day-bingo/", "St. Patrick's"), ("/easter-bingo/", "Easter"), ("/couples-bingo/", "Couples"),
                     ("/reading-bingo-2027/", "Reading"), ("/blank-bingo-card-template/", "Blank card")]),
          ("Ideas", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list")])],
         [("Plan", [("/vision-board-maker/", "Vision board"), ("/wheel-of-life/", "Wheel of life"), ("/wellness-wheel/", "Wellness wheel"),
