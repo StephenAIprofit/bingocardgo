@@ -15,8 +15,9 @@ NAV = {
 }
 # Extra tools, shown in a "More" dropdown at the end of the nav
 MORE = {
-    "en": ("More", [("/st-patricks-day-bingo/", "St. Patrick's bingo"), ("/easter-bingo/", "Easter bingo"), ("/couples-bingo/", "Couples bingo"), ("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year"), ("/wellness-wheel/", "Wellness wheel")]),
-    "ja": ("その他", [("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
+    "en": ("More", [("/st-patricks-day-bingo/", "St. Patrick's bingo"), ("/easter-bingo/", "Easter bingo"), ("/couples-bingo/", "Couples bingo"), ("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list"), ("/blank-bingo-card-template/", "Blank bingo card"), ("/reading-bingo-2027/", "Reading bingo"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year"), ("/wellness-wheel/", "Wellness wheel"), ("/weekly-planner/", "Weekly planner")]),
+    "ja": ("その他", [("/ja/1nichi-schedule/", "1日のスケジュール表"), ("/ja/kotoshi-no-houfu/", "今年の抱負 例文"), ("/ja/yaritaikoto-list/", "やりたいことリスト100"), ("/ja/2027-calendar/", "2027年カレンダー"), ("/ja/otoshidama/", "お年玉の相場")]),
+    "fr": ("Plus", [("/fr/semainier/", "Semainier"), ("/fr/planning-de-revision/", "Planning de révision")]),
 }
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 BP = {"en": 1000, "fr": 900, "ja": 1000}
@@ -315,6 +316,7 @@ def page_path(root, f):
     return "/" + d
 
 
+PLAN_JA = ("/ja/1nichi-schedule/",)
 # Wide screens: every tool link in a second header row (EN grouped by type, JA in one line)
 WIDE = {
     "en": (1100, "All tools", [
@@ -322,11 +324,12 @@ WIDE = {
                     ("/reading-bingo-2027/", "Reading"), ("/blank-bingo-card-template/", "Blank card")]),
          ("Ideas", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list")])],
         [("Plan", [("/vision-board-maker/", "Vision board"), ("/wheel-of-life/", "Wheel of life"), ("/wellness-wheel/", "Wellness wheel"),
-                   ("/habit-tracker/", "Habit tracker"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year")]),
+                   ("/habit-tracker/", "Habit tracker"), ("/weekly-planner/", "Weekly planner"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year")]),
          ("Money", [("/savings-challenge/", "Savings challenge")])],
     ]),
     "ja": (1001, "すべてのツール", [
-        [("", NAV["ja"] + MORE["ja"][1])],
+        [("", NAV["ja"] + [x for x in MORE["ja"][1] if x[0] not in PLAN_JA])],
+        [("計画表", [x for x in MORE["ja"][1] if x[0] in PLAN_JA])],
     ]),
 }
 WIDE_CSS = ('nav.wide{display:none}'
