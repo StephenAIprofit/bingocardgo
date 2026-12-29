@@ -106,7 +106,7 @@ def blank_page():
             "Print 1, 2 or 4 cards per page on Letter or A4, or download a PNG.")
     h1 = "Blank Bingo Card Template (Free Printable)"
     lead = ("Pick a size and a color, then print empty bingo cards to fill in by hand: for a classroom, a baby shower, a party or your own goals. "
-            'Want the squares filled for you? Use the <a href="/">bingo card generator</a> with 2027 goal ideas, or try <a href="/reading-bingo-2027/">reading bingo</a>.')
+            'Looking for a 2027 bingo template with your goals filled in? Use the <a href="/">2027 goal bingo generator</a>, or try <a href="/reading-bingo-2027/">reading bingo</a>.')
     qs = [("How do I print a blank bingo card?", "Choose the size, color and how many cards per page, then press Print. Each layout fits on one page of US Letter or A4."),
           ("Which size should I use?", "5×5 is the classic card with 24 squares and a free space in the middle. 4×4 (16 squares) and 3×3 (9 squares) are quicker to fill and good for kids or short games."),
           ("Can I fill in the squares on screen?", "This page prints empty cards for writing by hand. To type words or goals into the squares, use the bingo card generator on the home page, which also prints and saves as an image."),
