@@ -21,3 +21,10 @@ if __name__ == "__main__":
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(p))
         print("built", p["path"])
+    import planner_hubs
+    for lang in ("en", "fr", "ja"):
+        path = planner_hubs.HUBS[lang]["path"]
+        d = os.path.join(root, path.strip("/"))
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(planner_hubs.hub_page(lang))
+        print("built", path)
