@@ -6,7 +6,7 @@ Run this last, after any other build script:
 
 It is safe to run again: it replaces the nav and the menu each time.
 """
-import os, re, sys
+import json, os, re, sys
 
 NAV = {
     "en": [("/", "Home"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine bingo"), ("/savings-challenge/", "Savings"), ("/wheel-of-life/", "Wheel of life"), ("/habit-tracker/", "Habit tracker"), ("/vision-board-maker/", "Vision board")],
@@ -447,13 +447,14 @@ def apply(html, path):
               f'<div class="fm"><a href="{au}">{al}</a><i></i><a href="{pu}">{pl}</a><i></i><a href="{tu}">{tl}</a><i></i><a href="{ru}">{rl}</a><i></i><a href="mailto:support@bingocardgo.com">support@bingocardgo.com</a></div>'
               f'<p class="fc">© 2027 bingocardgo.com · {tag}</p></div></footer>')
     html = re.sub(r"<footer[^>]*>.*?</footer>", footer, html, count=1, flags=re.S)
-    html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS, 1)
+    html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS + VIDEO_CSS, 1)
     html = re.sub(r'<section class="pk2?".*?</section>\n?', "", html, flags=re.S)
     b = pack_banner(path)
     if b:
         i = html.find('<section class="seo"')
         assert i > 0, path
         html = html[:i] + b + html[i:]
+    html = video_block(html, path)
     html = html.replace("</body>", JS + "\n</body>", 1)
     html = after_save(html, path)
     html = pack_facts(html, path)
@@ -461,6 +462,51 @@ def apply(html, path):
     html = og_default(html, lang)
     html = consent(html, lang)
     return html, True
+
+
+# ---------------------------------------------------------------- home video (YouTube, loads only on click)
+VID = "nfnmkhb2dtg"
+VIDEO = {
+    "/": ("en", "Watch it in 49 seconds", "Three goals typed in, a full card out, then three in a row.", "Play the video", ""),
+    "/fr/": ("fr", "La vidéo en 49 secondes", "Trois objectifs, une carte complète, puis trois cases alignées. Voix en anglais, sous-titres en français.", "Lire la vidéo", "fr"),
+    "/ja/": ("ja", "49秒の使い方動画", "目標を3つ入れてカードを作り、1列そろえるまで。英語の音声に日本語字幕がつきます。", "動画を再生", "ja"),
+}
+VIDEO_CSS = ('.vd{max-width:760px;margin:26px auto;padding:18px;background:#fff;border:1.5px solid #d6dde6;border-radius:16px}'
+             '.vd h2{margin:0 0 4px;font-size:22px;color:#1f3a5f}.vd p{margin:0 0 14px;color:#5b6672;font-size:15px}'
+             '.vd-f{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#1f3a5f;cursor:pointer}'
+             '.vd-f img{display:block;width:100%;height:100%;object-fit:cover}'
+             '.vd-f i{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#e8b04a;box-shadow:0 6px 20px rgba(0,0,0,.3)}'
+             '.vd-f i:after{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #1f3a5f}'
+             '.vd-f:hover i,.vd-f:focus-visible i{background:#f2c565}.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}'
+             '@media (max-width:600px){.vd{padding:14px}.vd-f i{width:64px;height:64px;margin:-32px 0 0 -32px}.vd-f i:after{left:25px;top:18px;border-width:14px 0 14px 22px}}')
+
+
+def video_block(html, path):
+    html = re.sub(r'<section class="vd".*?</section>\n?', "", html, flags=re.S)
+    html = re.sub(r'<script type="application/ld\+json" id="vd-ld">.*?</script>\n?', "", html, flags=re.S)
+    if path not in VIDEO:
+        return html
+    lang, h, sub, play, cc = VIDEO[path]
+    src = f"https://www.youtube-nocookie.com/embed/{VID}?autoplay=1&rel=0&playsinline=1"
+    if cc:
+        src += f"&cc_load_policy=1&cc_lang_pref={cc}&hl={cc}"
+    img = f"/img/video/home-{lang}.jpg"
+    sec = (f'<section class="vd" id="video" aria-label="{h}"><h2>{h}</h2><p>{sub}</p>'
+           f'<button class="vd-f" type="button" data-src="{src}" aria-label="{play}"><img src="{img}" width="1280" height="720" alt="" loading="lazy"><i></i></button>'
+           '<script>document.currentScript.previousElementSibling.addEventListener("click",function(){var f=document.createElement("iframe");'
+           'f.src=this.getAttribute("data-src");f.title=this.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;'
+           'this.replaceWith(f)})</script></section>\n')
+    i = html.find('<section class="seo"')
+    assert i > 0, path
+    html = html[:i] + sec + html[i:]
+    ld = {"@context": "https://schema.org", "@type": "VideoObject",
+          "name": "Turn Your 2027 Goals Into a Bingo Card in 49 Seconds",
+          "description": "Type three goals, get a full 2027 bingo card, then get three in a row. Made with bingocardgo.com.",
+          "thumbnailUrl": [f"https://www.bingocardgo.com{img}", f"https://i.ytimg.com/vi/{VID}/hqdefault.jpg"],
+          "uploadDate": "2026-12-29", "duration": "PT49S", "inLanguage": "en",
+          "embedUrl": f"https://www.youtube.com/embed/{VID}", "url": f"https://www.youtube.com/watch?v={VID}"}
+    html = html.replace("</head>", '<script type="application/ld+json" id="vd-ld">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>", 1)
+    return html
 
 
 # ---------------------------------------------------------------- cookie consent (EEA, UK, Switzerland)
