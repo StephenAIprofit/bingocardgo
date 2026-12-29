@@ -315,6 +315,42 @@ def page_path(root, f):
     return "/" + d
 
 
+# Wide screens: every tool link in a second header row (EN grouped by type, JA in one line)
+WIDE = {
+    "en": (1100, "All tools", [
+        [("Bingo", [("/", "Goal bingo"), ("/new-years-eve-bingo/", "NYE bingo"), ("/valentines-bingo/", "Valentine's"), ("/couples-bingo/", "Couples"),
+                    ("/reading-bingo-2027/", "Reading"), ("/blank-bingo-card-template/", "Blank card")]),
+         ("Ideas", [("/new-years-resolution-ideas/", "Resolution ideas"), ("/bucket-list-ideas/", "Bucket list")])],
+        [("Plan", [("/vision-board-maker/", "Vision board"), ("/wheel-of-life/", "Wheel of life"), ("/wellness-wheel/", "Wellness wheel"),
+                   ("/habit-tracker/", "Habit tracker"), ("/2027-calendar-printable/", "2027 calendar"), ("/word-of-the-year-generator/", "Word of the year")]),
+         ("Money", [("/savings-challenge/", "Savings challenge")])],
+    ]),
+    "ja": (1001, "すべてのツール", [
+        [("", NAV["ja"] + MORE["ja"][1])],
+    ]),
+}
+WIDE_CSS = ('nav.wide{display:none}'
+            '@media (min-width:{W}px){{header .top nav{{display:none!important}}header .mbtn{{display:none!important}}'
+            'nav.wide{{display:flex;flex-direction:column;gap:2px;padding-bottom:9px;margin-top:-4px}}nav.wide .wl{{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px;row-gap:2px}}'
+            'nav.wide .wg{{display:inline-flex;align-items:center;flex-wrap:wrap;column-gap:14px}}'
+            'nav.wide b{{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a07a24;margin-right:-4px}}'
+            'nav.wide a{{color:var(--muted,#5b6672);text-decoration:none;font-size:14px;font-weight:700;line-height:28px;white-space:nowrap}}nav.wide a:hover{{color:#1f3a5f}}'
+            'nav.wide a.on{{color:#1f3a5f;box-shadow:inset 0 -2px 0 #c9a24b}}nav.wide .wg+.wg{{padding-left:22px;border-left:1px solid #e3e8ee}}}}')
+
+
+def wide_nav(lang, path):
+    if lang not in WIDE:
+        return "", ""
+    w, label, lines = WIDE[lang]
+    out = ""
+    for line in lines:
+        out += '<div class="wl">' + "".join(
+            '<span class="wg">' + (f"<b>{g}</b>" if g else "") + "".join(
+                (f'<a class="on" href="{h}">' if h == path else f'<a href="{h}">') + f"{t}</a>" for h, t in links) + "</span>"
+            for g, links in line) + "</div>"
+    return f'<nav class="wrap wide" aria-label="{label}">{out}</nav>', WIDE_CSS.replace("{W}", str(w)).replace("{{", "{").replace("}}", "}")
+
+
 def lang_of(path):
     if path.startswith("/fr/"):
         return "fr"
@@ -344,6 +380,11 @@ def apply(html, path):
     html = re.sub(r'<button class="mbtn".*?</button>', "", html, flags=re.S)
     html = re.sub(r'<script id="mm-js">.*?</script>\n?', "", html, flags=re.S)
     html = html.replace("</head>", CSS.replace("BP", str(BP[lang])) + "\n</head>", 1)
+    html = re.sub(r'<nav class="wrap wide".*?</nav>', "", html, flags=re.S)
+    wn, wcss = wide_nav(lang, path)
+    if wn:
+        html = html.replace("</header>", wn + "</header>", 1)
+        html = html.replace('<style id="mm-css">', '<style id="mm-css">' + wcss, 1)
     btn = BTN.format(label=MENU_LABEL[lang])
     # the button goes at the right end of the header bar
     m = re.search(r'(<div class="langs">.*?</div>)', html, flags=re.S)
