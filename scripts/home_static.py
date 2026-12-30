@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 IDEA_TEXT = {
     "en": ("Bingo card ideas for 2027",
-           "Use these as squares on your card, or as a starting point for your own. Each category below is also in the “Fill empty squares” menu above. Prefer to write by hand? Print a <a href=\"/blank-bingo-card-template/\">blank bingo card template</a>. Reading more in 2027? Try <a href=\"/reading-bingo-2027/\">reading bingo</a>."),
+           "Use these as squares on your card, or as a starting point for your own. Each category below is also in the “Fill empty squares” menu above. Prefer to write by hand? Print a <a href=\"/blank-bingo-card-template/\">blank bingo card template</a>. Reading more in 2027? Try <a href=\"/reading-bingo-2027/\">reading bingo</a>. Want more to choose from? my365plan has <a href=\"https://my365plan.com/blog-2027-goals-bingo\" target=\"_blank\" rel=\"noopener\">81 goal bingo ideas sorted by life area</a>."),
     "ja": ("2027年ビンゴカードの目標アイデア",
            "マスに入れる目標の例です。そのまま使っても、自分向けに書き換えてもかまいません。上の「空いたマスを埋める例」のメニューでも同じジャンルを選べます。"),
     "fr": ("Idées pour ton bingo objectifs 2027",
