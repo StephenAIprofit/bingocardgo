@@ -571,6 +571,24 @@ def consent(html, lang):
 
 
 # ---------------------------------------------------------------- pack facts (top of page, Product schema, llms.txt)
+# Packs are PDF downloads: no shipping cost, delivered at once, no returns (see /refund-policy/).
+SHIP_COUNTRIES = {"USD": ["US", "GB", "CA", "AU"], "EUR": ["FR", "BE", "CH", "CA"], "JPY": ["JP"]}
+
+
+def return_policy(cur):
+    return {"@type": "MerchantReturnPolicy", "applicableCountry": SHIP_COUNTRIES[cur],
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://www.bingocardgo.com/refund-policy/"}
+
+
+def shipping(cur):
+    return {"@type": "OfferShippingDetails",
+            "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": cur},
+            "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": c} for c in SHIP_COUNTRIES[cur]],
+            "deliveryTime": {"@type": "ShippingDeliveryTime",
+                             "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                             "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}
+
 # key -> (lang, source key in PACKS or CARDS, ISO currency, amount, pages, formats, what is inside, sold on)
 FACTS = {
     "en-bingo": ("en", "/", "USD", "4.90", 28, "PDF, US Letter + A4",
@@ -670,9 +688,10 @@ def pack_facts(html, path):
         html = re.sub(r'(<nav class="rel".*?</nav>\n?)', lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + line, html, count=1, flags=re.S)
     else:
         html = re.sub(r'(<p class="lead"[^>]*>.*?</p>\n?)', lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + line, html, count=1, flags=re.S)
-    ld = [{"@type": "Product", "name": x["name"], "description": f'{x["n"]} pages, {x["f"]}: {x["inside"]}.',
+    ld = [{"@type": "Product", "name": x["name"], "description": (f'{x["n"]}ページ・{x["f"]}：{x["inside"]}。' if x["cur"] == "JPY" else f'{x["n"]} pages, {x["f"]} : {x["inside"]}.' if x["cur"] == "EUR" else f'{x["n"]} pages, {x["f"]}: {x["inside"]}.'),
            "image": f"https://www.bingocardgo.com/img/packs/{x['slug']}.jpg", "brand": {"@type": "Brand", "name": "bingocardgo"},
-           "offers": {"@type": "Offer", "price": x["amt"], "priceCurrency": x["cur"], "availability": "https://schema.org/InStock", "url": x["url"]}} for x in F]
+           "offers": {"@type": "Offer", "price": x["amt"], "priceCurrency": x["cur"], "availability": "https://schema.org/InStock", "url": x["url"],
+                      "hasMerchantReturnPolicy": return_policy(x["cur"]), "shippingDetails": shipping(x["cur"])}} for x in F]
     import json
     js = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)
     return html.replace("</head>", f'<script type="application/ld+json" id="pk-ld">{js}</script>\n</head>', 1)
