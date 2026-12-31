@@ -46,7 +46,7 @@ UIFONT = {"en": '"Nunito",system-ui,sans-serif', "fr": '"Nunito",system-ui,sans-
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
 ABOUT = {
-"en": ("About bingocardgo", "Why bingocardgo exists: free, simple tools to set your goals for the year and check in on them, made by Stephen.", f'''
+"en": ("About bingocardgo – Free 2027 Goal Bingo & Planner Tools", "Why bingocardgo exists: free, simple tools to set your goals for the year and check in on them, made by Stephen.", f'''
 <h1>About bingocardgo</h1>
 <p class="q">How many of the goals you set in January did you actually reach?</p>
 <p>Every January we start with big plans. By spring most of them have faded, and in December we look back and say what we said last year: where did the time go? Plans change, work gets busy, life happens. Big plans, forgetting, regret, and then the same again next year.</p>
@@ -65,7 +65,7 @@ ABOUT = {
 <p>Questions or ideas? Write to me at {MAIL}.</p>
 <p class="nextp">Other project by Stephen: <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, free kana charts and games for learning Japanese.</p>
 '''),
-"fr": ("À propos de bingocardgo", "Pourquoi bingocardgo existe : des outils simples et gratuits pour fixer ses objectifs de l'année et les suivre, créés par Stephen.", f'''
+"fr": ("À propos de bingocardgo – outils gratuits pour tes objectifs 2027", "Pourquoi bingocardgo existe : des outils simples et gratuits pour fixer ses objectifs de l'année et les suivre, créés par Stephen.", f'''
 <h1>À propos de bingocardgo</h1>
 <p class="q">Combien des objectifs fixés en janvier as-tu vraiment atteints ?</p>
 <p>Chaque mois de janvier, on commence avec de grands projets. Au printemps, la plupart se sont effacés, et en décembre on se dit la même chose que l'année précédente : où est passé le temps ? Les plans changent, le travail prend toute la place, la vie suit son cours. Grands projets, oubli, regrets, puis on recommence l'année suivante.</p>
@@ -84,7 +84,7 @@ ABOUT = {
 <p>Une question, une idée ? Écris-moi à {MAIL}.</p>
 <p class="nextp">Autre projet de Stephen : <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, des tableaux de kana et des jeux gratuits pour apprendre le japonais.</p>
 '''),
-"ja": ("このサイトについて｜bingocardgo", "bingocardgoは、1年の目標を立てて見直すための無料ツールを集めたサイトです。運営：Stephen", f'''
+"ja": ("このサイトについて｜目標ビンゴ・計画表の無料ツール bingocardgo", "bingocardgoは、1年の目標を立てて見直すための無料ツールを集めたサイトです。運営：Stephen", f'''
 <h1>このサイトについて</h1>
 <p class="q">年初に立てた目標、いくつ達成できましたか？</p>
 <p>1月には大きな目標を立てるのに、春にはほとんど忘れていて、12月になると「1年って早いな」と去年と同じことをつぶやく。計画どおりにいかない、仕事が忙しい、理由はいろいろあります。意気込み、忘れる、後悔する。そしてまた次の年も同じことを繰り返してしまいます。</p>
@@ -105,7 +105,7 @@ ABOUT = {
 }
 
 PRIVACY = {
-"en": ("Privacy Policy | bingocardgo", "How bingocardgo handles your data: what stays in your browser, which analytics we use, and how to contact us.", f'''
+"en": ("Privacy Policy | bingocardgo – How We Handle Your Data", "How bingocardgo handles your data: what stays in your browser, which analytics we use, and how to contact us.", f'''
 <h1>Privacy Policy</h1>
 <p class="upd">{UPDATED["en"]}</p>
 <p>bingocardgo.com ("the site") is run by Stephen. This page explains what data the site handles and why. If you have any question, write to {MAIL}.</p>
@@ -143,7 +143,7 @@ PRIVACY = {
 <h2>8. Contact</h2>
 <p>Stephen, bingocardgo.com — {MAIL}</p>
 '''),
-"fr": ("Politique de confidentialité | bingocardgo", "Comment bingocardgo traite tes données : ce qui reste dans ton navigateur, les outils de mesure d'audience utilisés et comment nous contacter.", f'''
+"fr": ("Politique de confidentialité | bingocardgo – tes données", "Comment bingocardgo traite tes données : ce qui reste dans ton navigateur, les outils de mesure d'audience utilisés et comment nous contacter.", f'''
 <h1>Politique de confidentialité</h1>
 <p class="upd">{UPDATED["fr"]}</p>
 <p>bingocardgo.com (« le site ») est édité par Stephen. Cette page explique quelles données le site traite et pourquoi. Pour toute question, écris à {MAIL}.</p>
@@ -181,7 +181,7 @@ PRIVACY = {
 <h2>8. Contact</h2>
 <p>Stephen, bingocardgo.com — {MAIL}</p>
 '''),
-"ja": ("プライバシーポリシー｜bingocardgo", "bingocardgoでのデータの取り扱いについて。入力内容はブラウザ内に保存され、アクセス解析ツールを利用しています。", f'''
+"ja": ("プライバシーポリシー｜データの取り扱い・アクセス解析について｜bingocardgo", "bingocardgoでのデータの取り扱いについて。入力内容はブラウザ内に保存され、アクセス解析ツールを利用しています。", f'''
 <h1>プライバシーポリシー</h1>
 <p class="upd">{UPDATED["ja"]}</p>
 <p>bingocardgo.com（以下「当サイト」）はStephenが運営しています。このページでは、当サイトが扱うデータとその目的を説明します。ご質問は {MAIL} までお送りください。</p>
@@ -222,7 +222,7 @@ PRIVACY = {
 }
 
 TERMS = {
-"en": ("Terms of Service | bingocardgo", "Terms for using bingocardgo.com and buying our printable products: what you get, personal-use licence, payments and contact.", f'''
+"en": ("Terms of Service | bingocardgo – Free Tools & Printable PDFs", "Terms for using bingocardgo.com and buying our printable products: what you get, personal-use licence, payments and contact.", f'''
 <h1>Terms of Service</h1>
 <p class="upd">{UPDATED["en"]}</p>
 <p>These terms apply to bingocardgo.com ("the site"), run by Stephen, and to the printable products sold through it. By using the site or buying a product, you agree to them. Questions: {MAIL}.</p>
@@ -245,7 +245,7 @@ TERMS = {
 <h2>8. Contact</h2>
 <p>Stephen, bingocardgo.com — {MAIL}</p>
 '''),
-"fr": ("Conditions générales | bingocardgo", "Conditions d'utilisation de bingocardgo.com et d'achat de nos fichiers à imprimer : contenu, licence d'usage personnel, paiement et contact.", f'''
+"fr": ("Conditions générales | bingocardgo – outils et PDF à imprimer", "Conditions d'utilisation de bingocardgo.com et d'achat de nos fichiers à imprimer : contenu, licence d'usage personnel, paiement et contact.", f'''
 <h1>Conditions générales</h1>
 <p class="upd">{UPDATED["fr"]}</p>
 <p>Ces conditions s'appliquent au site bingocardgo.com (« le site »), édité par Stephen, et aux fichiers à imprimer vendus sur le site. En utilisant le site ou en achetant un produit, tu les acceptes. Questions : {MAIL}.</p>
@@ -268,7 +268,7 @@ TERMS = {
 <h2>8. Contact</h2>
 <p>Stephen, bingocardgo.com — {MAIL}</p>
 '''),
-"ja": ("利用規約｜bingocardgo", "bingocardgo.com の利用規約。無料ツールの利用条件、印刷用データの販売、ライセンス、お問い合わせ先について。", f'''
+"ja": ("利用規約｜無料ツールと印刷用データの利用条件｜bingocardgo", "bingocardgo.com の利用規約。無料ツールの利用条件、印刷用データの販売、ライセンス、お問い合わせ先について。", f'''
 <h1>利用規約</h1>
 <p class="upd">{UPDATED["ja"]}</p>
 <p>この規約は、Stephenが運営する bingocardgo.com（以下「当サイト」）と、当サイトで紹介・販売する印刷用データに適用されます。当サイトの利用または商品の購入により、本規約に同意したものとみなします。ご質問は {MAIL} までお送りください。</p>
@@ -293,7 +293,7 @@ TERMS = {
 }
 
 REFUND = {
-"en": ("Refund Policy | bingocardgo", "All sales of our printable PDF products are final. If a file is damaged or will not download, we send you a working copy.", f'''
+"en": ("Refund Policy | bingocardgo – Printable PDF Purchases", "All sales of our printable PDF products are final. If a file is damaged or will not download, we send you a working copy.", f'''
 <h1>Refund Policy</h1>
 <p class="upd">{UPDATED["en"]}</p>
 <h2>All sales are final</h2>
@@ -306,7 +306,7 @@ REFUND = {
 <h2>Contact</h2>
 <p>{MAIL}</p>
 '''),
-"fr": ("Politique de remboursement | bingocardgo", "Les ventes de nos fichiers PDF à imprimer sont définitives. Si un fichier est endommagé ou ne se télécharge pas, nous t'envoyons une copie qui fonctionne.", f'''
+"fr": ("Politique de remboursement | bingocardgo – fichiers PDF", "Les ventes de nos fichiers PDF à imprimer sont définitives. Si un fichier est endommagé ou ne se télécharge pas, nous t'envoyons une copie qui fonctionne.", f'''
 <h1>Politique de remboursement</h1>
 <p class="upd">{UPDATED["fr"]}</p>
 <h2>Toutes les ventes sont définitives</h2>
@@ -319,7 +319,7 @@ REFUND = {
 <h2>Contact</h2>
 <p>{MAIL}</p>
 '''),
-"ja": ("返金ポリシー｜bingocardgo", "印刷用PDFデータは購入後の返金をお受けしていません。データが開けない場合などは、正常なデータをお送りします。", f'''
+"ja": ("返金ポリシー｜印刷用PDFデータの購入について｜bingocardgo", "印刷用PDFデータは購入後の返金をお受けしていません。データが開けない場合などは、正常なデータをお送りします。", f'''
 <h1>返金ポリシー</h1>
 <p class="upd">{UPDATED["ja"]}</p>
 <h2>購入後の返金はお受けしていません</h2>
