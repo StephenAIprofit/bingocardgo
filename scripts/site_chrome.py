@@ -22,9 +22,9 @@ MORE = {
 CARET = '<svg class="cr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 BP = {"en": 1000, "fr": 900, "ja": 1000}
 FOOT = {
-    "en": ("/about/", "About", "/privacy/", "Privacy", "Free goal-setting tools for 2027", "/terms/", "Terms", "/refund-policy/", "Refunds"),
-    "fr": ("/fr/about/", "À propos", "/fr/privacy/", "Confidentialité", "Outils gratuits pour tes objectifs 2027", "/fr/terms/", "Conditions", "/fr/refund-policy/", "Remboursement"),
-    "ja": ("/ja/about/", "このサイトについて", "/ja/privacy/", "プライバシーポリシー", "2027年の目標づくりに使える無料ツール", "/ja/terms/", "利用規約", "/ja/refund-policy/", "返金ポリシー"),
+    "en": ("/about/", "About", "/privacy/", "Privacy", "<b>Pledge. Plan. Play.</b> Your 2027 goals on a bingo card, free to make, print and cross off all year.", "/terms/", "Terms", "/refund-policy/", "Refunds"),
+    "fr": ("/fr/about/", "À propos", "/fr/privacy/", "Confidentialité", "<b>S'engager. Planifier. Jouer.</b> Tes objectifs 2027 sur une carte bingo, gratuite à créer, imprimer et cocher toute l'année.", "/fr/terms/", "Conditions", "/fr/refund-policy/", "Remboursement"),
+    "ja": ("/ja/about/", "このサイトについて", "/ja/privacy/", "プライバシーポリシー", "<b>決める。計画する。楽しむ。</b>2027年の目標をビンゴカードに。無料で作って印刷、1年かけてマスを埋めよう。", "/ja/terms/", "利用規約", "/ja/refund-policy/", "返金ポリシー"),
 }
 FOOT_CSS = ('footer.sf{border-top:1px solid #d6dde6;background:#fff;margin-top:36px;padding:26px 0 34px;text-align:center;color:#5b6672;font-size:13px;line-height:1.5}'
             '.sf .fw{max-width:1080px;margin:0 auto;padding:0 18px}'
@@ -33,7 +33,8 @@ FOOT_CSS = ('footer.sf{border-top:1px solid #d6dde6;background:#fff;margin-top:3
             '.sf .fl a{color:#1f3a5f;font-weight:700;font-size:14px}'
             '.sf .fm{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0 0 8px;padding:0 12px}'
             '.sf .fm a{color:#5b6672;font-weight:600}.sf .fm i{width:3px;height:3px;border-radius:50%;background:#9aa4ae}'
-            '.sf .fc{margin:0;color:#8a94a0;font-size:12px}'
+            '.sf .fc{margin:0;color:#8a94a0;font-size:12px}.sf .fc b{color:#1f3a5f}'
+            '.slg+h1{margin-top:2px}.slg{margin:22px 0 0;font-weight:800;font-size:15px;letter-spacing:.04em;color:#c98a12}'
             '@media (max-width:600px){.sf .fl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;max-width:340px;margin:0 auto 18px}}')
 # Printable pack banner, shown right under the tool on these pages only
 PACKS = {
@@ -455,6 +456,7 @@ def apply(html, path):
         assert i > 0, path
         html = html[:i] + b + html[i:]
     html = video_block(html, path)
+    html = slogan(html, path)
     html = html.replace("</body>", JS + "\n</body>", 1)
     html = after_save(html, path)
     html = pack_facts(html, path)
@@ -479,6 +481,16 @@ VIDEO_CSS = ('.vd{max-width:760px;margin:26px auto;padding:18px;background:#fff;
              '.vd-f i:after{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #1f3a5f}'
              '.vd-f:hover i,.vd-f:focus-visible i{background:#f2c565}.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}'
              '@media (max-width:600px){.vd{padding:14px}.vd-f i{width:64px;height:64px;margin:-32px 0 0 -32px}.vd-f i:after{left:25px;top:18px;border-width:14px 0 14px 22px}}')
+
+
+SLOGAN = {"/": "Pledge. Plan. Play.", "/fr/": "S'engager. Planifier. Jouer.", "/ja/": "決める。計画する。楽しむ。"}
+
+
+def slogan(html, path):
+    html = re.sub(r'<p class="slg">[^<]*</p>\n?', "", html)
+    if path in SLOGAN:
+        html = html.replace("<h1>", f'<p class="slg">{SLOGAN[path]}</p>\n<h1>', 1)
+    return html
 
 
 def video_block(html, path):
