@@ -450,7 +450,7 @@ def apply(html, path):
               f'<div class="fm"><a href="{au}">{al}</a><i></i><a href="{pu}">{pl}</a><i></i><a href="{tu}">{tl}</a><i></i><a href="{ru}">{rl}</a><i></i><a href="mailto:support@bingocardgo.com">support@bingocardgo.com</a></div>'
               f'<p class="fc">© 2027 bingocardgo.com · {tag}</p></div></footer>')
     html = re.sub(r"<footer[^>]*>.*?</footer>", footer, html, count=1, flags=re.S)
-    html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS + VIDEO_CSS, 1)
+    html = html.replace('<style id="mm-css">', '<style id="mm-css">' + FOOT_CSS + PACK_CSS + VIDEO_CSS + LIGHT_CSS, 1)
     html = re.sub(r'<section class="pk2?".*?</section>\n?', "", html, flags=re.S)
     b = pack_banner(path)
     if b:
@@ -476,6 +476,27 @@ VIDEO = {
     "/fr/": ("fr", "La vidéo en 49 secondes", "Trois objectifs, une carte complète, puis trois cases alignées. Voix en anglais, sous-titres en français.", "Lire la vidéo", "fr"),
     "/ja/": ("ja", "49秒の使い方動画", "目標を3つ入れてカードを作り、1列そろえるまで。英語の音声に日本語字幕がつきます。", "動画を再生", "ja"),
 }
+# Lighter, warmer look on every page (loaded last, so it wins over each page's own CSS).
+LIGHT_CSS = (
+    'body{background:#fffaf3}header{border-bottom-color:#f1e6d6}'
+    'h1,section.seo h2,.pk h2,.pk2 h2,.vd h2,#card .ttl{font-family:"Fredoka","Nunito",system-ui,sans-serif;font-weight:600}'
+    'h1{color:#2b3a55}.lead{color:#5d5a55}'
+    '.panel,.cardbox,.vd{border-color:#f0e4d4!important;border-radius:20px!important;box-shadow:0 4px 18px rgba(120,90,40,.07)}'
+    'section.seo{border:0!important;border-radius:22px;box-shadow:0 4px 18px rgba(120,90,40,.06)}'
+    'main section.seo:nth-of-type(4n+1){background:#eefaf5!important}main section.seo:nth-of-type(4n+2){background:#fff3ea!important}'
+    'main section.seo:nth-of-type(4n+3){background:#f4f0fc!important}main section.seo:nth-of-type(4n){background:#eef6fd!important}'
+    'section.seo h2{color:#2b3a55}'
+    'section.seo h2::before{width:.55em!important;height:.55em!important;border-radius:50%!important;background:#f08a5d!important;vertical-align:.05em!important}'
+    'section.seo>h2:not(:first-child),section.seo.tf h3{border-top-color:#eadfce!important}'
+    '.btn{border-radius:999px}.btn:not(.primary){border-color:#eadfce}'
+    'nav.rel a{border-radius:999px;background:#fff;border-color:#eadfce}'
+    '.wg b{padding:2px 9px;border-radius:999px;background:#fff1e8;color:#b4400c}'
+    '.wl .wg:nth-child(2) b{background:#efeafd;color:#6d3fd6}.wl+.wl .wg:nth-child(1) b{background:#e6f7f3;color:#0f766e}'
+    '.wl+.wl .wg:nth-child(2) b{background:#eaf3fd;color:#1d5fa8}'
+    '.slg span:nth-child(3n+1){color:#c2410c}.slg span:nth-child(3n+2){color:#0f766e}.slg span:nth-child(3n){color:#7c3aed}'
+    'footer.sf{background:#fffdf9;border-top-color:#f1e6d6}'
+)
+
 VIDEO_CSS = ('.vd{max-width:760px;margin:26px auto;padding:18px;background:#fff;border:1.5px solid #d6dde6;border-radius:16px}'
              '.vd h2{margin:0 0 4px;font-size:22px;color:#1f3a5f}.vd p{margin:0 0 14px;color:#5b6672;font-size:15px}'
              '.vd-f{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#1f3a5f;cursor:pointer}'
@@ -507,9 +528,11 @@ def home_reorder(html, path):
 
 
 def slogan(html, path):
-    html = re.sub(r'<p class="slg">[^<]*</p>\n?', "", html)
+    html = re.sub(r'<p class="slg">.*?</p>\n?', "", html)
     if path in SLOGAN:
-        html = html.replace("<h1>", f'<p class="slg">{SLOGAN[path]}</p>\n<h1>', 1)
+        words = re.findall(r"[^.。]+[.。]", SLOGAN[path])
+        slg = "".join(f"<span>{w.strip()}</span>" + ("" if w.endswith("。") else " ") for w in words).strip()
+        html = html.replace("<h1>", f'<p class="slg">{slg}</p>\n<h1>', 1)
     return html
 
 
