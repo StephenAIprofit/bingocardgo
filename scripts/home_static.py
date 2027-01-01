@@ -66,8 +66,12 @@ def sample(ideas):
     cats = list(ideas)
     out, k = [], 0
     while len(out) < 24:
-        lst = ideas[cats[k % len(cats)]]
+        cat = cats[k % len(cats)]
+        lst = ideas[cat]
         i = k // len(cats)
+        if cat == "money" and i >= 1:   # keep the sample card light: one money goal
+            k += 1
+            continue
         if i < len(lst) and lst[i] not in out:
             out.append(lst[i])
         k += 1

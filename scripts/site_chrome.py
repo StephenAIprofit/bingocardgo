@@ -36,6 +36,7 @@ FOOT_CSS = ('footer.sf{border-top:1px solid #d6dde6;background:#fff;margin-top:3
             '.sf .fc{margin:0;color:#8a94a0;font-size:12px}.sf .fc b{color:#1f3a5f}'
             '.slg+h1{margin-top:2px;font-size:30px;text-wrap:balance;word-break:auto-phrase}.slg{margin:22px 0 0;font-weight:800;font-size:20px;letter-spacing:.03em;color:#9a5f08}.logo b{color:#9a5f08}'
             '@media (max-width:820px){.slg+h1{font-size:24px}.slg{font-size:17px}}'
+            '.app~nav.rel{margin:22px 0 6px}'
             '@media (max-width:600px){.sf .fl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;max-width:340px;margin:0 auto 18px}}')
 # Printable pack banner, shown right under the tool on these pages only
 PACKS = {
@@ -461,6 +462,7 @@ def apply(html, path):
     html = html.replace("</body>", JS + "\n</body>", 1)
     html = after_save(html, path)
     html = pack_facts(html, path)
+    html = home_reorder(html, path)
     html = seo_tones(html)
     html = og_default(html, lang)
     html = consent(html, lang)
@@ -485,6 +487,23 @@ VIDEO_CSS = ('.vd{max-width:760px;margin:26px auto;padding:18px;background:#fff;
 
 
 SLOGAN = {"/": "Pledge. Plan. Play.", "/fr/": "S'engager. Planifier. Jouer.", "/ja/": "決める。計画する。楽しむ。"}
+
+
+def home_reorder(html, path):
+    """Home pages: nothing between the intro and the generator. The "also free" links move
+    below the tool (just above the packs); the one-line pack summary is dropped, since the
+    pack section sits right there."""
+    if path not in ("/", "/fr/", "/ja/"):
+        return html
+    html = re.sub(r'<p class="pkf">.*?</p>\n?', "", html, count=1, flags=re.S)
+    m = re.search(r'<nav class="rel".*?</nav>\n?', html, flags=re.S)
+    if not m:
+        return html
+    nav = m.group(0).rstrip("\n") + "\n"
+    html = html[:m.start()] + html[m.end():]
+    i = html.find('<section class="pk')
+    assert i > 0, path
+    return html[:i].rstrip() + "\n\n" + nav + "\n" + html[i:]
 
 
 def slogan(html, path):

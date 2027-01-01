@@ -21,7 +21,8 @@ def nb(t):
 
 def page(lang, title, deep, acc, goals):
     cells = goals[:12] + [None] + goals[12:]
-    tds = "".join(f'<div class="c f"><span>★</span><b>{FREE[lang]}</b></div>' if g is None else f'<div class="c">{nb(html.escape(g))}</div>' for g in cells)
+    done = {2, 10, 11, 13, 14, 18}   # a full middle row (with the free space) and two more
+    tds = "".join(f'<div class="c f"><span>★</span><b>{FREE[lang]}</b></div>' if g is None else f'<div class="c{" d" if i in done else ""}">{nb(html.escape(g))}</div>' for i, g in enumerate(cells))
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1350px;background:#f7f3ec;font-family:"Poppins","Nunito",system-ui,sans-serif;color:#1d232b}}
 .w{{position:absolute;inset:48px;background:#fff;border-radius:36px;box-shadow:0 10px 40px rgba(31,40,60,.12);padding:56px 52px 44px;display:flex;flex-direction:column}}
@@ -32,6 +33,7 @@ h2{{text-align:center;font-family:"Crimson Text",Georgia,serif;font-style:italic
 .c{{border-right:2px solid {deep}33;border-bottom:2px solid {deep}33;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:22px;line-height:1.22;font-weight:500;hyphens:manual;overflow-wrap:break-word}}
 .c:nth-child(5n){{border-right:0}}.c:nth-child(n+21){{border-bottom:0}}
 .f{{background:{deep};color:#fff;flex-direction:column;font-size:26px;letter-spacing:.08em}}.f span{{color:{acc};font-size:44px;line-height:1}}
+.c{{position:relative;z-index:0}}.d:after{{content:"";position:absolute;inset:5%;border:5px solid {acc};background:{acc}22;border-radius:50%;opacity:.9;transform:rotate(-8deg);z-index:-1}}
 .ft{{text-align:center;margin-top:24px;font-size:22px;color:#7d756c;letter-spacing:.04em}}
 </style></head><body><div class="w"><p class="k">{KICK[lang]}</p><h1>Bingo 2027</h1><h2>{html.escape(title)}</h2><div class="g">{tds}</div>
 <p class="ft">bingocardgo.com</p></div></body></html>"""
