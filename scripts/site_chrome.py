@@ -34,7 +34,8 @@ FOOT_CSS = ('footer.sf{border-top:1px solid #d6dde6;background:#fff;margin-top:3
             '.sf .fm{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0 0 8px;padding:0 12px}'
             '.sf .fm a{color:#5b6672;font-weight:600}.sf .fm i{width:3px;height:3px;border-radius:50%;background:#9aa4ae}'
             '.sf .fc{margin:0;color:#8a94a0;font-size:12px}.sf .fc b{color:#1f3a5f}'
-            '.slg+h1{margin-top:2px}.slg{margin:22px 0 0;font-weight:800;font-size:15px;letter-spacing:.04em;color:#c98a12}'
+            '.slg+h1{margin-top:2px;font-size:30px;text-wrap:balance;word-break:auto-phrase}.slg{margin:22px 0 0;font-weight:800;font-size:20px;letter-spacing:.03em;color:#9a5f08}.logo b{color:#9a5f08}'
+            '@media (max-width:820px){.slg+h1{font-size:24px}.slg{font-size:17px}}'
             '@media (max-width:600px){.sf .fl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;max-width:340px;margin:0 auto 18px}}')
 # Printable pack banner, shown right under the tool on these pages only
 PACKS = {
