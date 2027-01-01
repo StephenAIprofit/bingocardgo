@@ -704,6 +704,12 @@ def houfu_page():
   <div class="prevBox" id="prevBox"><div id="prev"></div></div>
 </div>
 </section>
+<section class="seo" id="eki">
+<h2>抱負に迷ったら、易にも聞いてみる</h2>
+<p>何を目標にするか決めきれないときは、気になっていることを一つの問いにして、易の言葉を手がかりに考える方法もあります。同じ作者のサイト「結の易」では、六本の水引を結んで、無料で占えます。</p>
+<div class="row"><a class="btn" style="text-decoration:none" href="https://ichingyui.com/?utm_source=bingocardgo&amp;utm_medium=referral&amp;utm_campaign=sister-site&amp;utm_content=kotoshi-no-houfu" target="_blank" rel="noopener">結の易で占ってみる →</a></div>
+<div class="hint">別のサイトが開きます。18歳以上の方向けです。最初の問いは登録なしで占えます。</div>
+</section>
 <section class="seo" id="how">
 <h2>今年の抱負の書き方</h2>
 <h3>1. 一言で決める</h3>

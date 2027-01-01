@@ -63,7 +63,7 @@ ABOUT = {
 <p>Give it a try. A year from now, you may find that this year's effort was not wasted, however ordinary we are.</p>
 <p class="sign">— Stephen</p>
 <p>Questions or ideas? Write to me at {MAIL}.</p>
-<p class="nextp">Other project by Stephen: <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, free kana charts and games for learning Japanese.</p>
+<p class="nextp">Other project by Stephen: <a href="https://hiragana-chart.com/?utm_source=bingocardgo&amp;utm_medium=referral&amp;utm_campaign=sister-site&amp;utm_content=about-en">hiragana-chart.com</a>, free kana charts and games for learning Japanese.</p>
 '''),
 "fr": ("À propos de bingocardgo – outils gratuits pour tes objectifs 2027", "Pourquoi bingocardgo existe : des outils simples et gratuits pour fixer ses objectifs de l'année et les suivre, créés par Stephen.", f'''
 <h1>À propos de bingocardgo</h1>
@@ -82,7 +82,7 @@ ABOUT = {
 <p>Essaie. Dans un an, tu verras peut-être que les efforts de cette année n'ont pas été vains, aussi ordinaires que nous soyons.</p>
 <p class="sign">— Stephen</p>
 <p>Une question, une idée ? Écris-moi à {MAIL}.</p>
-<p class="nextp">Autre projet de Stephen : <a href="https://hiragana-chart.com/">hiragana-chart.com</a>, des tableaux de kana et des jeux gratuits pour apprendre le japonais.</p>
+<p class="nextp">Autre projet de Stephen : <a href="https://hiragana-chart.com/?utm_source=bingocardgo&amp;utm_medium=referral&amp;utm_campaign=sister-site&amp;utm_content=about-fr">hiragana-chart.com</a>, des tableaux de kana et des jeux gratuits pour apprendre le japonais.</p>
 '''),
 "ja": ("このサイトについて｜目標ビンゴ・計画表の無料ツール bingocardgo", "bingocardgoは、1年の目標を立てて見直すための無料ツールを集めたサイトです。運営：Stephen", f'''
 <h1>このサイトについて</h1>
