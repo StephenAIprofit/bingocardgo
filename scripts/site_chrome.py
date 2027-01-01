@@ -463,6 +463,7 @@ def apply(html, path):
     html = after_save(html, path)
     html = pack_facts(html, path)
     html = home_reorder(html, path)
+    html = faq_accordion(html)
     html = seo_tones(html)
     html = og_default(html, lang)
     html = consent(html, lang)
@@ -495,6 +496,14 @@ LIGHT_CSS = (
     '.wl+.wl .wg:nth-child(2) b{background:#eaf3fd;color:#1d5fa8}'
     '.slg span:nth-child(3n+1){color:#c2410c}.slg span:nth-child(3n+2){color:#0f766e}.slg span:nth-child(3n){color:#7c3aed}'
     'footer.sf{background:#fffdf9;border-top-color:#f1e6d6}'
+    '#faq details{border-top:1px solid #eadfce}#faq details:last-child{border-bottom:1px solid #eadfce}'
+    '#faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px}'
+    '#faq summary::-webkit-details-marker{display:none}'
+    '#faq summary h3{margin:0!important;padding:0!important;border:0!important;font-size:16px}'
+    '#faq summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:#c2410c;font-weight:800;display:grid;place-items:center;box-shadow:0 1px 4px rgba(120,90,40,.15)}'
+    '#faq details[open] summary::after{content:"\\2212"}#faq details>:not(summary){margin:0 0 14px}'
+    '.hs-bar{background:var(--c1)!important}body:has(.hs-bar:not([hidden])) footer.sf{padding-bottom:90px}'
+
 )
 
 VIDEO_CSS = ('.vd{max-width:760px;margin:26px auto;padding:18px;background:#fff;border:1.5px solid #d6dde6;border-radius:16px}'
@@ -508,6 +517,24 @@ VIDEO_CSS = ('.vd{max-width:760px;margin:26px auto;padding:18px;background:#fff;
 
 
 SLOGAN = {"/": "Pledge. Plan. Play.", "/fr/": "S'engager. Planifier. Jouer.", "/ja/": "決める。計画する。楽しむ。"}
+
+
+def faq_accordion(html):
+    """FAQ sections: each question (h3) and its answer fold into <details>. The h3 and the
+    answer text stay in the page, so search engines still read every answer."""
+    m = re.search(r'(<section class="seo[^"]*" id="faq">)(.*?)(</section>)', html, flags=re.S)
+    if not m:
+        return html
+    body = re.sub(r'</?details[^>]*>|</?summary>', "", m.group(2))
+    parts = re.split(r'(?=<h3>)', body)
+    out, first = [parts[0].rstrip() + "\n"], True
+    for part in parts[1:]:
+        q, rest = part.split("</h3>", 1)
+        marks = re.findall(r"<!--.*?-->", rest)     # markers other scripts insert after; keep them outside
+        rest = re.sub(r"\s*<!--.*?-->\s*", "\n", rest).strip()
+        out.append(f'<details{" open" if first else ""}><summary>{q}</h3></summary>{rest}</details>\n' + "".join(x + "\n" for x in marks))
+        first = False
+    return html[:m.start()] + m.group(1) + "".join(out) + m.group(3) + html[m.end():]
 
 
 def home_reorder(html, path):
