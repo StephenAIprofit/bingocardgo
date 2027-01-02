@@ -585,7 +585,7 @@ def video_block(html, path):
           "name": "Turn Your 2027 Goals Into a Bingo Card in 49 Seconds",
           "description": "Type three goals, get a full 2027 bingo card, then get three in a row. Made with bingocardgo.com.",
           "thumbnailUrl": [f"https://www.bingocardgo.com{img}", f"https://i.ytimg.com/vi/{VID}/hqdefault.jpg"],
-          "uploadDate": "2026-12-29", "duration": "PT49S", "inLanguage": "en",
+          "uploadDate": "2026-12-29T12:00:00+07:00", "duration": "PT49S", "inLanguage": "en",
           "embedUrl": f"https://www.youtube.com/embed/{VID}", "url": f"https://www.youtube.com/watch?v={VID}"}
     html = html.replace("</head>", '<script type="application/ld+json" id="vd-ld">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>", 1)
     return html
