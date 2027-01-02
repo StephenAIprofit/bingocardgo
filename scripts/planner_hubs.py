@@ -22,8 +22,7 @@ HUBS = {
     path="/planners/", title="Free Printable Planners & Templates (Weekly, Budget, Reading Log…)",
     desc="Every free printable planner on bingocardgo in one place: weekly planner, monthly budget template, reading log, habit tracker, 2027 calendar, savings challenge and goal-setting sheets. Fill in online, print on one page.",
     h1="Free Printable Planners &amp; Templates",
-    lead=("All the planners and printable templates on bingocardgo, grouped by what you want to plan. Each one can be filled in on screen and printed on one page "
-          "(US Letter or A4), or printed blank to write by hand. Free, no sign-up, and what you type is saved only in your browser."),
+    lead=('All our free planners and printable templates, sorted by what you want to plan. Fill one in on screen and print it on one page (US Letter or A4), or print it blank and write by hand. Free, no sign-up, and what you type stays in your browser.'),
     groups=[
         ("Plan your days and weeks", [
             ("/weekly-planner/", "Weekly planner", "Seven dated days, top 3 priorities and a to-do list on one page.", ""),
@@ -94,8 +93,7 @@ HUBS = {
     path="/fr/planificateurs/", title="Planificateurs et modèles à imprimer gratuits (semainier, révisions…)",
     desc="Tous les planificateurs gratuits de bingocardgo au même endroit : semainier, planning de révision, défi 52 semaines, roue de la vie, vision board et bingo 2027. À remplir en ligne et à imprimer sur une page.",
     h1="Planificateurs et modèles à imprimer gratuits",
-    lead=("Tous les plannings et modèles à imprimer de bingocardgo, classés selon ce que tu veux organiser. Chacun se remplit à l'écran et s'imprime sur une page A4, "
-          "ou s'imprime vierge pour l'écrire à la main. Gratuit, sans inscription, et ce que tu écris reste uniquement dans ton navigateur."),
+    lead=("Tous nos plannings à imprimer, rangés selon ce que tu veux organiser. Remplis-les à l'écran et imprime-les sur une page A4, ou imprime-les vierges pour écrire à la main. Gratuit, sans inscription, et ce que tu écris reste dans ton navigateur."),
     groups=[
         ("Organiser ta semaine", [
             ("/fr/semainier/", "Semainier", "Les 7 jours datés, tes 3 priorités et une liste à faire sur une page A4.", "NOUVEAU"),
@@ -156,8 +154,7 @@ HUBS = {
     path="/ja/planner/", title="無料で使える計画表・テンプレート一覧（印刷・PDF）｜スケジュール表・家計簿・振り返りシート",
     desc="bingocardgoの無料の計画表・テンプレートをまとめて紹介。1日のスケジュール表、家計簿、振り返りシート、マンダラチャート、封筒貯金、2027年カレンダーなど。画面で書き込んでA4・1枚で印刷できます。",
     h1="無料で使える計画表・テンプレート一覧",
-    lead=("bingocardgoの計画表と印刷用テンプレートを、目的別にまとめました。どれも画面で書き込んでA4・1枚で印刷でき、何も書かずに印刷すれば手書き用のテンプレートになります。"
-          "無料・登録不要で、書いた内容はお使いのブラウザにだけ保存されます。"),
+    lead=('bingocardgoの計画表と印刷用テンプレートを、目的別にまとめました。どれも画面で書き込んでA4・1枚で印刷でき、何も書かずに印刷すれば手書き用にも使えます。無料・登録不要。書いた内容はお使いのブラウザにだけ保存されます。'),
     groups=[
         ("1日・1週間の計画", [
             ("/ja/1nichi-schedule/", "1日のスケジュール表", "縦型の時間割タイプと24時間の円グラフ。社会人・受験生・夏休みの例つき。", "NEW"),

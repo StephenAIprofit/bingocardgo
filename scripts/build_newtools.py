@@ -322,9 +322,9 @@ def bucket_page(lang):
         title = f"Bucket List Ideas: {total} Ideas + Free Bucket List Maker & Printable"
         desc = f"{total} bucket list ideas in 10 categories. Build your own list of up to 100, tick items off with the date, then print it or save it as a phone wallpaper."
         h1 = f"{total} Bucket List Ideas + Make Your Own List of 100"
-        lead = (f"Browse {total} bucket list ideas, tap <b>＋</b> on the ones you want, or write your own. Your list is numbered up to 100, you can drag to reorder, "
-                "and ticking an item records the date you did it. Print it on two pages or save the first 20 as a phone wallpaper. "
-                'Your list stays in this browser. Planning the year instead? Try the <a href="/new-years-resolution-ideas/">resolution ideas list</a> or the <a href="/">goal bingo card maker</a>.')
+        lead = (f"{total} bucket list ideas to get you started. Tap <b>＋</b> on the ones that make you smile, or add your own. Your list numbers itself up to 100, you can drag things around, "
+                "and ticking one off saves the date you did it. Print it on two pages or keep your top 20 as a phone wallpaper. "
+                'Everything stays in this browser. Planning just this year? Try the <a href="/new-years-resolution-ideas/">resolution ideas list</a> or the <a href="/">goal bingo card maker</a>.')
         T = dict(lang="en", key="bucket_en", defTitle="My Bucket List", copied="Copied", again="You've seen every idea in these categories, so the picks start over.",
                  addAria="Add to my list", inMark="✓", addMark="＋", full="Your list has 100 items", left="__LEFT__", drag="Drag to reorder", doneAria="Done",
                  remove="Remove", empty="Tap ＋ on an idea, or type your own below.", ownPh="Write your own…", confirmClear="Remove every item from your list?",
@@ -355,8 +355,8 @@ def bucket_page(lang):
         title = f"やりたいことリスト100｜例{total}個から選んで作れる無料テンプレート（印刷・スマホ保存）"
         desc = f"やりたいことリスト100を無料で作成。旅行・体験・学び・お金など10ジャンル{total}個の例から＋で追加、自分で書くことも。達成日つきでチェックでき、A4で印刷（100行テンプレート）やスマホ壁紙として保存できます。登録不要。"
         h1 = f"やりたいことリスト100｜例{total}個から選んで作れる無料テンプレート"
-        lead = (f"10ジャンル{total}個の例から、気になるものを<b>＋</b>で追加するか、自分で書き足してください。リストは1〜100まで自動で番号がつき、ドラッグで並べ替えできます。"
-                "チェックすると達成日が記録されます。A4で2枚の100行テンプレートとして印刷したり、最初の20個をスマホの壁紙として保存したりできます。"
+        lead = (f"10ジャンル{total}個の例から、気になるものを<b>＋</b>で追加。もちろん自分で書き足してもOKです。リストは1〜100まで自動で番号がつき、ドラッグで並べ替えられます。"
+                "チェックすると達成した日が記録されます。A4・2枚の100行テンプレートとして印刷したり、最初の20個をスマホの壁紙にしたり。"
                 'データはこのブラウザにだけ保存されます。今年の目標を立てるなら<a href="/ja/kotoshi-no-houfu/">今年の抱負 例文</a>や<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。')
         T = dict(lang="ja", key="yaritai_ja", defTitle="やりたいことリスト100", copied="コピーしました", again="このジャンルの例をひと通り表示したので、最初から選び直します。",
                  addAria="リストに追加", inMark="✓", addMark="＋", full="リストが100個になりました", left="__LEFT__", drag="ドラッグで並べ替え", doneAria="達成",
@@ -495,8 +495,7 @@ def res_page():
     desc = (f"{total} New Year's resolution ideas for 2027 in 10 categories. Get 5 random picks, save your top 10, "
             "then print them or turn them into a bingo card. Free.")
     h1 = f"{total} New Year's Resolution Ideas for 2027"
-    lead = ("Filter by category or get 5 random ideas, then tap <b>♡</b> to save the ones you like. Edit any idea, use the <b>I will … every … until …</b> "
-            'helper to make it specific, and print your list on one page, save it as an image, or send it straight to the <a href="/">goal bingo card maker</a>.')
+    lead = ('Not sure what to pick for 2027? Filter by category or grab 5 random ideas, then tap <b>♡</b> on the ones you like. Tweak any idea, use the <b>I will … every … until …</b> helper to make it specific, and print your list on one page, save it as an image, or send it straight to the <a href="/">goal bingo card maker</a>.')
     T = dict(key="res_en", defTitle="My 2027 Resolutions", copied="Copied", again="You've seen every idea in these categories, so the picks start over.",
              addAria="Save to my resolutions", inMark="♥", addMark="♡", full="You have 10 resolutions. Remove one to add another.",
              empty="Tap ♡ on an idea, or type your own below.", spec="Make it specific")
@@ -646,9 +645,9 @@ def houfu_page():
     desc = (f"今年の抱負の例文を場面（自己紹介・年賀状・SNS・スピーチ）と長さ（一言・一文・30秒）に合わせて自動で作成。社会人・学生・子ども向けの例文{nex}個、"
             "抱負に使える四字熟語30選、A4の抱負シート（印刷・画像保存）も無料で使えます。")
     h1 = f"今年の抱負 例文ジェネレーター＆例文{nex}（2027年）"
-    lead = ("場面・長さ・分野を選ぶと、そのまま使える今年の抱負の例文ができます。気に入らなければ「別の例文」で作り直せます。"
-            f"下には社会人・学生・子ども向けの例文{nex}個と、抱負に使える四字熟語、A4の抱負シートがあります。"
-            '目標を細かく分けたいときは<a href="/ja/mandala-chart/">マンダラチャート</a>、毎日目に入れたいときは<a href="/ja/vision-board/">ビジョンボード</a>もどうぞ。')
+    lead = ("場面・長さ・分野を選ぶだけで、そのまま使える今年の抱負の例文ができます。ピンとこなければ「別の例文」でもう一度。"
+            f"下には社会人・学生・子ども向けの例文{nex}個、抱負に使える四字熟語、A4の抱負シートもあります。"
+            '目標を細かく分けたいなら<a href="/ja/mandala-chart/">マンダラチャート</a>、毎日目に入れたいなら<a href="/ja/vision-board/">ビジョンボード</a>もどうぞ。')
     fields = list(HOUFU_PARTS)
     qs = [("今年の抱負とは何ですか？", "新しい年に「こうしたい」「これをやり遂げたい」と心に決めることです。一言（漢字や四字熟語）で表すことも、目標と行動をあわせて文章にすることもあります。"),
           ("今年の抱負を一言で言うには？", "「挑戦」「継続」などの二字熟語や漢字一字、「一意専心」などの四字熟語がよく使われます。このページの四字熟語30選から選ぶこともできます。"),

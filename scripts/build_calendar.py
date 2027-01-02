@@ -271,7 +271,7 @@ def en_page():
     ]
     hol_rows = "".join(f"<tr><td>{dt.date(YEAR, int(k[:2]), int(k[3:])).strftime('%A, %B %-d')}</td><td>{esc(v)}</td></tr>" for k, v in US_HOL.items())
     body = f"""<h1>2027 Calendar Printable (Free PDF)</h1>
-<p class="lead">Free printable 2027 calendar: one month per page, landscape, with US federal holidays and a notes box. Download all 12 months in one PDF or a single month. Letter or A4, Sunday or Monday start. No sign-up. <a href="{JA_PATH}" hreflang="ja" lang="ja">日本語版（祝日入り）</a></p>
+<p class="lead">Need a calendar for the fridge? This free printable 2027 calendar has one month per page, landscape, with US federal holidays and a box for notes. Print all 12 months in one PDF or just the month you need, on Letter or A4, Sunday or Monday start. No sign-up. <a href="{JA_PATH}" hreflang="ja" lang="ja">日本語版（祝日入り）</a></p>
 <div class="app">
 <div class="panel tb">
   <div class="cg"><h2>Paper size</h2><div class="seg"><button data-k="paper" data-v="letter" class="on">US Letter</button><button data-k="paper" data-v="a4">A4</button></div></div>
@@ -323,7 +323,7 @@ def ja_page():
     ]
     hol_rows = "".join(f"<tr><td>{int(k[:2])}月{int(k[3:])}日（{JA_DOW[dt.date(YEAR, int(k[:2]), int(k[3:])).isoweekday() % 7]}）</td><td>{esc(v)}</td></tr>" for k, v in JA_HOL.items())
     body = f"""<h1>2027年カレンダー 無料ダウンロード・印刷（祝日入り）</h1>
-<p class="lead">2027年（令和9年）のカレンダーを無料で印刷できます。A4横・1か月1ページで、祝日と振替休日、メモ欄つき。12か月まとめたPDFと、月ごとのPDFを用意しました。日曜始まり・月曜始まりを選べます。登録は不要です。</p>
+<p class="lead">冷蔵庫や机に貼る2027年（令和9年）のカレンダーを、無料で印刷できます。A4横・1か月1ページで、祝日・振替休日とメモ欄つき。12か月まとめてPDFにも、必要な月だけにもできます。日曜始まり・月曜始まりもお好みで。登録はいりません。</p>
 <div class="app">
 <div class="panel tb">
   <div class="cg"><h2>週の始まり</h2><div class="seg"><button data-k="start" data-v="0" class="on">日曜</button><button data-k="start" data-v="1">月曜</button></div></div>

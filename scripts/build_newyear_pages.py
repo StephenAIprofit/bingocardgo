@@ -73,7 +73,7 @@ def oto_page():
         ("新札はどこで用意できますか？", "銀行の窓口や、新札が出る両替機で替えられます。年末は混み合うので、計算結果の「用意するお札」を見て早めに準備しておくと安心です。"),
     ]
     body = f"""<h1>お年玉の相場 2027｜学年別の早見表と合計計算</h1>
-<p class="lead">2027年のお正月に渡すお年玉を、学年別の相場から計算します。渡す子どもの人数を入れると、合計金額と、用意する新札の枚数がすぐわかります。金額は相場の目安から変えられます。登録不要・無料です。</p>
+<p class="lead">2027年のお正月、お年玉はいくら包む？学年別の相場から計算します。渡す子どもの人数を入れれば、合計金額と用意する新札の枚数がすぐわかります。金額は相場の目安から自由に変えられます。登録不要・無料です。</p>
 <div class="app">
 <div class="rows" id="rows">{rows}</div>
 <div class="mbar"><span>合計 <b id="tot2">0</b>円（<span id="cnt2">0</span>人）</span><a href="#sum">内訳を見る</a></div>
@@ -228,7 +228,7 @@ def woty_page():
         ("Is it free?", "Yes. No sign-up. Download the card as a PNG for your phone wallpaper, journal or planner."),
     ]
     body = f"""<h1>Word of the Year Generator 2027</h1>
-<p class="lead">Answer three quick questions and get word of the year ideas that fit what you want from 2027. Pick one, make it into a card, and download it as an image for your lock screen, journal or planner. Free, no sign-up.</p>
+<p class="lead">Answer three quick questions and get word of the year ideas that fit what you want from 2027. Pick the one that feels right, turn it into a card, and save it as an image for your lock screen, journal or planner. Free, no sign-up.</p>
 <div class="app">
 <div>
 {qs}
