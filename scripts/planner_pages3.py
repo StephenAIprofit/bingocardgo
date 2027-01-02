@@ -6,9 +6,7 @@ TODO_FR = dict(
     title="To do list à imprimer gratuite – modèle à remplir et à cocher (A4)",
     desc="To do list gratuite à remplir en ligne puis à imprimer : liste simple, par priorité (matrice d'Eisenhower), par jour de la semaine ou tâches + courses. Cases à cocher, A4, PDF.",
     h1="To do list à imprimer (gratuite)",
-    lead=("Choisis un modèle de to do list, clique sur une ligne pour écrire tes tâches et coche-les quand c'est fait. Quatre modèles : liste simple, par priorité "
-          "(urgent / important), par jour de la semaine, ou tâches + courses. Imprime-la sur une page A4 ou enregistre-la en PDF. "
-          'Tout reste dans ce navigateur. Pour planifier la semaine heure par heure, utilise le <a href="/fr/semainier/">semainier</a>.'),
+    lead=('Choisis un modèle de to do list, clique sur une ligne, écris, et coche quand c\'est fait. Quatre modèles au choix : liste simple, par priorité (urgent / important), par jour de la semaine, ou tâches + courses. Imprime-la sur une page A4 ou garde-la en PDF. Tout reste dans ce navigateur. Besoin d\'organiser la semaine heure par heure ? Passe au <a href="/fr/semainier/">semainier</a>.'),
     controls=[dict(id="layout", label="Modèle", type="select", options=[("simple", "Liste simple"), ("prio", "Par priorité (Eisenhower)"),
                                                                      ("week", "Par jour de la semaine"), ("mix", "Tâches + courses")]),
               dict(id="date", label="Date", type="date")],
@@ -85,9 +83,7 @@ BENKYOU_JA = dict(
     title="勉強計画表 テンプレート（無料・印刷）｜定期テスト・受験・資格に使える1週間の計画",
     desc="勉強計画表を無料で作成・印刷。1週間の時間帯×曜日の表に勉強することを書き込み、試験日までのカウントダウン、今週の目標、テスト範囲のチェック表つき。A4・1枚でPDF保存も。登録不要。",
     h1="勉強計画表（無料テンプレート）",
-    lead=("定期テスト・高校受験・大学受験・資格試験の1週間の勉強計画を、A4・1枚で作れます。時間帯と曜日の表に勉強する内容を書き込み、"
-          "試験日を入れると「あと◯日」が表示されます。下の表ではテスト範囲を3回復習できたかチェックできます。時間帯は自由に変更可能。"
-          '書いた内容はこのブラウザに保存されます。1日の流れを決めるなら<a href="/ja/1nichi-schedule/">1日のスケジュール表</a>もどうぞ。'),
+    lead=('定期テスト、高校受験、大学受験、資格試験。1週間の勉強計画をA4・1枚で作りましょう。時間帯と曜日の表にやることを書き込み、試験日を入れれば「あと◯日」が表示されます。下の表では、テスト範囲を3回復習できたかチェックできます。時間帯は自由に変えられ、書いた内容はこのブラウザに残ります。1日の流れも決めたいなら<a href="/ja/1nichi-schedule/">1日のスケジュール表</a>もどうぞ。'),
     controls=[dict(id="start", label="週のはじまり", type="date"),
               dict(id="exam", label="試験日（任意）", type="date", hint="シートの上に「あと◯日」と表示されます。"),
               dict(id="rows", label="時間帯（1行に1つ）", type="textarea", rows=5, hint="例：朝（登校前）、放課後、夕食後、寝る前")],
@@ -151,9 +147,7 @@ KONDATE_JA = dict(
     title="献立表 テンプレート（無料・印刷）｜1週間の献立と買い物リスト",
     desc="1週間の献立表を無料で作成・印刷。朝・昼（お弁当）・夜の献立を曜日ごとに書き込み、買い物リストと作りおきメモもA4・1枚にまとまります。PDF保存も。登録不要。",
     h1="献立表テンプレート（1週間・買い物リストつき）",
-    lead=("1週間分の献立を、朝ごはん・昼ごはん（お弁当）・夜ごはんの表に書き込めます。下には買い物リスト（チェックつき）と作りおき・下ごしらえのメモ欄。"
-          "行の項目は自由に変えられるので、夕食だけ・お弁当だけの献立表にもできます。A4・1枚で印刷して冷蔵庫に貼ったり、PDFで保存したりできます。"
-          '食費の管理には<a href="/ja/kakeibo/">家計簿テンプレート</a>もどうぞ。'),
+    lead=('「今日のごはん、何にしよう」を1週間分まとめて決めましょう。朝ごはん・昼ごはん（お弁当）・夜ごはんの表に書き込み、下には買い物リスト（チェックつき）と作りおき・下ごしらえのメモ欄があります。行の項目は自由に変えられるので、夕食だけ・お弁当だけの献立表にもできます。A4・1枚で印刷して冷蔵庫に貼っても、PDFで保存してもOK。食費の管理には<a href="/ja/kakeibo/">家計簿テンプレート</a>もどうぞ。'),
     controls=[dict(id="start", label="週のはじまり", type="date"),
               dict(id="rows", label="行の項目（1行に1つ）", type="textarea", rows=4, hint="例：夜ごはん、お弁当、おやつ、主菜・副菜・汁物")],
     cfg={"kind": "grid", "key": "kondate_ja", "sheetTitle": "1週間の献立表", "corner": "", "lw": "11%", "gridFlex": 1.6,
@@ -204,9 +198,7 @@ TRACKER_JA = dict(
     title="習慣トラッカー テンプレート（無料・印刷）｜1か月の習慣化チェックシート",
     desc="習慣トラッカー（習慣化チェックシート）を無料で作成・印刷。1か月の日付と曜日が入った表に習慣を書き、できた日をタップでチェック。達成日数を自動で数えます。A4・1枚でPDF保存も。登録不要。",
     h1="習慣トラッカー（1か月の習慣化チェックシート）",
-    lead=("続けたい習慣を書き、できた日をタップすると●がつきます。1か月の日付と曜日は自動で入り、習慣ごとの達成日数も数えられます。"
-          "習慣は最大12個まで。下には今月の目標とふりかえりの欄があります。A4・1枚で印刷して手帳や冷蔵庫に貼ったり、PDFで保存したりできます。"
-          '書いた内容はこのブラウザに保存されます。1年の目標づくりには<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。'),
+    lead=('続けたい習慣を書いて、できた日をタップすると●がつきます。日付と曜日は自動で入り、習慣ごとの達成日数も数えてくれるので、あとは●が増えていくのを見るだけ。習慣は最大12個まで。下には今月の目標とふりかえりの欄もあります。A4・1枚で印刷して手帳や冷蔵庫に貼ったり、PDFで保存したりできます。書いた内容はこのブラウザに残ります。1年の目標づくりには<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。'),
     controls=[dict(id="month", label="月", type="select", options=month_opts("ja")),
               dict(id="habits", label="習慣の数", type="select", options=[("5", "5個"), ("8", "8個"), ("10", "10個"), ("12", "12個")])],
     t={"goal": "今月の目標", "review": "今月のふりかえり"},

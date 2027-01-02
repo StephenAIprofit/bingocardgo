@@ -20,9 +20,7 @@ BUDGET_EN = dict(
     title="Monthly Budget Template – Free Printable Budget Planner (Auto Totals)",
     desc="Free monthly budget template: type your income, bills, spending and savings, see budget vs actual and what is left over, then print it on one page or save a PDF. No sign-up.",
     h1="Free Monthly Budget Template",
-    lead=("Plan the month on one page: write what you expect to earn and spend in the Budget column, then fill in the Actual column as the month goes. "
-          "Totals, differences and \"left over\" are worked out for you. Rename any category, choose your currency, then print it (Letter or A4) or save it as a PDF. "
-          'Your numbers stay in this browser. Saving for something? Pair it with the <a href="/savings-challenge/">52 week savings challenge</a>.'),
+    lead=('A monthly budget template that does the math for you. Write what you expect to earn and spend in the Budget column, then fill in Actual as the month goes. Totals, differences and what\'s left over are worked out for you. Rename any category, pick your currency, then print it (Letter or A4) or save it as a PDF. Your numbers stay in this browser. Saving up for something? Pair it with the <a href="/savings-challenge/">52 week savings challenge</a>.'),
     controls=[dict(id="month", label="Month", type="select", options=month_opts("en")),
               dict(id="cur", label="Currency", type="select", options=[("$", "$ (USD, CAD, AUD…)"), ("£", "£ (GBP)"), ("€", "€ (EUR)"), ("₹", "₹ (INR)"), ("", "No symbol")])],
     t={"sav": "Savings & debt"},
@@ -92,9 +90,7 @@ KAKEIBO_JA = dict(
     title="家計簿テンプレート 無料｜1か月の予算と実績を自動計算（印刷・PDF）",
     desc="無料で使える家計簿テンプレート。収入・固定費・変動費・貯金の予算と実績を入力すると、差額と今月の残りを自動で計算。項目は自由に変更でき、A4・1枚で印刷やPDF保存もできます。登録不要。",
     h1="家計簿テンプレート（無料・自動計算）",
-    lead=("1か月の家計を1枚で管理できる家計簿です。月のはじめに「予算」を、使ったら「実績」を入力すると、差額・合計・今月の残りが自動で計算されます。"
-          "項目名はクリックして自由に書き換えられます。A4・1枚で印刷、PDFでの保存も可能。データはこのブラウザにだけ保存され、外部には送信されません。"
-          '目的別に貯めるなら<a href="/ja/fuutou-chokin/">封筒貯金シート</a>も一緒にどうぞ。'),
+    lead=('1か月のお金の流れを、1枚でざっくり管理できる家計簿です。月のはじめに「予算」、使ったら「実績」を入れるだけで、差額・合計・今月あといくら使えるかを自動で計算します。項目名はクリックして自由に変更OK。A4・1枚で印刷、PDF保存もできます。データはこのブラウザだけに保存され、外には送信されません。目的別に貯めるなら<a href="/ja/fuutou-chokin/">封筒貯金シート</a>と一緒にどうぞ。'),
     controls=[dict(id="month", label="月", type="select", options=month_opts("ja"))],
     t={"sav": "貯金・投資"},
     cfg={"kind": "budget", "key": "kakeibo_ja", "sheetTitle": "家計簿", "cur": "円", "curAfter": True, "dec": 0, "def": {"month": "MONTH", "cur": "円"},
@@ -162,9 +158,7 @@ READING_LOG = dict(
     title="Reading Log Printable – Free Book Log & Kids Daily Reading Log",
     desc="Free printable reading log: a book log with dates, star ratings and notes, or a daily reading log for kids with minutes and parent initials. Fill it in online, then print on one page.",
     h1="Free Printable Reading Log",
-    lead=("Two reading logs on one page: a <b>book log</b> for tracking every book you finish, with start and finish dates, a star rating and notes, "
-          "and a <b>daily reading log</b> for kids, with minutes read and a column for a parent's initials. Fill it in on screen or print it blank. "
-          'Your log is saved in this browser. Want a reading challenge? Try the <a href="/reading-bingo-2027/">2027 reading bingo card</a>.'),
+    lead=('Two reading logs on one page. The <b>book log</b> keeps track of every book you finish, with dates, a star rating and notes. The <b>daily reading log</b> is for kids, with minutes read and a spot for a parent\'s initials. Fill it in on screen or print it blank. Your log is saved in this browser. Up for a challenge? Try the <a href="/reading-bingo-2027/">2027 reading bingo card</a>.'),
     controls=[dict(id="layout", label="Log type", type="select", options=[("book", "Book log (adults & teens)"), ("daily", "Daily reading log (kids)")]),
               dict(id="rows", label="Rows on the page", type="select", options=[("15", "15 rows"), ("20", "20 rows"), ("25", "25 rows")])],
     t={"finished": "Books finished:"},
@@ -221,9 +215,7 @@ FURIKAERI_JA = dict(
     title="振り返りシート テンプレート（無料・印刷）｜KPT・YWT・週・月・1年",
     desc="振り返りシートのテンプレートを無料で作成・印刷。KPT、YWT、1週間・1か月・1年のふりかえりの5種類から選んで、そのまま書き込めます。A4・1枚で印刷、PDF保存も。登録不要。",
     h1="振り返りシート テンプレート（無料）",
-    lead=("仕事・勉強・研修・1年のまとめに使える振り返りシートです。KPT、YWT、1週間、1か月、1年の5種類から選び、行をクリックしてそのまま書き込めます。"
-          "書いた内容はシートごとに保存されるので、種類を切り替えても消えません。A4・1枚で印刷、PDFでの保存もできます。"
-          '1年の目標づくりには<a href="/ja/mandala-chart/">マンダラチャート</a>や<a href="/ja/">目標ビンゴ</a>もどうぞ。'),
+    lead=('仕事、勉強、研修、1年のまとめに使える振り返りシートです。KPT・YWT・1週間・1か月・1年の5種類から選んで、行をクリックしたらそのまま書き込めます。シートごとに保存されるので、種類を切り替えても消えません。A4・1枚で印刷、PDF保存もOK。1年の目標づくりには<a href="/ja/mandala-chart/">マンダラチャート</a>や<a href="/ja/">目標ビンゴ</a>もどうぞ。'),
     controls=[dict(id="layout", label="シートの種類", type="select", options=[("kpt", "KPT（Keep・Problem・Try）"), ("ywt", "YWT（やったこと・わかったこと・次にやること）"),
                                                                     ("week", "1週間のふりかえり"), ("month", "1か月のふりかえり"), ("year", "1年のふりかえり")]),
               dict(id="date", label="日付", type="date")],

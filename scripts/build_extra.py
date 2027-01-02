@@ -105,8 +105,7 @@ def blank_page():
     desc = ("Free blank bingo card template: 5×5, 4×4 or 3×3, with or without a free space. "
             "Print 1, 2 or 4 cards per page on Letter or A4, or download a PNG.")
     h1 = "Blank Bingo Card Template (Free Printable)"
-    lead = ("Pick a size and a color, then print empty bingo cards to fill in by hand: for a classroom, a baby shower, a party or your own goals. "
-            'Looking for a 2027 bingo template with your goals filled in? Use the <a href="/">2027 goal bingo generator</a>, or try <a href="/reading-bingo-2027/">reading bingo</a>.')
+    lead = ('Pick a size, pick a color, print. These blank bingo cards are ready for whatever you want to write in by hand: a classroom game, a baby shower, a party or your own goals. Looking for a 2027 bingo template with your goals already on it? Use the <a href="/">2027 goal bingo generator</a>, or try <a href="/reading-bingo-2027/">reading bingo</a>.')
     qs = [("How do I print a blank bingo card?", "Choose the size, color and how many cards per page, then press Print. Each layout fits on one page of US Letter or A4."),
           ("Which size should I use?", "5×5 is the classic card with 24 squares and a free space in the middle. 4×4 (16 squares) and 3×3 (9 squares) are quicker to fill and good for kids or short games."),
           ("Can I fill in the squares on screen?", "This page prints empty cards for writing by hand. To type words or goals into the squares, use the bingo card generator on the home page, which also prints and saves as an image."),
@@ -245,9 +244,9 @@ def reading_page():
     desc = ("Free 2027 reading bingo card with 24 book prompts. Swap any square, write in the books you read and track your bingos. "
             "Print it or save it as an image.")
     h1 = "2027 Reading Bingo Card"
-    lead = ("A reading challenge for 2027: read one book for each square. Click a square to write in the book you read and tick it off. "
-            f"Don't like a prompt? Swap it for another from the list of {len(PROMPTS)}, or shuffle a new card. Your card is saved in this browser. "
-            'Want to put other goals on a card? Use the <a href="/">goal bingo generator</a> or a <a href="/blank-bingo-card-template/">blank bingo card</a>.')
+    lead = ("A 2027 reading challenge, one book per square. Click a square to write in what you read and tick it off. "
+            f"Don't like a prompt? Swap it for another from the list of {len(PROMPTS)}, or shuffle a whole new card. Your card is saved in this browser. "
+            'Want other goals on a card? Use the <a href="/">goal bingo generator</a> or a <a href="/blank-bingo-card-template/">blank bingo card</a>.')
     qs = [("What is reading bingo?", "A reading challenge on a bingo card. Each square has a prompt, such as \"a book under 200 pages\". When you read a book that fits, you mark the square. Five in a row is a bingo."),
           ("Can one book count for two squares?", "That is up to you. Many readers allow it; for a harder challenge, use each book only once."),
           ("How do I change a prompt?", "Click the square and press \"Swap prompt\" to get a different one, or press \"New card\" to shuffle all 24."),

@@ -8,9 +8,7 @@ WEEKLY_EN = dict(
     title="Weekly Planner Printable – Free Template to Fill In Online (Letter & A4)",
     desc="Free printable weekly planner: pick the week, type your plans into the 7 days, top 3 priorities and to-do list, then print it on one page (Letter or A4) or save a PDF.",
     h1="Free Printable Weekly Planner",
-    lead=("A one-page weekly planner template: choose the week, then click any line to write your plans for each day, your top 3 priorities and a to-do list. "
-          "The dates fill in by themselves, Monday or Sunday start. Print it on US Letter or A4, or save it as a PDF from the print window. "
-          'Your plan is saved in this browser. Planning the whole year? Use the <a href="/2027-calendar-printable/">2027 calendar</a> and the <a href="/habit-tracker/">habit tracker</a>.'),
+    lead=('Your week on one page. This weekly planner template fills in the dates for you (Monday or Sunday start): click any line to jot down plans for each day, your top 3 priorities and a to-do list. Print it on US Letter or A4, or save it as a PDF from the print window. It\'s saved in this browser, so it\'s still here next time. Planning the whole year? Use the <a href="/2027-calendar-printable/">2027 calendar</a> and the <a href="/habit-tracker/">habit tracker</a>.'),
     controls=[dict(id="start", label="Week starting", type="date"),
               dict(id="wk", label="Week starts on", type="select", options=[("mon", "Monday"), ("sun", "Sunday")])],
     cfg=dict(kind="week", key="weekly_en", sheetTitle="Weekly Planner", dayLines=6, dayCk=False, def_=None,
@@ -74,9 +72,7 @@ SEMAINIER_FR = dict(
     title="Semainier à imprimer gratuit – planning hebdomadaire à remplir (A4)",
     desc="Semainier gratuit à remplir en ligne puis à imprimer : choisis la semaine, note tes rendez-vous et tâches sur les 7 jours, tes 3 priorités et ta liste à faire. A4, une page, PDF.",
     h1="Semainier à imprimer (planning hebdomadaire gratuit)",
-    lead=("Un semainier sur une page A4 : choisis la semaine, puis clique sur une ligne pour noter tes rendez-vous, tes tâches de chaque jour, tes 3 priorités et ta liste à faire. "
-          "Les dates se remplissent toutes seules, du lundi au dimanche. Imprime-le ou enregistre-le en PDF depuis la fenêtre d'impression. "
-          'Tout reste enregistré dans ce navigateur. Pour l\'année entière, crée aussi ta <a href="/fr/">carte bingo 2027</a> ou fais le point avec la <a href="/fr/roue-de-la-vie/">roue de la vie</a>.'),
+    lead=('Ta semaine sur une seule page A4 : choisis la semaine, clique sur une ligne et note tes rendez-vous, ce que tu as à faire chaque jour, tes 3 priorités et ta liste à faire. Les dates se mettent toutes seules, du lundi au dimanche. Imprime-le ou garde-le en PDF depuis la fenêtre d\'impression, et tu le retrouves ici la prochaine fois (tout reste dans ce navigateur). Pour voir plus loin, crée ta <a href="/fr/">carte bingo 2027</a> ou fais le point avec la <a href="/fr/roue-de-la-vie/">roue de la vie</a>.'),
     controls=[dict(id="start", label="Semaine du", type="date"),
               dict(id="wk", label="La semaine commence le", type="select", options=[("mon", "Lundi"), ("sun", "Dimanche")])],
     cfg={"kind": "week", "key": "semainier_fr", "sheetTitle": "Semainier", "dayLines": 6, "dayCk": False, "def": {"wk": "mon", "start": "WEEK"}},
@@ -140,9 +136,7 @@ SCHEDULE_JA = dict(
     title="1日のスケジュール表 テンプレート（無料・印刷）｜時間割タイプと円グラフ",
     desc="1日のスケジュール表を無料で作成・印刷。縦型の時間割タイプと24時間の円グラフを選べます。社会人・在宅勤務・休日・受験生・夏休みの例つき。そのまま書き込んでA4で印刷、PDF保存も。登録不要。",
     h1="1日のスケジュール表（無料テンプレート）",
-    lead=("時間の欄をクリックすると、そのまま予定を書き込めます。縦型の時間割タイプと、24時間の円グラフタイプの2種類。"
-          "社会人・在宅勤務・休日・受験生・小学生の夏休みの例を入れてから書き換えることもできます。A4・1枚で印刷、PDFでの保存も可能です。"
-          '内容はこのブラウザに保存されます。1週間の予定は<a href="/weekly-planner/">ウィークリープランナー</a>（英語）、1年の目標は<a href="/ja/">目標ビンゴ</a>や<a href="/ja/mandala-chart/">マンダラチャート</a>もどうぞ。'),
+    lead=('時間の欄をクリックして、そのまま予定を書き込むだけ。縦型の時間割タイプと、24時間の円グラフタイプから選べます。社会人・在宅勤務・休日・受験生・小学生の夏休みの例を入れて、自分用に書き換えるのもおすすめです。A4・1枚で印刷でき、PDFでも保存できます。書いた内容はこのブラウザに残ります。1週間の予定は<a href="/weekly-planner/">ウィークリープランナー</a>（英語）、1年の目標は<a href="/ja/">目標ビンゴ</a>や<a href="/ja/mandala-chart/">マンダラチャート</a>でどうぞ。'),
     controls=[dict(id="date", label="日付", type="date"),
               dict(id="style", label="タイプ", type="select", options=[("list", "縦型（時間割）"), ("circle", "円グラフ（24時間）")]),
               dict(id="from", label="開始時刻", type="select", show="style=list", options=[(str(h), f"{h}時") for h in range(0, 11)]),
@@ -231,9 +225,7 @@ REVISION_FR = dict(
     title="Planning de révision à imprimer gratuit – modèle à remplir (bac, brevet, partiels)",
     desc="Planning de révision gratuit à remplir puis imprimer : créneaux sur 7 jours, compte à rebours jusqu'à l'examen, objectifs de la semaine et suivi des révisions (méthode des J). A4, une page.",
     h1="Planning de révision à imprimer (gratuit)",
-    lead=("Prépare ton bac, ton brevet ou tes partiels avec un planning de révision sur une page A4 : choisis la semaine, écris la matière ou le chapitre de chaque créneau, "
-          "ajoute la date de l'examen pour afficher le compte à rebours (J-30, J-7…), puis coche tes révisions avec la méthode des J. "
-          'Tu peux changer les créneaux comme tu veux. Tout est enregistré dans ce navigateur. Pour le reste de la semaine, utilise le <a href="/fr/semainier/">semainier</a>.'),
+    lead=('Bac, brevet ou partiels en vue ? Fais ton planning de révision sur une page A4 : choisis la semaine, note la matière ou le chapitre de chaque créneau, ajoute la date de l\'examen pour voir le compte à rebours (J-30, J-7…), puis coche tes révisions avec la méthode des J. Les créneaux se changent comme tu veux, et tout reste enregistré dans ce navigateur. Pour le reste de la semaine, il y a le <a href="/fr/semainier/">semainier</a>.'),
     controls=[dict(id="start", label="Semaine du", type="date"),
               dict(id="exam", label="Date de l'examen (facultatif)", type="date", hint="Affiche le compte à rebours en haut de la feuille."),
               dict(id="rows", label="Créneaux (un par ligne)", type="textarea", rows=6, hint="Exemples : 8h – 10h, Matin, Après les cours…")],

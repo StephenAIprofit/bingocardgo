@@ -28,9 +28,7 @@ dict(
     ogt="St. Patrick's Day Bingo – Free Printable Cards",
     ogd="Make up to 30 different St. Patrick's Day bingo cards for your class or party and print them free.",
     h1="St. Patrick's Day Bingo Cards (Free &amp; Printable)",
-    lead=("Print a set of St. Patrick's Day bingo cards in a couple of minutes, for a classroom or a party on March 17. "
-          "Choose shamrock-and-leprechaun words for kids or a party set for grown-ups, say how many players you have (up to 30), and each one gets a unique card. "
-          "Two cards fit on a page, and the kids' set comes with a caller sheet. Free, nothing to sign up for."),
+    lead=("St. Patrick's Day bingo cards, printed in a couple of minutes, for a classroom or a March 17 party. Choose shamrock-and-leprechaun words for kids or a party set for grown-ups, say how many players you have (up to 30), and everyone gets their own card. Two cards fit on a page, and the kids' set comes with a caller sheet. Free, nothing to sign up for."),
     opt_class="Classroom words (kids)", opt_party="Party (friends &amp; grown-ups)", ph="Green cupcakes&#10;Someone wears a shamrock pin",
     hint_class="The caller reads the words out. Print the caller list too.", hint_party="Guests cross off a square when it happens. No caller needed.",
     sub_class="Mark the word when it's called. First full line wins!", sub_party="Cross it off when it happens. First full line wins!",
@@ -93,9 +91,7 @@ dict(
     ogt="Easter Bingo – Free Printable Cards",
     ogd="Make up to 30 different Easter bingo cards for kids, a class or a family party and print them free.",
     h1="Easter Bingo Cards (Free &amp; Printable)",
-    lead=("Easter bingo for the whole family or a class before spring break: choose between simple spring words for children and a set of moments from a family egg-hunt day. "
-          "Enter the number of players (30 at most) and the tool deals everyone a card of their own. "
-          "Print two per sheet, with a list of words to call out. It's free and you don't need an account."),
+    lead=('Easter bingo for the family, or for the class before spring break. Pick easy spring words for little kids, or moments from an egg-hunt day for everyone. Say how many players you have (up to 30) and each one gets a card of their own. Print two per page, with a list of words to call out. Free, no account needed.'),
     opt_class="Easter words (kids &amp; class)", opt_party="Egg hunt &amp; family day", ph="Chocolate bunny&#10;Grandpa finds an egg",
     hint_class="The caller reads the words out. Print the caller list too.", hint_party="Players cross off a square when it happens. No caller needed.",
     sub_class="Mark the word when it's called. First full line wins!", sub_party="Cross it off when it happens. First full line wins!",

@@ -47,7 +47,7 @@ R = [
  ('<a class="logo" href="/"', '<a class="logo" href="/ja/"'),
  ('<h1>2027 Bingo Card Generator &amp; Free Printable Template</h1>', '<h1>2027年の目標ビンゴを作ろう（無料）</h1>'),
  ('<p class="lead">Jot down a few things you\'d love to do in 2027 (or borrow our ideas) and get a free 2027 bingo template to print (US Letter or A4) or save as an image. Then cross off a square each time you do one. No sign-up.</p>',
-  '<p class="lead">2027年の目標をビンゴカードにしましょう。自分の目標を書くか、例から選んでマスを埋め、色を選んだら印刷または画像で保存できます。登録不要・無料。</p>'),
+  '<p class="lead">2027年にやりたいことを、ビンゴカードにしてみませんか。自分で目標を書いても、例から選んでもOK。色を選んだら、印刷するか画像で保存しましょう。できたマスに丸をつけていくたびに、1列そろうのが楽しみになります。登録不要・無料。</p>'),
  ('<nav class="rel" aria-label="More free tools"><span>Also free:</span><a href="/vision-board-maker/">2027 vision board</a><a href="/weekly-planner/">Weekly planner</a><a href="/monthly-budget-template/">Monthly budget</a><a href="/savings-challenge/">52 week savings challenge</a><a href="/wheel-of-life/">Wheel of life</a><a href="/habit-tracker/">Habit tracker</a><a href="/planners/">All printable planners</a></nav>', '<nav class="rel" aria-label="ほかの無料ツール"><span>あわせて使える：</span><a href="/ja/mandala-chart/">マンダラチャート</a><a href="/ja/vision-board/">ビジョンボード</a><a href="/ja/fuutou-chokin/">封筒貯金シート</a><a href="/ja/kotoshi-no-houfu/">今年の抱負の例文</a><a href="/ja/yaritaikoto-list/">やりたいことリスト100</a><a href="/ja/1nichi-schedule/">1日のスケジュール表</a><a href="/ja/kakeibo/">家計簿</a><a href="/ja/planner/">計画表の一覧</a></nav>'),
  ('<h2>1. Your card</h2>', '<h2>1. カードを作る</h2>'),
  ('<label for="title">Title</label>', '<label for="title">タイトル</label>'),
